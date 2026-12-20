@@ -65,6 +65,8 @@ nav:
       - 구성남:
           - 산성역포레스티아: complexes/sanseong_forestia.md
           - 산성역헤리스톤: complexes/sanseong_harriston.md
+      - 분당:
+          - 상록라이프: complexes/bundang_sangnok_life.md
   - 조사 방법:
       - methodology/index.md
       - 단지 추가 절차: methodology/complex-onboarding.md

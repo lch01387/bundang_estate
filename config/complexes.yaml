@@ -30,6 +30,7 @@ complexes:
       - area_type: 59A
         is_primary: false
         naver_area_label: 77.18A㎡
+        naver_pyeong_no: 1
         supply_m2: 77.18
         exclusive_m2: 59.84
         type_households: 564
@@ -37,6 +38,7 @@ complexes:
       - area_type: 67A
         is_primary: false
         naver_area_label: 86.99A㎡
+        naver_pyeong_no: 2
         supply_m2: 86.99
         exclusive_m2: 67.86
         type_households: 509
@@ -44,6 +46,7 @@ complexes:
       - area_type: 74A
         is_primary: false
         naver_area_label: 96.59A㎡
+        naver_pyeong_no: 4
         supply_m2: 96.59
         exclusive_m2: 74.96
         type_households: 619
@@ -51,6 +54,7 @@ complexes:
       - area_type: 74B
         is_primary: true
         naver_area_label: 95.99B㎡
+        naver_pyeong_no: 3
         supply_m2: 95.99
         exclusive_m2: 74.98
         type_households: 1341
@@ -85,6 +89,7 @@ complexes:
       - area_type: 59A
         is_primary: true
         naver_area_label: 84.38A㎡
+        naver_pyeong_no: 3
         supply_m2: 84.38
         exclusive_m2: 59.83
         type_households: 1101
@@ -92,8 +97,44 @@ complexes:
       - area_type: 59B
         is_primary: false
         naver_area_label: 85.69B㎡
+        naver_pyeong_no: 4
         supply_m2: 85.69
         exclusive_m2: 59.85
         type_households: 338
         exclude_special_types: true
     selection_reason: 산성역포레스티아 바로 옆 3,487세대 신축 예정 단지 (59A·59B 추적, 대표 59A)
+
+  - id: bundang_sangnok_life
+    name: 상록라이프
+    region: 분당
+    sub_region: 정자역
+    naver_complex_id: "2623"
+    naver_url: https://fin.land.naver.com/complexes/2623
+    address: 경기도 성남시 분당구 정자로 56 (정자동 124)
+    lawd_cd: "41135"
+    molit_umd_nm: 정자동
+    molit_apt_name: 상록마을(라이프2차)
+    complex_type: 아파트
+    households: 750
+    buildings: 13
+    completion_date: "1994-06"
+    parking_per_household: 1.28
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 13.8
+      stage: 특별정비구역 지정 추진 (2026 하반기 주민대표단 승인 신청)
+      note: 주민동의율 80%대 확보, 상록마을 일대 연계 재건축 논의 · 용적률 202% / 건폐율 16% (20평형 대지지분 약 13.5~14평)
+    location_variance:
+      has_variance: true
+      note: 정자역(신분당선·수인분당선) 도보 10분 · 탄천 조망 동(서측)과 역세권/학원가 인접 동 차이 존재 (20평형은 201동 등 2차 블록 위치)
+      dong_filter: null
+    tracked_areas:
+      - area_type: 20평(49)
+        is_primary: true
+        naver_area_label: 66.38㎡
+        naver_pyeong_no: 1
+        supply_m2: 66.38
+        exclusive_m2: 49.14
+        type_households: 72
+        exclude_special_types: true
+    selection_reason: 분당 정자역 역세권·탄천 인접 재건축 추진 구축 (20평형 소형 대지지분·시세 추적)

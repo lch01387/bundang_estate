@@ -20,14 +20,74 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import time
 from pathlib import Path
 from typing import Any
-
-import yaml
 
 ROOT = Path.cwd()
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
+
+
+def load_complexes_stdlib(path: Path) -> list[dict[str, Any]]:
+    """Zero-dependency parser for config/complexes.yaml (works on system python3 without PyYAML)."""
+    complexes: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    in_areas = False
+    cur_area: dict[str, Any] | None = None
+
+    def parse_val(raw: str) -> Any:
+        s = raw.strip()
+        if not s or s == "null":
+            return None
+        if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
+            return s[1:-1]
+        if s == "true":
+            return True
+        if s == "false":
+            return False
+        try:
+            return int(s)
+        except ValueError:
+            pass
+        try:
+            return float(s)
+        except ValueError:
+            return s
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if indent == 2 and stripped.startswith("- "):
+            cur = {"tracked_areas": []}
+            complexes.append(cur)
+            in_areas = False
+            cur_area = None
+            k, _, v = stripped[2:].partition(":")
+            cur[k.strip()] = parse_val(v)
+        elif cur is not None and indent == 4:
+            if stripped == "tracked_areas:":
+                in_areas = True
+                cur_area = None
+            else:
+                in_areas = False
+                cur_area = None
+                if ":" in stripped:
+                    k, _, v = stripped.partition(":")
+                    if v.strip():
+                        cur[k.strip()] = parse_val(v)
+        elif cur is not None and in_areas and indent == 6 and stripped.startswith("- "):
+            cur_area = {}
+            cur["tracked_areas"].append(cur_area)
+            k, _, v = stripped[2:].partition(":")
+            cur_area[k.strip()] = parse_val(v)
+        elif cur_area is not None and in_areas and indent == 8 and ":" in stripped:
+            k, _, v = stripped.partition(":")
+            cur_area[k.strip()] = parse_val(v)
+
+    return complexes
 
 CSV_COLUMNS = [
     "date",
@@ -136,8 +196,8 @@ only_ids = set(args.get("complex_ids") or [])
 write_csv = bool(args.get("write_csv", True))
 
 phase("Load targets and shard across Chrome pool")
-cfg = yaml.safe_load(COMPLEXES_PATH.read_text(encoding="utf-8")) or {}
-complexes = cfg.get("complexes", [])
+all_complexes = args.get("complexes") or load_complexes_stdlib(COMPLEXES_PATH)
+complexes = list(all_complexes)
 if only_ids:
     complexes = [c for c in complexes if c["id"] in only_ids]
 
@@ -170,6 +230,22 @@ def build_worker_prompt(worker_idx: int, assigned: list[dict[str, Any]]) -> str:
                     {
                         "area_type": a["area_type"],
                         "naver_area_label": a.get("naver_area_label", ""),
+                        "naver_pyeong_no": a.get("naver_pyeong_no"),
+                        "sale_url": (
+                            f"{c['naver_url']}?tab=article&articleTradeTypes=A1&articlePyeongTypeNumbers={a['naver_pyeong_no']}"
+                            if a.get("naver_pyeong_no")
+                            else c["naver_url"]
+                        ),
+                        "jeonse_url": (
+                            f"{c['naver_url']}?tab=article&articleTradeTypes=B1&articlePyeongTypeNumbers={a['naver_pyeong_no']}"
+                            if a.get("naver_pyeong_no") and c.get("complex_type", "아파트") == "아파트"
+                            else None
+                        ),
+                        "price_url": (
+                            f"{c['naver_url']}?tab=transaction&transactionPyeongTypeNumber={a['naver_pyeong_no']}&transactionTradeType=A1"
+                            if a.get("naver_pyeong_no")
+                            else c["naver_url"]
+                        ),
                     }
                     for a in c.get("tracked_areas", [])
                 ],
@@ -181,27 +257,31 @@ def build_worker_prompt(worker_idx: int, assigned: list[dict[str, Any]]) -> str:
     )
     return f"""You are Chrome Worker #{worker_idx} collecting weekly Korean apartment market data for `{target_week}` (as of `{target_date}`).
 
-STRICT BROWSER ISOLATION:
-- ONLY use MCP tools belonging to `{mcp_name}` (connected to dedicated Chrome on port {9320 + worker_idx}).
+STRICT BROWSER ISOLATION & SPEED PROTOCOL:
+- ONLY use MCP tools belonging to `{mcp_name}` (dedicated Chrome on port {9320 + worker_idx}, `pageId: 1`).
 - NEVER call tools from other `chrome-*` servers.
+- Do NOT take screenshots! Use `navigate_page` + `evaluate_script` (with `waitForStableDom: false`) to read rendered text super fast!
+- Tool schemas (exact args):
+  - `navigate_page`: `{{"pageId": 1, "type": "url", "url": "<URL>"}}`
+  - `evaluate_script`: `{{"pageId": 1, "waitForStableDom": false, "function": "() => ..."}}`
+  - You can click the `"가격순"` sort button inside `evaluate_script` (find button whose textContent includes `'가격순'`, click it once, wait 600ms, then read the listing panel text) so listings are sorted lowest-price-first in ONE call!
 - Do NOT bypass any CAPTCHA, anti-bot challenge, or access control. If blocked, stop that complex and record the message in `errors`.
 
 COLLECTION RULES (apply to every assigned complex & tracked area):
-1. Navigate directly to `naver_url` on `{mcp_name}`.
-2. For each tracked area (`naver_area_label`), collect **매매 + 전세 only** (skip 월세; for `아파트분양권` before move-in, leave jeonse prices null and `jeonse_count: 0`).
-3. Ensure **동일매물 묶기 ON** (default on `fin.land.naver.com`) and sort **낮은가격순**.
+1. For each tracked area, navigate directly to `sale_url`, click `"가격순"` (lowest price first) if not already sorted lowest-first, and read listing text via `evaluate_script` (note `fin.land.naver.com` has 동일매물 묶기 ON by default).
+2. If `jeonse_url` is not null (`complex_type == "아파트"`), navigate to `jeonse_url`, sort lowest-price-first (`가격순`), and read jeonse listings. (For `아파트분양권`, leave jeonse prices null and `jeonse_count: 0`.)
+3. Navigate to `price_url`:
+   - Read KB시세 (`kb_price`, `kb_jeonse` — click the `"KB부동산"` tab button inside `evaluate_script` if `"한국부동산원"` is selected by default!) and 한국부동산원 시세 (`reb_price`, `reb_jeonse`).
+   - For `complex_type == "아파트"`: leave `last_trade_*` empty/null (handled in 2 seconds by official MOLIT API script!).
+   - For `complex_type == "아파트분양권"`: also read `last_trade_price`, `last_trade_date` (YYYY-MM-DD), `last_trade_floor`, `last_trade_type` (입주권/분양권).
 4. **All prices MUST be integers in 만원 (manwon)** — e.g. 15억 5,000만 → `155000`, 7억 8,000만 → `78000`. Use `null` if unavailable.
 5. **일반 vs 저층·특수 분리 기준**:
    - `sale_min_normal`: Lowest asking price among **4층 이상(중·고층)** listings. **Include 일반 급매, 세낀 매물(세안고/임대승계), and move-in > 6 months away** in normal listings!
-   - `sale_min_special`: Lowest asking price ONLY for **저층(1~3층)** or **거래·세금·법적 특수조건 (양도세 매수부담, 경매/공매, 지분매매, 조건부 거래)** when lower than `sale_min_normal` (otherwise `null`).
+   - `sale_min_special`: Lowest asking price ONLY for **저층(1~3층)** or **거래·세금·법적 특수조건 (양도세 매수부담, 경매/공매, 지분매매, 조건부 거래)** when strictly lower than `sale_min_normal` (otherwise `null`).
 6. **Mandatory DB detail recording**:
    - Record `dong`, `floor`, `note` for the representative lowest listings.
    - If move-in date is **more than 6 months after `{target_date}`**, record it in `*_move_in` (otherwise `""`).
    - If the broker description mentions **세안고 / 세낀 / 세입자 / 전세안고 / 임대승계**, record it in `*_tenant` (otherwise `""`).
-7. Also collect `sale_max`, `sale_count`, `jeonse_min_normal` (+ dong/floor/note), `jeonse_min_special`, `jeonse_count`, `kb_price`, `kb_jeonse`, `reb_price`, `reb_jeonse`.
-   - For `complex_type == "아파트"`: you may leave `last_trade_*` empty/null because `scripts/fetch_molit_trades.py --update-week {target_week}` fills all actual trades via official MOLIT API in 2 seconds (do NOT waste clicks opening the 실거래가 tab unless already visible on screen!).
-   - For `complex_type == "아파트분양권"`: collect `last_trade_price` / `last_trade_date` / `last_trade_floor` / `last_trade_type` (입주권/분양권) from the page.
-8. Minimize unnecessary screenshots; prefer DOM/snapshot extraction so each complex finishes quickly.
 
 ASSIGNED COMPLEXES:
 {target_json}
@@ -209,6 +289,7 @@ ASSIGNED COMPLEXES:
 Return `worker_id: {worker_idx}`, `rows` (one entry per assigned `(complex_id, area_type)`), and `errors` via `finish`."""
 
 
+t_start = time.monotonic()
 phase(f"Collect {len(complexes)} complexes across {len(buckets)} parallel Chrome workers ({worker_model})")
 worker_tasks = [(idx + 1, b) for idx, b in enumerate(buckets)]
 worker_results = await parallel(
@@ -221,6 +302,8 @@ worker_results = await parallel(
         model=worker_model,
     ),
 )
+browser_elapsed_sec = round(time.monotonic() - t_start, 2)
+log(f"Parallel browser collection completed in {browser_elapsed_sec}s across {len(buckets)} worker(s).")
 
 phase("Merge results into weekly CSV")
 all_errors: list[str] = []
@@ -255,7 +338,7 @@ if write_csv and collected_by_key:
 
     # Order rows consistently by config/complexes.yaml order
     ordered_keys: list[tuple[str, str]] = []
-    for c in cfg.get("complexes", []):
+    for c in all_complexes:
         for a in c.get("tracked_areas", []):
             k = (c["id"], str(a["area_type"]))
             if k in merged:
@@ -272,4 +355,4 @@ if write_csv and collected_by_key:
 
     log(f"Wrote {len(ordered_keys)} row(s) to {csv_path}")
 
-print(json.dumps({"week": target_week, "rows": len(collected_by_key), "errors": all_errors, "csv": str(csv_path)}, ensure_ascii=False))
+print(json.dumps({"week": target_week, "rows": len(collected_by_key), "browser_elapsed_sec": browser_elapsed_sec, "errors": all_errors, "csv": str(csv_path)}, ensure_ascii=False))
