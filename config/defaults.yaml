@@ -9,24 +9,22 @@ listing_rules:
   bundle_duplicates: true          # 동일매물 묶기 ON
   separate_low_and_special: true   # 일반 최저가 vs 저층(1~3층)·특수조건 최저가 분리 관리
   low_floor_max: 3                 # 저층 기준: 1~3층 (또는 표기 '저층')
-  special_keywords:                # 특수조건 분류 키워드
+  # 일반 매물에 포함(특수 제외): 일반 급매, 세낀 매물(실입주 불가), 입주가능일 6개월 이후, 인테리어/수리 여부
+  special_keywords:                # 저층·특수조건 분류 키워드 (저층 + 거래/세금/법적 특수조건만)
     - 저층
     - 1층
     - 2층
     - 3층
-    - 세입자
-    - 전세안고
-    - 임대승계
-    - 갭
-    - 급매
-    - 올수리
-    - 수리필요
+    - 양도세 매수부담
+    - 매수자부담
     - 경매
-    - 소유권이전
-    - 특수
+    - 공매
+    - 지분매매
+    - 소유권이전 조건부
+    - 특수물건
   record_dong_info: true           # 최저가 대표 매물의 동/층/조건을 CSV에 저장
-  record_move_in_after_months: 6   # 입주가능일이 조사일 기준 6개월 이후로 먼 경우 DB(CSV)에 반드시 기록
-  record_tenant_from_desc: true    # 중개사 매물 소개문구에 '세낀/세입자/전세안고/임대승계' 표기가 있으면 DB(CSV)에 반드시 기록
+  record_move_in_after_months: 6   # 입주가능일이 조사일 기준 6개월 이후로 먼 경우 일반 매물로 집계하되 DB(CSV)에 반드시 기록
+  record_tenant_from_desc: true    # 중개사 매물 소개문구에 '세낀/세안고/세입자/임대승계' 표기가 있으면 일반 매물로 집계하되 DB(CSV)에 반드시 기록
 
 price_indicators:
   include_kb_price: true           # KB시세 디폴트 포함

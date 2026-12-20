@@ -8,7 +8,7 @@
   <div class="kpi-card"><div class="kpi-label">최신 기준 주차</div><div class="kpi-value">2026-W51</div><div class="kpi-sub">2026-12-20</div></div>
   <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">2개 / 6개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>
   <div class="kpi-card"><div class="kpi-label">전주 대비 가격 변동</div><div class="kpi-value">0건</div><div class="kpi-sub">초기 기준 주차</div></div>
-  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">14.80억</div><div class="kpi-sub">일반 매물 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">14.70억</div><div class="kpi-sub">일반 매물 기준</div></div>
 </div>
 
 ## 이번 주 가격 변동 하이라이트 (대표 평형)
@@ -20,20 +20,20 @@
 
 | 권역 | 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| <span class="tag-region">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | **74B** (+3) | 14.70억 | <span class="delta-flat">-</span> | 14.50억 | 6.30억 | 14.90억 | 15.40억 (26-11) | 95 / 43 |
+| <span class="tag-region">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | **74B** (+3) | 14.50억 | <span class="delta-flat">-</span> | - | 6.30억 | 14.90억 | 15.40억 (26-11) | 95 / 43 |
 | <span class="tag-region">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | **59A** (+1) | 14.90억 | <span class="delta-flat">-</span> | 13.29억 | - | - | 10.20억 (26-11) | 13 / 0 |
 
 ## 단지별 현재 가격 비교
 
 <div class="chart-box"><canvas id="overview-price-compare"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-price-compare">
-{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.7, 14.9], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [14.5, 13.292], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [14.9, null], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 10.2025], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026-W51, 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.5, 14.9], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [null, 13.292], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [14.9, null], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 10.2025], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026-W51, 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 
 ## 권역별 추이 비교
 
 <div class="chart-box"><canvas id="overview-region-trend"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-region-trend">
-{"type": "line", "data": {"labels": ["2026-W51"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.8], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "line", "data": {"labels": ["2026-W51"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 

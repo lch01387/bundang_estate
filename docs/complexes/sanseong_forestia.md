@@ -16,9 +16,9 @@
 ## 74B 추이 (95.99㎡ / 전용 74.98㎡ / 1341세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W51)</div><div class="kpi-value">14억 7,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">14억 5,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">6억 3,000</div><div class="kpi-sub">전세가율 약 42.9%</div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W51)</div><div class="kpi-value">14억 5,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">6억 3,000</div><div class="kpi-sub">전세가율 약 43.4%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">14억 9,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">15억 4,000</div><div class="kpi-sub">2026-11-25 · 13층 (매매)</div></div>
   <div class="kpi-card"><div class="kpi-label">매물 수 (매매 / 전세)</div><div class="kpi-value">95 / 43</div><div class="kpi-sub">동일매물 묶기 기준</div></div>
@@ -28,12 +28,12 @@
 
 <div class="chart-box"><canvas id="sale-sanseong_forestia-74B"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-sanseong_forestia-74B">
-{"type": "bar", "data": {"labels": ["2026-W51"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [14.7], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [14.5], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [14.9], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [15.4], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [95], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역포레스티아 74B 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 190, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026-W51"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [14.5], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [14.9], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [15.4], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [95], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역포레스티아 74B 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 190, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 14.70억 | <span class="delta-flat">-</span> | 14.50억 | 14.90억 | 15.40억 (26-11-25) | 95건 | 주력 1,341세대 · 세안고 14.5억 / 일반 중층 14.7억 |
+| [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 14.50억 | <span class="delta-flat">-</span> | - | 14.90억 | 15.40억 (26-11-25) | 95건 | 주력 1,341세대 · 중층 최저 14.5억(세안고), 실입주 중층 14.7억 |
 
 ### 전세 추이
 
@@ -44,7 +44,7 @@
 
 | 주차 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 6.30억 | <span class="delta-flat">-</span> | - | 7.30억 | 42.9% | 43건 |
+| [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 6.30억 | <span class="delta-flat">-</span> | - | 7.30억 | 43.4% | 43건 |
 
 > **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
