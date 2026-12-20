@@ -1,0 +1,63 @@
+# 조사 대상 단지 마스터 목록
+# 신규 단지 추가 시 AGENTS.md 및 docs/methodology/complex-onboarding.md 절차를 따릅니다.
+
+complexes:
+  - id: sanseong_forestia
+    name: 산성역포레스티아
+    region: 구성남
+    sub_region: 산성역
+    naver_complex_id: "118771"
+    naver_url: https://fin.land.naver.com/complexes/118771
+    address: 경기도 성남시 수정구 신흥동 (수정로 319)
+    complex_type: 아파트
+    households: 4089
+    buildings: 39
+    completion_date: "2020-07"
+    parking_per_household: 1.22
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 해당없음 (2020년 재건축 준공)
+      note: 신흥주공 재건축 완료 단지
+    location_variance:
+      has_variance: true
+      note: 39개동 대단지로 산성역 초근접 동과 남측 외곽 동 간 역 거리 차이 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 84A
+        naver_area_label: 108.52A㎡
+        supply_m2: 108.52
+        exclusive_m2: 84.92
+        type_households: 616
+        exclude_special_types: true
+    selection_reason: 구성남 산성역 초역세권 4,089세대 대장 준신축 (헤리스톤 비교 기준)
+
+  - id: sanseong_harriston
+    name: 산성역헤리스톤
+    region: 구성남
+    sub_region: 산성역
+    naver_complex_id: "170718"
+    naver_url: https://fin.land.naver.com/complexes/170718
+    address: 경기도 성남시 수정구 산성동
+    complex_type: 아파트분양권
+    households: 3487
+    buildings: 45
+    completion_date: "2027-12 (입주예정)"
+    parking_per_household: null
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 재개발 시공 중 (2027.12 입주예정)
+      note: 산성구역 주택재개발 (입주권/분양권 혼재)
+    location_variance:
+      has_variance: true
+      note: 1~4단지 4개 블록 구성으로 블록별 산성역 접근성 및 경사도 편차 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 84A
+        naver_area_label: 111.02A㎡
+        supply_m2: 111.02
+        exclusive_m2: 84.95
+        type_households: 606
+        exclude_special_types: true
+    selection_reason: 산성역포레스티아 바로 옆 3,487세대 신축 예정 단지 (입주권·분양권 프리미엄 비교)

@@ -1,0 +1,43 @@
+# 전역 조사 기본값 (모든 단지에 질문 없이 기본 적용)
+
+trade_types:
+  - 매매
+  - 전세
+# 월세는 수집하지 않음. 입주 전 분양권 단지는 전세 자동 공란.
+
+listing_rules:
+  bundle_duplicates: true          # 동일매물 묶기 ON
+  separate_low_and_special: true   # 일반 최저가 vs 저층(1~3층)·특수조건 최저가 분리 관리
+  low_floor_max: 3                 # 저층 기준: 1~3층 (또는 표기 '저층')
+  special_keywords:                # 특수조건 분류 키워드
+    - 저층
+    - 1층
+    - 2층
+    - 3층
+    - 세입자
+    - 전세안고
+    - 임대승계
+    - 갭
+    - 급매
+    - 올수리
+    - 수리필요
+    - 경매
+    - 소유권이전
+    - 특수
+  record_dong_info: true           # 최저가 대표 매물의 동/층/조건을 CSV에 저장
+
+price_indicators:
+  include_kb_price: true           # KB시세 디폴트 포함
+  include_reb_price: true          # 한국부동산원 시세 보조 수집 (data 보관)
+  include_last_trade: true         # 최근 실거래가 포함
+  include_listing_counts: true     # 매매/전세 매물 수 포함
+  unit: manwon                     # CSV 저장 단위: 만원 단위 정수 (예: 155000 = 15억 5,000만)
+
+redevelopment_metadata:
+  track_land_share_pyeong: true    # 대지지분(평) 메타정보 저장
+  track_stage: true                # 추진 단계(선도지구, 통합재건축, 예비안전진단, 조합설립 등) 저장
+
+reporting:
+  highlight_price_changes: true    # 전주 대비 가격 변동 항목 하이라이트
+  weekly_summary_highlight: true   # 주간 요약본에 가격 변동 단지 별도 정리
+  show_only_key_metrics: true      # 핵심 지표만 리포트 노출, 자잘한 매물 상세는 data/ 보관

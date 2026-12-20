@@ -1,0 +1,73 @@
+site_name: Bundang Estate — 주간 시세 리포트
+site_description: 분당·구성남 및 인접 수도권 주요 아파트 주간 호가·KB시세·실거래가 추이 아카이브
+site_url: https://lch01387.github.io/bundang_estate/
+repo_url: https://github.com/lch01387/bundang_estate
+repo_name: lch01387/bundang_estate
+
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드로 전환
+
+plugins:
+  - search:
+      lang:
+        - ko
+        - en
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
+  - https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js
+  - https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
+  - assets/javascripts/tablesort.js
+  - assets/javascripts/charts.js
+
+# === AUTO-GENERATED NAV START ===
+nav:
+  - 전체 요약: index.md
+  - 주간 요약:
+      - 2026-W51: weekly/2026-W51.md
+  - 단지별 추이:
+      - 구성남:
+          - 산성역포레스티아: complexes/sanseong_forestia.md
+          - 산성역헤리스톤: complexes/sanseong_harriston.md
+  - 조사 방법:
+      - methodology/index.md
+      - 단지 추가 절차: methodology/complex-onboarding.md
+      - 지표 및 데이터 정의: methodology/metrics-definition.md
+      - 주간 업데이트 체크리스트: methodology/weekly-checklist.md
+# === AUTO-GENERATED NAV END ===

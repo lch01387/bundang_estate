@@ -1,0 +1,123 @@
+/* Price change badges & highlights */
+.delta-up {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  font-size: 0.82em;
+  background-color: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+}
+
+.delta-down {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  font-size: 0.82em;
+  background-color: rgba(37, 99, 235, 0.14);
+  color: #2563eb;
+}
+
+.delta-flat {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.85em;
+}
+
+[data-md-color-scheme="slate"] .delta-up {
+  background-color: rgba(248, 113, 113, 0.22);
+  color: #fca5a5;
+}
+
+[data-md-color-scheme="slate"] .delta-down {
+  background-color: rgba(96, 165, 250, 0.22);
+  color: #93c5fd;
+}
+
+/* Highlighted cell for changed price */
+.changed-cell {
+  background-color: rgba(250, 204, 21, 0.18);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .changed-cell {
+  background-color: rgba(250, 204, 21, 0.22);
+}
+
+/* KPI summary cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.4rem 0;
+}
+
+.kpi-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--md-code-bg-color);
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.2rem;
+}
+
+/* Chart container */
+.chart-box {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 360px;
+  margin: 1rem 0 1.6rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color);
+}
+
+/* Tablesort visual cue */
+article table th {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+article table th[aria-sort="ascending"]::after {
+  content: " ▲";
+  font-size: 0.75em;
+}
+
+article table th[aria-sort="descending"]::after {
+  content: " ▼";
+  font-size: 0.75em;
+}
+
+.tag-region {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+[data-md-color-scheme="slate"] .tag-region {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}

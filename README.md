@@ -1,1 +1,49 @@
-# bundang_estate
+# Bundang Estate — 분당·구성남 아파트 주간 시세 아카이브
+
+분당·구성남 및 인접 수도권 약 20개 주요 아파트 단지의 **매매/전세 호가, KB시세, 최근 실거래가, 매물 수**를 매주 추적하고, GitHub Pages로 정리하는 리서치 레포지토리입니다.
+
+- **GitHub Pages 대시보드**: [https://lch01387.github.io/bundang_estate/](https://lch01387.github.io/bundang_estate/)
+
+---
+
+## 디렉토리 구조
+
+```text
+bundang_estate/
+├── AGENTS.md                 # 에이전트용 단지 추가(온보딩) 및 주간 조사 규칙
+├── mkdocs.yml                # GitHub Pages(MkDocs Material) 설정
+├── config/
+│   ├── defaults.yaml         # 전역 조사 기본값 (매매+전세, 동일매물 묶기, 저층/특수 분리, KB시세 등)
+│   └── complexes.yaml        # 조사 대상 단지 마스터 (권역, 평형, 대지지분·재건축 단계 등)
+├── data/
+│   └── weekly/               # 주차별 원본 CSV (YYYY-Www.csv, 만원 단위 정수 + 동/층 상세)
+├── notes/                    # 단지별 정성 메모 (빌드 시 단지 페이지 하단에 자동 병합)
+├── scripts/
+│   ├── validate_data.py      # 주간 CSV 정합성·이상치 검증
+│   └── build_docs.py         # data/ + config/ + notes/ → docs/ 리포트·차트·네비게이션 자동 생성
+└── docs/
+    ├── index.md              # [자동생성] 전체 요약표(정렬 가능) + 권역별 비교 차트 + 변동 하이라이트
+    ├── weekly/               # [자동생성] 주차별 요약 리포트 (가격 변동 단지 집중 정리)
+    ├── complexes/            # [자동생성] 단지별 추이 페이지 (인터랙티브 차트 + 주차별 표 + 메모)
+    └── methodology/          # [수동관리] 조사 방법 · 지표 정의 · 단지 온보딩 · 주간 체크리스트
+```
+
+---
+
+## 빠른 실행 (로컬)
+
+```bash
+# 1. 의존성 설치 (최초 1회)
+pip install -r requirements.txt
+
+# 2. 데이터 검증 및 문서/차트 재생성
+python3 scripts/validate_data.py
+python3 scripts/build_docs.py
+
+# 3. 로컬 미리보기 (http://127.0.0.1:8000)
+mkdocs serve
+```
+
+## GitHub Pages 활성화 (최초 1회)
+
+GitHub 레포 **Settings → Pages → Build and deployment → Source**에서 **`GitHub Actions`**를 선택하면, `main` 브랜치에 push할 때마다 `.github/workflows/pages.yml`이 자동으로 검증·빌드·배포를 수행합니다.
