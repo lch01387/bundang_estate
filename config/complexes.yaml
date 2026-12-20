@@ -24,13 +24,35 @@ complexes:
       note: 39개동 대단지로 산성역 초근접 동과 남측 외곽 동 간 역 거리 차이 존재
       dong_filter: null
     tracked_areas:
-      - area_type: 84A
-        naver_area_label: 108.52A㎡
-        supply_m2: 108.52
-        exclusive_m2: 84.92
-        type_households: 616
+      - area_type: 59A
+        is_primary: false
+        naver_area_label: 77.18A㎡
+        supply_m2: 77.18
+        exclusive_m2: 59.84
+        type_households: 564
         exclude_special_types: true
-    selection_reason: 구성남 산성역 초역세권 4,089세대 대장 준신축 (헤리스톤 비교 기준)
+      - area_type: 67A
+        is_primary: false
+        naver_area_label: 86.99A㎡
+        supply_m2: 86.99
+        exclusive_m2: 67.86
+        type_households: 509
+        exclude_special_types: true
+      - area_type: 74A
+        is_primary: false
+        naver_area_label: 96.59A㎡
+        supply_m2: 96.59
+        exclusive_m2: 74.96
+        type_households: 619
+        exclude_special_types: true
+      - area_type: 74B
+        is_primary: true
+        naver_area_label: 95.99B㎡
+        supply_m2: 95.99
+        exclusive_m2: 74.98
+        type_households: 1341
+        exclude_special_types: true
+    selection_reason: 구성남 산성역 초역세권 4,089세대 대장 준신축 (주력 59A~74B 추적, 대표 74B)
 
   - id: sanseong_harriston
     name: 산성역헤리스톤
@@ -54,10 +76,18 @@ complexes:
       note: 1~4단지 4개 블록 구성으로 블록별 산성역 접근성 및 경사도 편차 존재
       dong_filter: null
     tracked_areas:
-      - area_type: 84A
-        naver_area_label: 111.02A㎡
-        supply_m2: 111.02
-        exclusive_m2: 84.95
-        type_households: 606
+      - area_type: 59A
+        is_primary: true
+        naver_area_label: 84.38A㎡
+        supply_m2: 84.38
+        exclusive_m2: 59.83
+        type_households: 1101
         exclude_special_types: true
-    selection_reason: 산성역포레스티아 바로 옆 3,487세대 신축 예정 단지 (입주권·분양권 프리미엄 비교)
+      - area_type: 59B
+        is_primary: false
+        naver_area_label: 85.69B㎡
+        supply_m2: 85.69
+        exclusive_m2: 59.85
+        type_households: 338
+        exclude_special_types: true
+    selection_reason: 산성역포레스티아 바로 옆 3,487세대 신축 예정 단지 (59A·59B 추적, 대표 59A)

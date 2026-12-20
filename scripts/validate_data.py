@@ -23,10 +23,14 @@ REQUIRED_COLUMNS = [
     "sale_min_normal_dong",
     "sale_min_normal_floor",
     "sale_min_normal_note",
+    "sale_min_normal_move_in",
+    "sale_min_normal_tenant",
     "sale_min_special",
     "sale_min_special_dong",
     "sale_min_special_floor",
     "sale_min_special_note",
+    "sale_min_special_move_in",
+    "sale_min_special_tenant",
     "sale_max",
     "sale_count",
     "jeonse_min_normal",
@@ -74,14 +78,21 @@ def parse_opt_int(raw: str | None) -> int | None:
     return int(s)
 
 
-def load_complex_registry() -> dict[str, set[str]]:
+def load_complex_registry() -> tuple[dict[str, set[str]], list[str]]:
     data = yaml.safe_load(COMPLEXES_PATH.read_text(encoding="utf-8")) or {}
     registry: dict[str, set[str]] = {}
+    config_errors: list[str] = []
     for c in data.get("complexes", []):
         cid = c["id"]
-        areas = {str(a["area_type"]) for a in c.get("tracked_areas", [])}
+        tracked = c.get("tracked_areas", [])
+        areas = {str(a["area_type"]) for a in tracked}
         registry[cid] = areas
-    return registry
+        primaries = [a for a in tracked if a.get("is_primary") is True]
+        if len(primaries) != 1:
+            config_errors.append(
+                f"config/complexes.yaml: complex '{cid}' must have exactly 1 tracked_area with is_primary: true (found {len(primaries)})"
+            )
+    return registry, config_errors
 
 
 def main() -> int:
@@ -92,7 +103,8 @@ def main() -> int:
         print(f"[ERROR] Missing {COMPLEXES_PATH}", file=sys.stderr)
         return 1
 
-    registry = load_complex_registry()
+    registry, config_errors = load_complex_registry()
+    errors.extend(config_errors)
     csv_files = sorted(WEEKLY_DIR.glob("*.csv"))
     if not csv_files:
         print(f"[ERROR] No weekly CSV files found in {WEEKLY_DIR}", file=sys.stderr)

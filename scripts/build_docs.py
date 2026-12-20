@@ -174,6 +174,26 @@ def row_has_price_change(curr: dict[str, Any], prev: dict[str, Any] | None) -> l
     return changes
 
 
+def primary_area_map(complexes: list[dict[str, Any]]) -> dict[str, str]:
+    """Return {complex_id: primary_area_type} for overview/weekly summaries."""
+    result: dict[str, str] = {}
+    for c in complexes:
+        tracked = c.get("tracked_areas", [])
+        primaries = [str(a["area_type"]) for a in tracked if a.get("is_primary") is True]
+        if primaries:
+            result[c["id"]] = primaries[0]
+        elif tracked:
+            result[c["id"]] = str(tracked[0]["area_type"])
+    return result
+
+
+def filter_primary_rows(
+    rows: list[dict[str, Any]],
+    primaries: dict[str, str],
+) -> list[dict[str, Any]]:
+    return [r for r in rows if primaries.get(r["complex_id"]) == r["area_type"]]
+
+
 def build_overview(
     complexes: list[dict[str, Any]],
     weeks: list[str],
@@ -181,10 +201,13 @@ def build_overview(
     history_by_key: dict[tuple[str, str], list[dict[str, Any]]],
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
+    primaries = primary_area_map(complexes)
     latest_week = weeks[-1]
     prev_week = weeks[-2] if len(weeks) >= 2 else None
-    latest_rows = by_week[latest_week]
-    prev_map = {(r["complex_id"], r["area_type"]): r for r in by_week[prev_week]} if prev_week else {}
+    all_latest_rows = by_week[latest_week]
+    latest_rows = filter_primary_rows(all_latest_rows, primaries)
+    prev_rows = filter_primary_rows(by_week[prev_week], primaries) if prev_week else []
+    prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_rows}
     latest_date = latest_rows[0]["date"] if latest_rows else "-"
 
     changed_items: list[tuple[dict[str, Any], dict[str, Any], list[tuple[str, int, int]]]] = []
@@ -202,14 +225,16 @@ def build_overview(
         "",
         f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md)",
         "",
-        '<div class="kpi-grid">',
+        "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.",
+        "",
+        '<div class="kpi-grid kpi-grid-4">',
         f'  <div class="kpi-card"><div class="kpi-label">최신 기준 주차</div><div class="kpi-value">{latest_week}</div><div class="kpi-sub">{latest_date}</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">추적 단지 / 평형</div><div class="kpi-value">{len(complexes)}개 / {len(latest_rows)}건</div><div class="kpi-sub">목표 20개 단지 확장 중</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">전주 대비 가격 변동</div><div class="kpi-value">{len(changed_items)}건</div><div class="kpi-sub">{"직전 주차 대비" if prev_week else "초기 기준 주차"}</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">전체 평균 최저 호가</div><div class="kpi-value">{fmt_eok_compact(avg_sale)}</div><div class="kpi-sub">일반 매물 기준</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">{len(complexes)}개 / {len(all_latest_rows)}개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">전주 대비 가격 변동</div><div class="kpi-value">{len(changed_items)}건</div><div class="kpi-sub">{"대표 평형 · 직전 주차 대비" if prev_week else "초기 기준 주차"}</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">{fmt_eok_compact(avg_sale)}</div><div class="kpi-sub">일반 매물 기준</div></div>',
         "</div>",
         "",
-        "## 이번 주 가격 변동 하이라이트",
+        "## 이번 주 가격 변동 하이라이트 (대표 평형)",
         "",
     ]
 
@@ -243,15 +268,17 @@ def build_overview(
 
     # Full sortable summary table
     lines.extend([
-        "## 전체 단지 최신 현황 (컬럼 클릭 시 정렬)",
+        "## 전체 단지 최신 현황 — 대표 평형 (컬럼 클릭 시 정렬)",
         "",
-        "| 권역 | 단지명 | 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) |",
+        "| 권역 | 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ])
 
     for r in latest_rows:
         c = complex_map[r["complex_id"]]
         prev_r = prev_map.get((r["complex_id"], r["area_type"]))
+        extra_cnt = len(c.get("tracked_areas", [])) - 1
+        area_label = f"**{r['area_type']}**" + (f" (+{extra_cnt})" if extra_cnt > 0 else "")
 
         s_norm = r["sale_min_normal"]
         p_norm = prev_r["sale_min_normal"] if prev_r else None
@@ -273,7 +300,7 @@ def build_overview(
         lines.append(
             f"| <span class=\"tag-region\">{c['region']}</span> "
             f"| [{c['name']}](complexes/{c['id']}.md) "
-            f"| {r['area_type']} "
+            f"| {area_label} "
             f"| {maybe_highlight(fmt_eok_compact(s_norm), s_norm, p_norm)} "
             f"| {delta_badge(s_norm, p_norm)} "
             f"| {maybe_highlight(fmt_eok_compact(s_spec), s_spec, p_spec)} "
@@ -348,7 +375,7 @@ def build_overview(
         for w in weeks:
             vals = [
                 v
-                for r in by_week[w]
+                for r in filter_primary_rows(by_week[w], primaries)
                 if complex_map[r["complex_id"]]["region"] == region
                 and (v := effective_sale_min(r)) is not None
             ]
@@ -402,11 +429,14 @@ def build_weekly_report(
     prev_rows: list[dict[str, Any]] | None,
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
-    prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_rows} if prev_rows else {}
-    week_date = rows[0]["date"] if rows else "-"
+    primaries = primary_area_map(complexes)
+    primary_rows = filter_primary_rows(rows, primaries)
+    prev_primary_rows = filter_primary_rows(prev_rows, primaries) if prev_rows else []
+    prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_primary_rows}
+    week_date = primary_rows[0]["date"] if primary_rows else "-"
 
     changed_by_region: dict[str, list[tuple[dict[str, Any], dict[str, Any], list[tuple[str, int, int]]]]] = defaultdict(list)
-    for r in rows:
+    for r in primary_rows:
         c = complex_map[r["complex_id"]]
         prev_r = prev_map.get((r["complex_id"], r["area_type"]))
         changes = row_has_price_change(r, prev_r)
@@ -418,9 +448,9 @@ def build_weekly_report(
         "",
         f"- **조사 기준일**: `{week_date}`",
         f"- **비교 기준 주차**: `{prev_week}`" if prev_week else "- **비교 기준 주차**: 없음 (초기 기준 주차)",
-        f"- **조사 건수**: {len(rows)}건",
+        f"- **표시 기준**: 단지별 대표 평형 ({len(primary_rows)}개 단지 · 전체 추적 평형 {len(rows)}개)",
         "",
-        "## 1. 가격 변동 하이라이트",
+        "## 1. 가격 변동 하이라이트 (대표 평형)",
         "",
     ]
 
@@ -463,14 +493,14 @@ def build_weekly_report(
     ])
 
     rows_by_region: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in rows:
+    for r in primary_rows:
         rows_by_region[complex_map[r["complex_id"]]["region"]].append(r)
 
     for region, region_rows in rows_by_region.items():
         lines.extend([
             f"### {region}",
             "",
-            "| 단지명 | 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) | 비고 |",
+            "| 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) | 비고 |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for r in region_rows:
@@ -545,16 +575,22 @@ def build_complex_page(
         "",
     ]
 
-    for area_cfg in c.get("tracked_areas", []):
+    # Sort tracked areas so primary area appears first, followed by the rest in config order
+    ordered_areas = sorted(
+        c.get("tracked_areas", []),
+        key=lambda a: (0 if a.get("is_primary") is True else 1),
+    )
+    for area_cfg in ordered_areas:
         area = str(area_cfg["area_type"])
         hist = history_by_area.get(area, [])
         supply_str = f"{area_cfg.get('supply_m2')}㎡" if area_cfg.get("supply_m2") else ""
         excl_str = f"전용 {area_cfg.get('exclusive_m2')}㎡" if area_cfg.get("exclusive_m2") else ""
         hh_str = f"{area_cfg.get('type_households')}세대" if area_cfg.get("type_households") else ""
         meta_parts = " / ".join(p for p in [supply_str, excl_str, hh_str] if p)
+        primary_tag = ' <span class="tag-primary">대표</span>' if area_cfg.get("is_primary") is True else ""
 
         lines.extend([
-            f"## {area} 추이" + (f" ({meta_parts})" if meta_parts else ""),
+            f"## {area} 추이" + (f" ({meta_parts})" if meta_parts else "") + primary_tag,
             "",
         ])
 
@@ -592,51 +628,81 @@ def build_complex_page(
             "",
         ])
 
-        # Price trend Chart.js
+        # Chart 1: Sale price trend (left axis) + Sale listing count (right axis, translucent bars)
         week_labels = [r["week"] for r in hist]
         safe_area = re.sub(r"[^a-zA-Z0-9_-]", "", area)
-        price_chart_cfg = {
-            "type": "line",
+        sale_counts = [r["sale_count"] for r in hist if r["sale_count"] is not None]
+        sale_count_max = max(sale_counts) * 2 if sale_counts else 10
+
+        sale_chart_cfg = {
+            "type": "bar",
             "data": {
                 "labels": week_labels,
                 "datasets": [
                     {
+                        "type": "line",
                         "label": "매매 일반 최저가",
                         "data": [to_eok_float(r["sale_min_normal"]) for r in hist],
                         "borderColor": "#0f766e",
                         "backgroundColor": "#0f766e",
+                        "borderWidth": 2.5,
                         "tension": 0.2,
                         "pointRadius": 5,
                         "spanGaps": True,
+                        "yAxisID": "y",
+                        "order": 1,
                     },
                     {
+                        "type": "line",
                         "label": "매매 저층·특수 최저가",
                         "data": [to_eok_float(r["sale_min_special"]) for r in hist],
                         "borderColor": "#d97706",
                         "backgroundColor": "#d97706",
+                        "borderWidth": 2,
                         "borderDash": [6, 4],
                         "tension": 0.2,
                         "pointRadius": 5,
                         "spanGaps": True,
+                        "yAxisID": "y",
+                        "order": 1,
                     },
                     {
+                        "type": "line",
                         "label": "KB시세",
                         "data": [to_eok_float(r["kb_price"]) for r in hist],
                         "borderColor": "#2563eb",
                         "backgroundColor": "#2563eb",
+                        "borderWidth": 2,
                         "tension": 0.2,
                         "pointRadius": 5,
                         "spanGaps": True,
+                        "yAxisID": "y",
+                        "order": 1,
                     },
                     {
+                        "type": "line",
                         "label": "최근 실거래가",
                         "data": [to_eok_float(r["last_trade_price"]) for r in hist],
                         "borderColor": "#dc2626",
                         "backgroundColor": "#dc2626",
+                        "borderWidth": 2,
                         "borderDash": [2, 3],
                         "tension": 0.2,
                         "pointRadius": 5,
                         "spanGaps": True,
+                        "yAxisID": "y",
+                        "order": 1,
+                    },
+                    {
+                        "type": "bar",
+                        "label": "매매 매물 수 (건)",
+                        "data": [r["sale_count"] for r in hist],
+                        "backgroundColor": "rgba(15, 118, 110, 0.22)",
+                        "borderColor": "rgba(15, 118, 110, 0.45)",
+                        "borderWidth": 1,
+                        "maxBarThickness": 44,
+                        "yAxisID": "y1",
+                        "order": 2,
                     },
                 ],
             },
@@ -644,94 +710,36 @@ def build_complex_page(
                 "plugins": {
                     "title": {
                         "display": True,
-                        "text": f"{c['name']} {area} 매매 가격 추이 (단위: 억원)",
+                        "text": f"{c['name']} {area} 매매 가격 및 매물 수 추이",
                     }
                 },
                 "scales": {
                     "y": {
                         "beginAtZero": False,
-                        "title": {"display": True, "text": "억원"},
-                    }
+                        "position": "left",
+                        "title": {"display": True, "text": "매매가 (억원)"},
+                    },
+                    "y1": {
+                        "beginAtZero": True,
+                        "suggestedMax": sale_count_max,
+                        "position": "right",
+                        "grid": {"drawOnChartArea": False},
+                        "title": {"display": True, "text": "매매 매물 수 (건)"},
+                    },
                 },
             },
         }
-        lines.append(chart_block(f"price-{c['id']}-{safe_area}", price_chart_cfg))
-
-        # Listings & Jeonse Chart.js
-        has_jeonse = any(r["jeonse_min_normal"] is not None or r["jeonse_count"] not in (None, 0) for r in hist)
-        supply_datasets: list[dict[str, Any]] = [
-            {
-                "type": "bar",
-                "label": "매매 매물 수",
-                "data": [r["sale_count"] for r in hist],
-                "backgroundColor": "rgba(15, 118, 110, 0.55)",
-                "yAxisID": "y",
-            }
-        ]
-        scales: dict[str, Any] = {
-            "y": {
-                "beginAtZero": True,
-                "position": "left",
-                "title": {"display": True, "text": "매물 수 (건)"},
-            }
-        }
-        if has_jeonse:
-            supply_datasets.append(
-                {
-                    "type": "bar",
-                    "label": "전세 매물 수",
-                    "data": [r["jeonse_count"] for r in hist],
-                    "backgroundColor": "rgba(37, 99, 235, 0.45)",
-                    "yAxisID": "y",
-                }
-            )
-            supply_datasets.append(
-                {
-                    "type": "line",
-                    "label": "전세 일반 최저가 (억원)",
-                    "data": [to_eok_float(r["jeonse_min_normal"]) for r in hist],
-                    "borderColor": "#7c3aed",
-                    "backgroundColor": "#7c3aed",
-                    "pointRadius": 5,
-                    "tension": 0.2,
-                    "spanGaps": True,
-                    "yAxisID": "y1",
-                }
-            )
-            scales["y1"] = {
-                "beginAtZero": False,
-                "position": "right",
-                "grid": {"drawOnChartArea": False},
-                "title": {"display": True, "text": "전세 (억원)"},
-            }
-
-        supply_chart_cfg = {
-            "type": "bar",
-            "data": {"labels": week_labels, "datasets": supply_datasets},
-            "options": {
-                "plugins": {
-                    "title": {
-                        "display": True,
-                        "text": f"{c['name']} {area} 매물 수" + (" 및 전세 추이" if has_jeonse else " 추이"),
-                    }
-                },
-                "scales": scales,
-            },
-        }
-        lines.append(chart_block(f"supply-{c['id']}-{safe_area}", supply_chart_cfg))
-
-        # Weekly history table (newest first)
         lines.extend([
-            "### 주차별 기록",
+            "### 매매 추이",
             "",
-            "| 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) | 메모 |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+            chart_block(f"sale-{c['id']}-{safe_area}", sale_chart_cfg),
+            "| 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for i in range(len(hist) - 1, -1, -1):
             r = hist[i]
             pr = hist[i - 1] if i > 0 else None
-            s_cnt = "-" if r["sale_count"] is None else str(r["sale_count"])
-            j_cnt = "-" if r["jeonse_count"] is None else str(r["jeonse_count"])
+            s_cnt = "-" if r["sale_count"] is None else f"{r['sale_count']}건"
             lt_txt = fmt_eok_compact(r["last_trade_price"])
             if r["last_trade_price"] is not None and r.get("last_trade_date"):
                 lt_txt = f"{lt_txt} ({r['last_trade_date'][2:]})"
@@ -742,16 +750,139 @@ def build_complex_page(
                 f"| {maybe_highlight(fmt_eok_compact(r['sale_min_normal']), r['sale_min_normal'], pr['sale_min_normal'] if pr else None)} "
                 f"| {delta_badge(r['sale_min_normal'], pr['sale_min_normal'] if pr else None)} "
                 f"| {maybe_highlight(fmt_eok_compact(r['sale_min_special']), r['sale_min_special'], pr['sale_min_special'] if pr else None)} "
-                f"| {maybe_highlight(fmt_eok_compact(r['jeonse_min_normal']), r['jeonse_min_normal'], pr['jeonse_min_normal'] if pr else None)} "
                 f"| {maybe_highlight(fmt_eok_compact(r['kb_price']), r['kb_price'], pr['kb_price'] if pr else None)} "
                 f"| {maybe_highlight(lt_txt, r['last_trade_price'], pr['last_trade_price'] if pr else None)} "
-                f"| {s_cnt} / {j_cnt} "
+                f"| {s_cnt} "
                 f"| {r.get('note') or '-'} |"
             )
 
+        lines.append("")
+
+        # Chart 2 + Table 2: Jeonse trend (completely separated from Sale)
+        has_jeonse = any(
+            r["jeonse_min_normal"] is not None
+            or r["jeonse_min_special"] is not None
+            or r["kb_jeonse"] is not None
+            or r["jeonse_count"] not in (None, 0)
+            for r in hist
+        )
+
+        lines.extend(["### 전세 추이", ""])
+        if not has_jeonse:
+            lines.extend([
+                "입주 예정(분양권) 등 전세 매물·시세가 없는 평형입니다.",
+                "",
+            ])
+        else:
+            jeonse_counts = [r["jeonse_count"] for r in hist if r["jeonse_count"] is not None]
+            jeonse_count_max = max(jeonse_counts) * 2 if jeonse_counts else 10
+            jeonse_chart_cfg = {
+                "type": "bar",
+                "data": {
+                    "labels": week_labels,
+                    "datasets": [
+                        {
+                            "type": "line",
+                            "label": "전세 일반 최저가",
+                            "data": [to_eok_float(r["jeonse_min_normal"]) for r in hist],
+                            "borderColor": "#7c3aed",
+                            "backgroundColor": "#7c3aed",
+                            "borderWidth": 2.5,
+                            "tension": 0.2,
+                            "pointRadius": 5,
+                            "spanGaps": True,
+                            "yAxisID": "y",
+                            "order": 1,
+                        },
+                        {
+                            "type": "line",
+                            "label": "전세 저층·특수 최저가",
+                            "data": [to_eok_float(r["jeonse_min_special"]) for r in hist],
+                            "borderColor": "#d97706",
+                            "backgroundColor": "#d97706",
+                            "borderWidth": 2,
+                            "borderDash": [6, 4],
+                            "tension": 0.2,
+                            "pointRadius": 5,
+                            "spanGaps": True,
+                            "yAxisID": "y",
+                            "order": 1,
+                        },
+                        {
+                            "type": "line",
+                            "label": "KB 전세시세",
+                            "data": [to_eok_float(r["kb_jeonse"]) for r in hist],
+                            "borderColor": "#2563eb",
+                            "backgroundColor": "#2563eb",
+                            "borderWidth": 2,
+                            "tension": 0.2,
+                            "pointRadius": 5,
+                            "spanGaps": True,
+                            "yAxisID": "y",
+                            "order": 1,
+                        },
+                        {
+                            "type": "bar",
+                            "label": "전세 매물 수 (건)",
+                            "data": [r["jeonse_count"] for r in hist],
+                            "backgroundColor": "rgba(124, 58, 237, 0.20)",
+                            "borderColor": "rgba(124, 58, 237, 0.45)",
+                            "borderWidth": 1,
+                            "maxBarThickness": 44,
+                            "yAxisID": "y1",
+                            "order": 2,
+                        },
+                    ],
+                },
+                "options": {
+                    "plugins": {
+                        "title": {
+                            "display": True,
+                            "text": f"{c['name']} {area} 전세 가격 및 매물 수 추이",
+                        }
+                    },
+                    "scales": {
+                        "y": {
+                            "beginAtZero": False,
+                            "position": "left",
+                            "title": {"display": True, "text": "전세가 (억원)"},
+                        },
+                        "y1": {
+                            "beginAtZero": True,
+                            "suggestedMax": jeonse_count_max,
+                            "position": "right",
+                            "grid": {"drawOnChartArea": False},
+                            "title": {"display": True, "text": "전세 매물 수 (건)"},
+                        },
+                    },
+                },
+            }
+            lines.extend([
+                chart_block(f"jeonse-{c['id']}-{safe_area}", jeonse_chart_cfg),
+                "| 주차 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+            ])
+            for i in range(len(hist) - 1, -1, -1):
+                r = hist[i]
+                pr = hist[i - 1] if i > 0 else None
+                j_cnt = "-" if r["jeonse_count"] is None else f"{r['jeonse_count']}건"
+                ratio_txt = "-"
+                if r["jeonse_min_normal"] and r["sale_min_normal"]:
+                    ratio_txt = f"{r['jeonse_min_normal'] / r['sale_min_normal'] * 100:.1f}%"
+                lines.append(
+                    f"| [{r['week']}](../weekly/{r['week']}.md) "
+                    f"| {r['date']} "
+                    f"| {maybe_highlight(fmt_eok_compact(r['jeonse_min_normal']), r['jeonse_min_normal'], pr['jeonse_min_normal'] if pr else None)} "
+                    f"| {delta_badge(r['jeonse_min_normal'], pr['jeonse_min_normal'] if pr else None)} "
+                    f"| {maybe_highlight(fmt_eok_compact(r['jeonse_min_special']), r['jeonse_min_special'], pr['jeonse_min_special'] if pr else None)} "
+                    f"| {maybe_highlight(fmt_eok_compact(r['kb_jeonse']), r['kb_jeonse'], pr['kb_jeonse'] if pr else None)} "
+                    f"| {ratio_txt} "
+                    f"| {j_cnt} |"
+                )
+            lines.append("")
+
         lines.extend([
-            "",
-            "> **매물 상세(동·층·특이사항)**: 자잘한 개별 매물 정보는 `data/weekly/YYYY-Www.csv`에 저장되어 있습니다.",
+            "> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.",
             "",
         ])
 
