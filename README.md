@@ -23,6 +23,7 @@ bundang_estate/
 │   ├── stop_chrome_pool.sh   # 전용 크롬 4개 일괄 종료
 │   ├── setup_mcp_chrome_pool.sh # Antigravity MCP 서버(chrome-1~4) 최초 1회 등록
 │   ├── collect_weekly_workflow.py # 4중 병렬 주간 수집 워크플로우 (run_workflow + flash)
+│   ├── fetch_molit_trades.py # 국토교통부 실거래가 Open API 일괄 수집 (.env의 MOLIT_API_KEY 사용)
 │   ├── validate_data.py      # 주간 CSV 정합성·이상치 검증
 │   └── build_docs.py         # data/ + config/ + notes/ → docs/ 리포트·차트·네비게이션 자동 생성
 └── docs/

@@ -43,6 +43,7 @@
 
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
 - 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
+- 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
 - 금액은 모두 **만원 단위 정수**로 저장합니다 (예: 15억 5,000만원 → `155000`).
 - 수집 후 반드시 아래 명령으로 검증 및 문서 재생성을 수행합니다:
   ```bash

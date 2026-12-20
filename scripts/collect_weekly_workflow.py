@@ -198,7 +198,9 @@ COLLECTION RULES (apply to every assigned complex & tracked area):
    - Record `dong`, `floor`, `note` for the representative lowest listings.
    - If move-in date is **more than 6 months after `{target_date}`**, record it in `*_move_in` (otherwise `""`).
    - If the broker description mentions **세안고 / 세낀 / 세입자 / 전세안고 / 임대승계**, record it in `*_tenant` (otherwise `""`).
-7. Also collect `sale_max`, `sale_count`, `jeonse_min_normal` (+ dong/floor/note), `jeonse_min_special`, `jeonse_count`, `kb_price`, `kb_jeonse`, `reb_price`, `reb_jeonse`, and `last_trade_price` / `last_trade_date` (YYYY-MM-DD) / `last_trade_floor` / `last_trade_type` (매매/입주권/분양권).
+7. Also collect `sale_max`, `sale_count`, `jeonse_min_normal` (+ dong/floor/note), `jeonse_min_special`, `jeonse_count`, `kb_price`, `kb_jeonse`, `reb_price`, `reb_jeonse`.
+   - For `complex_type == "아파트"`: you may leave `last_trade_*` empty/null because `scripts/fetch_molit_trades.py --update-week {target_week}` fills all actual trades via official MOLIT API in 2 seconds (do NOT waste clicks opening the 실거래가 tab unless already visible on screen!).
+   - For `complex_type == "아파트분양권"`: collect `last_trade_price` / `last_trade_date` / `last_trade_floor` / `last_trade_type` (입주권/분양권) from the page.
 8. Minimize unnecessary screenshots; prefer DOM/snapshot extraction so each complex finishes quickly.
 
 ASSIGNED COMPLEXES:

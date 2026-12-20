@@ -60,6 +60,9 @@
     naver_complex_id: "<단지ID>"
     naver_url: https://fin.land.naver.com/complexes/<단지ID>
     address: <도로명/지번 주소>
+    lawd_cd: "<법정동코드 5자리>"   # 예: 41131(성남 수정구), 41135(성남 분당구)
+    molit_umd_nm: <법정동명>        # 예: 신흥동, 정자동
+    molit_apt_name: <국토부 단지명> # 국토부 실거래가 API 매칭용 정식 단지명
     complex_type: 아파트            # 아파트 | 아파트분양권
     households: 0
     buildings: 0

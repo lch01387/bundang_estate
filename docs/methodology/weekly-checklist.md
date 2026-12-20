@@ -23,6 +23,10 @@
 ```bash
 # [매주] 2) 수집 완료 후 전용 크롬 4개만 일괄 종료
 ./scripts/stop_chrome_pool.sh
+
+# [매주] 3) 국토부 실거래가 Open API 일괄 조회 및 주간 CSV 실거래 자동 반영 (~2초)
+# (로컬 .env의 MOLIT_API_KEY 사용; gitignored)
+python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www
 ```
 
 ### B. 단건/수동 확인 기준
