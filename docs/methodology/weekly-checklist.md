@@ -6,10 +6,30 @@
 
 ## 1. 데이터 수집 (`data/weekly/YYYY-Www.csv`)
 
+### A. 4중 병렬 전용 크롬 수집 (권장 — 20개 단지 고속 업데이트)
+
+최초 1회만 MCP 서버(`chrome-1`~`chrome-4`)를 등록한 뒤, 매주 아래 순서로 실행합니다.
+
+```bash
+# [최초 1회] 4개 전용 크롬 MCP 등록 후 새 agy 세션 시작
+./scripts/setup_mcp_chrome_pool.sh
+
+# [매주] 1) 전용 크롬 4개 자동 기동 (포트 9321~9324, Allow 팝업 없음, 개인 크롬 분리)
+./scripts/start_chrome_pool.sh
+```
+
+이후 Antigravity에서 *"이번 주(`YYYY-Www`) 4중 병렬 워크플로우로 수집해줘"*라고 요청하면 `scripts/collect_weekly_workflow.py`가 `config/complexes.yaml`의 단지를 4개 워커(`chrome-1`~`chrome-4`, `flash` 모델)에 자동 분배해 수집하고 `data/weekly/YYYY-Www.csv`까지 병합합니다.
+
+```bash
+# [매주] 2) 수집 완료 후 전용 크롬 4개만 일괄 종료
+./scripts/stop_chrome_pool.sh
+```
+
+### B. 단건/수동 확인 기준
+
 1. 직전 주차 CSV를 복사하거나 템플릿으로 이번 주차 파일(`data/weekly/YYYY-Www.csv`)을 생성합니다.
 2. `config/complexes.yaml`에 등록된 단지 × 추적 평형별로 아래 항목을 조사합니다.
-   - **Npay 부동산 (`/browser` + 로컬 크롬 원격 디버깅)**
-     - 크롬 주소창에서 `chrome://inspect/#remote-debugging` 활성화 확인
+   - **Npay 부동산**
      - 각 단지의 `naver_url`로 이동 → 추적 평형(`naver_area_label`) 필터 선택 → **동일매물 묶기 ON**
      - **매매** 낮은가격순 정렬:
        - 일반 매물(4층 이상 — 급매·세낀 매물·늦은 입주 포함) 최저가 + 동·층·향 기록 (+ 입주가능일 6개월 이후 및 소개문구 세낀 매물 표기 시 DB 컬럼 기록)

@@ -19,6 +19,10 @@ bundang_estate/
 │   └── weekly/               # 주차별 원본 CSV (YYYY-Www.csv, 만원 단위 정수 + 동/층 상세)
 ├── notes/                    # 단지별 정성 메모 (빌드 시 단지 페이지 하단에 자동 병합)
 ├── scripts/
+│   ├── start_chrome_pool.sh  # 4중 병렬 수집용 전용 크롬 4개 기동 (포트 9321~9324)
+│   ├── stop_chrome_pool.sh   # 전용 크롬 4개 일괄 종료
+│   ├── setup_mcp_chrome_pool.sh # Antigravity MCP 서버(chrome-1~4) 최초 1회 등록
+│   ├── collect_weekly_workflow.py # 4중 병렬 주간 수집 워크플로우 (run_workflow + flash)
 │   ├── validate_data.py      # 주간 CSV 정합성·이상치 검증
 │   └── build_docs.py         # data/ + config/ + notes/ → docs/ 리포트·차트·네비게이션 자동 생성
 └── docs/

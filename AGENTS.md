@@ -39,9 +39,10 @@
 4. **등록 및 빌드**
    - 사용자 확정 후 `config/complexes.yaml`에 등록하고, 필요 시 해당 주차 `data/weekly/YYYY-Www.csv`를 갱신한 뒤 `scripts/validate_data.py`와 `scripts/build_docs.py`를 실행합니다.
 
-## 3. 주간 업데이트 프로토콜
+## 3. 주간 업데이트 프로토콜 (4중 병렬 전용 크롬 지원)
 
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
+- 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
 - 금액은 모두 **만원 단위 정수**로 저장합니다 (예: 15억 5,000만원 → `155000`).
 - 수집 후 반드시 아래 명령으로 검증 및 문서 재생성을 수행합니다:
   ```bash
