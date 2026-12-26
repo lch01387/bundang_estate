@@ -204,17 +204,34 @@ if only_ids:
 if not complexes:
     raise RuntimeError("No matching complexes found in config/complexes.yaml")
 
-# Balance shards by number of tracked areas (greedy LPT scheduling)
-buckets: list[list[dict[str, Any]]] = [[] for _ in range(min(num_workers, len(complexes)))]
-bucket_loads = [0] * len(buckets)
-for c in sorted(complexes, key=lambda x: len(x.get("tracked_areas", [])), reverse=True):
-    min_idx = min(range(len(buckets)), key=lambda i: bucket_loads[i])
-    buckets[min_idx].append(c)
-    bucket_loads[min_idx] += max(1, len(c.get("tracked_areas", [])))
+# Balance shards by individual (complex, area) pair so multi-area complexes don't bottleneck 1 worker
+area_items: list[tuple[dict[str, Any], dict[str, Any]]] = []
+for c in complexes:
+    for a in c.get("tracked_areas", []):
+        area_items.append((c, a))
+
+worker_cnt = min(num_workers, len(area_items))
+raw_buckets: list[list[tuple[dict[str, Any], dict[str, Any]]]] = [[] for _ in range(worker_cnt)]
+for idx, pair in enumerate(area_items):
+    raw_buckets[idx % worker_cnt].append(pair)
+
+# Regroup each worker's assigned (complex, area) pairs into complex objects
+buckets: list[list[dict[str, Any]]] = []
+for rb in raw_buckets:
+    by_cid: dict[str, dict[str, Any]] = {}
+    for c, a in rb:
+        cid = c["id"]
+        if cid not in by_cid:
+            by_cid[cid] = {**c, "tracked_areas": []}
+        by_cid[cid]["tracked_areas"].append(a)
+    buckets.append(list(by_cid.values()))
 
 for idx, b in enumerate(buckets, start=1):
-    names = [f"{c['name']}({len(c.get('tracked_areas', []))})" for c in b]
-    log(f"Worker chrome-{idx} (port {9320 + idx}): {', '.join(names)}")
+    labels = [
+        f"{c['name']}[{','.join(str(a['area_type']) for a in c['tracked_areas'])}]"
+        for c in b
+    ]
+    log(f"Worker chrome-{idx} (port {9320 + idx}): {', '.join(labels)}")
 
 
 def build_worker_prompt(worker_idx: int, assigned: list[dict[str, Any]]) -> str:

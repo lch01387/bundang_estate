@@ -16,23 +16,24 @@
 ## 59A 추이 (84.38㎡ / 전용 59.83㎡ / 1101세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W51)</div><div class="kpi-value">14억 9,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억 2,920</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W52)</div><div class="kpi-value">14억 5,000</div><div class="kpi-sub"><span class="delta-down">▼ -4,000만</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억 2,920</div><div class="kpi-sub"><span class="delta-flat">보합</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">-</div><div class="kpi-sub">-</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">10억 2,025</div><div class="kpi-sub">2026-11-07 · 2층 (분양권)</div></div>
-  <div class="kpi-card"><div class="kpi-label">매물 수 (매매 / 전세)</div><div class="kpi-value">13 / 0</div><div class="kpi-sub">동일매물 묶기 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">9억 5,270</div><div class="kpi-sub">2026-12-14 · 4층 (분양권)</div></div>
+  <div class="kpi-card"><div class="kpi-label">매물 수 (매매 / 전세)</div><div class="kpi-value">15 / 0</div><div class="kpi-sub">동일매물 묶기 기준</div></div>
 </div>
 
 ### 매매 추이
 
 <div class="chart-box"><canvas id="sale-sanseong_harriston-59A"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-sanseong_harriston-59A">
-{"type": "bar", "data": {"labels": ["2026-W51"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [14.9], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [13.292], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [null], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [10.2025], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [13], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역헤리스톤 59A 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 26, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [14.9, 14.5], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [13.292, 13.292], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [null, null], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [10.2025, 9.527], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [13, 15], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역헤리스톤 59A 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 30, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| [2026-W52](../weekly/2026-W52.md) | 2026-12-26 | <span class="changed-cell">14.50억</span> | <span class="delta-down">▼ -4,000만</span> | 13.29억 | - | <span class="changed-cell">9.53억 (26-12-14)</span> | 15건 | 84A㎡ 분양권·입주권 15건(13.29~16.5억), 최근 실거래 26.12.14 직거래 9억5,270(분양권 4층) |
 | [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 14.90억 | <span class="delta-flat">-</span> | 13.29억 | - | 10.20억 (26-11-07) | 13건 | 2층 급매 분양권 13.29억 / 고층 입주권 14.9억 / 중층 분양권 15.5억 |
 
 ### 전세 추이
@@ -44,11 +45,11 @@
 ## 59B 추이 (85.69㎡ / 전용 59.85㎡ / 338세대)
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W51)</div><div class="kpi-value">15억 4,490</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억 9,890</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W52)</div><div class="kpi-value">15억 4,490</div><div class="kpi-sub"><span class="delta-flat">보합</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억 9,890</div><div class="kpi-sub"><span class="delta-flat">보합</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">-</div><div class="kpi-sub">-</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">10억 4,580</div><div class="kpi-sub">2026-11-06 · 25층 (분양권)</div></div>
+  <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">15억 1,626</div><div class="kpi-sub">2026-12-02 · 15층 (분양권)</div></div>
   <div class="kpi-card"><div class="kpi-label">매물 수 (매매 / 전세)</div><div class="kpi-value">6 / 0</div><div class="kpi-sub">동일매물 묶기 기준</div></div>
 </div>
 
@@ -56,11 +57,12 @@
 
 <div class="chart-box"><canvas id="sale-sanseong_harriston-59B"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-sanseong_harriston-59B">
-{"type": "bar", "data": {"labels": ["2026-W51"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [15.449], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [13.989], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [null], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [10.458], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [6], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역헤리스톤 59B 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 12, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [15.449, 15.449], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [13.989, 13.989], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [null, null], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [10.458, 15.1626], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [6, 6], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역헤리스톤 59B 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 12, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| [2026-W52](../weekly/2026-W52.md) | 2026-12-26 | 15.45억 | <span class="delta-flat">보합</span> | 13.99억 | - | <span class="changed-cell">15.16억 (26-12-02)</span> | 6건 | 양도세 매수부담 특수 13.99억 vs 일반 분양권 15.45억, 12/2 실거래 15.16억(15층) |
 | [2026-W51](../weekly/2026-W51.md) | 2026-12-20 | 15.45억 | <span class="delta-flat">-</span> | 13.99억 | - | 10.46억 (26-11-06) | 6건 | 양도세 매수부담 특수 13.99억 vs 일반 분양권 15.45억 |
 
 ### 전세 추이

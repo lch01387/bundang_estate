@@ -60,6 +60,7 @@ extra_javascript:
 nav:
   - 전체 요약: index.md
   - 주간 요약:
+      - 2026-W52: weekly/2026-W52.md
       - 2026-W51: weekly/2026-W51.md
   - 단지별 추이:
       - 구성남:
