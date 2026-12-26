@@ -6,9 +6,9 @@
 
 <div class="kpi-grid kpi-grid-4">
   <div class="kpi-card"><div class="kpi-label">최신 기준 주차</div><div class="kpi-value">2026-W52</div><div class="kpi-sub">2026-12-26</div></div>
-  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">4개 / 9개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">5개 / 11개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>
   <div class="kpi-card"><div class="kpi-label">전주 대비 가격 변동</div><div class="kpi-value">2건</div><div class="kpi-sub">대표 평형 · 직전 주차 대비</div></div>
-  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">15.07억</div><div class="kpi-sub">일반 매물 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">15.74억</div><div class="kpi-sub">일반 매물 기준</div></div>
 </div>
 
 ## 이번 주 가격 변동 하이라이트 (대표 평형)
@@ -27,18 +27,19 @@
 | <span class="tag-region">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | **59A** (+1) | <span class="changed-cell">14.50억</span> | <span class="delta-down">▼ -4,000만</span> | 13.29억 | - | - | <span class="changed-cell">9.53억 (26-12)</span> | 15 / 0 |
 | <span class="tag-region">분당</span> | [상록라이프](complexes/bundang_sangnok_life.md) | **20평(49)** | 15.20억 | <span class="delta-flat">보합</span> | 15.00억 | 5.80억 | 15.00억 | 15.50억 (26-06) | 5 / 4 |
 | <span class="tag-region">분당</span> | [한솔6단지주공](complexes/bundang_hansol_6.md) | **26평(58.71)** (+1) | 16.10억 | <span class="delta-flat">-</span> | 16.00억 | 5.00억 | 15.55억 | 16.20억 (26-12) | 6 / 1 |
+| <span class="tag-region">분당</span> | [상록우성](complexes/bundang_sangnok_woosung.md) | **55A(74㎡)** (+1) | 18.40억 | <span class="delta-flat">-</span> | - | 5.80억 | 18.00억 | 19.00억 (26-10) | 6 / 3 |
 
 ## 단지별 현재 가격 비교
 
 <div class="chart-box"><canvas id="overview-price-compare"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-price-compare">
-{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)", "상록라이프 (20평(49))", "한솔6단지주공 (26평(58.71))"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.5, 14.5, 15.2, 16.1], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [null, 13.292, 15.0, 16.0], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [15.0, null, 15.0, 15.55], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 9.527, 15.5, 16.2], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026-W52, 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)", "상록라이프 (20평(49))", "한솔6단지주공 (26평(58.71))", "상록우성 (55A(74㎡))"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.5, 14.5, 15.2, 16.1, 18.4], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [null, 13.292, 15.0, 16.0, null], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [15.0, null, 15.0, 15.55, 18.0], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 9.527, 15.5, 16.2, 19.0], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026-W52, 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 
 ## 권역별 추이 비교
 
 <div class="chart-box"><canvas id="overview-region-trend"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-region-trend">
-{"type": "line", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.5], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 15.65], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "line", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.5], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 16.57], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 

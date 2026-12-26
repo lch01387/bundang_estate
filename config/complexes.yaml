@@ -181,3 +181,46 @@ complexes:
         type_households: 179
         exclude_special_types: true
     selection_reason: 분당 정자동 리모델링 선두 주공 단지 (포스코이앤씨 선정 완료 · 전용 58㎡대 24평/26평 추적, 대표 26평)
+
+  - id: bundang_sangnok_woosung
+    name: 상록우성
+    region: 분당
+    sub_region: 정자역
+    naver_complex_id: "2645"
+    naver_url: https://fin.land.naver.com/complexes/2645
+    address: 경기도 성남시 분당구 내정로 55 (정자동 121)
+    lawd_cd: "41135"
+    molit_umd_nm: 정자동
+    molit_apt_name: 상록마을(우성)1
+    complex_type: 아파트
+    households: 1762
+    buildings: 27
+    completion_date: "1994-06"
+    parking_per_household: 1.16
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 10.9
+      stage: 단독 재건축 주민대표단 승인 완료 (2026.09 분당 2차 최초 · 조합 방식 확정)
+      note: 특별정비예정구역 제36구역, 사전 동의율 90%+, 2026.05~07 주민제안서 접수 → 2026.09 성남시 주민대표단 승인 · 용적률 206% / 건폐율 19% · 74.18A㎡ 추정 대지지분 약 10.9평 (77.05B㎡ 약 11.3평)
+    location_variance:
+      has_variance: true
+      note: 정자역(신분당선·수인분당선) 도보 6분(324m) · 성남신기초 도보 6분 · 27개동 대단지로 역 인접 동과 내측 동 편차 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 55A(74㎡)
+        is_primary: true
+        naver_area_label: 74.18A㎡
+        naver_pyeong_no: 1
+        supply_m2: 74.18
+        exclusive_m2: 55.14
+        type_households: 160
+        exclude_special_types: true
+      - area_type: 57B(77㎡)
+        is_primary: false
+        naver_area_label: 77.05B㎡
+        naver_pyeong_no: 7
+        supply_m2: 77.05
+        exclusive_m2: 57.27
+        type_households: 58
+        exclude_special_types: true
+    selection_reason: 분당 정자역 도보 6분 단독 재건축 선두 대단지 (소형 전용 55.14/57.27㎡ 추적, 대표 55A)

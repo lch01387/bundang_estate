@@ -69,6 +69,7 @@ nav:
       - 분당:
           - 상록라이프: complexes/bundang_sangnok_life.md
           - 한솔6단지주공: complexes/bundang_hansol_6.md
+          - 상록우성: complexes/bundang_sangnok_woosung.md
   - 조사 방법:
       - methodology/index.md
       - 단지 추가 절차: methodology/complex-onboarding.md
