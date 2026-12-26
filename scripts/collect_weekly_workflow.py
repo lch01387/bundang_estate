@@ -275,12 +275,14 @@ def build_worker_prompt(worker_idx: int, assigned: list[dict[str, Any]]) -> str:
     return f"""You are Chrome Worker #{worker_idx} collecting weekly Korean apartment market data for `{target_week}` (as of `{target_date}`).
 
 STRICT BROWSER ISOLATION & SPEED PROTOCOL:
-- ONLY use MCP tools belonging to `{mcp_name}` (dedicated Chrome on port {9320 + worker_idx}, `pageId: 1`).
+- ONLY use MCP tools belonging to `{mcp_name}` (dedicated Chrome on port {9320 + worker_idx}).
 - NEVER call tools from other `chrome-*` servers.
+- First call `list_pages` on `{mcp_name}` (`{{}}`) to get the active `pageId` (it may not be 1 after a Chrome restart), then reuse that `pageId` for all calls!
 - Do NOT take screenshots! Use `navigate_page` + `evaluate_script` (with `waitForStableDom: false`) to read rendered text super fast!
 - Tool schemas (exact args):
-  - `navigate_page`: `{{"pageId": 1, "type": "url", "url": "<URL>"}}`
-  - `evaluate_script`: `{{"pageId": 1, "waitForStableDom": false, "function": "() => ..."}}`
+  - `list_pages`: `{{}}`
+  - `navigate_page`: `{{"pageId": <ID>, "type": "url", "url": "<URL>"}}`
+  - `evaluate_script`: `{{"pageId": <ID>, "waitForStableDom": false, "function": "() => ..."}}`
   - You can click the `"가격순"` sort button inside `evaluate_script` (find button whose textContent includes `'가격순'`, click it once, wait 600ms, then read the listing panel text) so listings are sorted lowest-price-first in ONE call!
 - Do NOT bypass any CAPTCHA, anti-bot challenge, or access control. If blocked, stop that complex and record the message in `errors`.
 

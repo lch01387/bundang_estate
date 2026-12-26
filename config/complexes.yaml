@@ -138,3 +138,46 @@ complexes:
         type_households: 72
         exclude_special_types: true
     selection_reason: 분당 정자역 역세권·탄천 인접 재건축 추진 구축 (20평형 소형 대지지분·시세 추적)
+
+  - id: bundang_hansol_6
+    name: 한솔6단지주공
+    region: 분당
+    sub_region: 정자역
+    naver_complex_id: "2784"
+    naver_url: https://fin.land.naver.com/complexes/2784
+    address: 경기도 성남시 분당구 내정로 54 (정자동 117)
+    lawd_cd: "41135"
+    molit_umd_nm: 정자동
+    molit_apt_name: 한솔마을(6단지)(주공)
+    complex_type: 아파트
+    households: 1039
+    buildings: 12
+    completion_date: "1995-06"
+    parking_per_household: 1.29
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 13.3
+      stage: 리모델링 시공사 선정 완료 (2026.09 포스코이앤씨, 더샵 분당베르티체 제안)
+      note: 2026.01 조합설립 인가 → 2026.09 포스코이앤씨 선정(찬성 90.6%, 1,039→1,149세대 수평·별동 증축 계획), 안전진단·통합심의 준비 · 용적률 173% / 건폐율 13% · 24/26평 추정 대지지분 약 13.3평 (단지 평균 10.3평)
+    location_variance:
+      has_variance: false
+      note: 한솔초 도보 4분 · 정자역 도보 16분(828m) · 12개동 소형~중소형 복도식 주공 단지
+      dong_filter: null
+    tracked_areas:
+      - area_type: 24평(58.19)
+        is_primary: false
+        naver_area_label: 80.13㎡
+        naver_pyeong_no: 3
+        supply_m2: 80.13
+        exclusive_m2: 58.19
+        type_households: 177
+        exclude_special_types: true
+      - area_type: 26평(58.71)
+        is_primary: true
+        naver_area_label: 83.99㎡
+        naver_pyeong_no: 4
+        supply_m2: 83.99
+        exclusive_m2: 58.71
+        type_households: 179
+        exclude_special_types: true
+    selection_reason: 분당 정자동 리모델링 선두 주공 단지 (포스코이앤씨 선정 완료 · 전용 58㎡대 24평/26평 추적, 대표 26평)
