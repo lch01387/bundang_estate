@@ -118,9 +118,9 @@ def normalize_name(s: str) -> str:
 
 
 def match_area_type(complex_cfg: dict[str, Any], exclu_ar: float) -> str | None:
-    """Match a transaction's exclusive area (㎡) to the closest tracked area within ±0.35㎡."""
+    """Match a transaction's exclusive area (㎡) to the closest tracked area within ±0.05㎡."""
     best_type: str | None = None
-    best_diff = 0.35
+    best_diff = 0.05
     for area in complex_cfg.get("tracked_areas", []):
         target_ar = area.get("exclusive_m2")
         if target_ar is None:

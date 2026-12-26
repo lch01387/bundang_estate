@@ -224,3 +224,73 @@ complexes:
         type_households: 58
         exclude_special_types: true
     selection_reason: 분당 정자역 도보 6분 단독 재건축 선두 대단지 (소형 전용 55.14/57.27㎡ 추적, 대표 55A)
+
+  - id: songpa_helio_city
+    name: 헬리오시티
+    region: 송파
+    sub_region: 송파역
+    naver_complex_id: "111515"
+    naver_url: https://fin.land.naver.com/complexes/111515
+    address: 서울시 송파구 송파대로 345 (가락동)
+    lawd_cd: "11710"
+    molit_umd_nm: 가락동
+    molit_apt_name: 헬리오시티
+    complex_type: 아파트
+    households: 9510
+    buildings: 84
+    completion_date: "2018-12"
+    parking_per_household: 1.32
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 해당없음 (2018년 가락시영 재건축 준공)
+      note: 현대산업개발·현대건설·삼성물산 컨소시엄 · 용적률 285% / 건폐율 19%
+    location_variance:
+      has_variance: true
+      note: 84개동(1~5단지) 매머드 대단지로 송파역 초역세권 동(1·2단지) vs 석촌·가락시장역 방면 동 및 초등학교(해누리초/가락초) 배정 동 간 입지 편차 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59A(84㎡)
+        is_primary: true
+        naver_area_label: 84.1A㎡
+        naver_pyeong_no: 7
+        supply_m2: 84.1
+        exclusive_m2: 59.96
+        type_households: 746
+        exclude_special_types: true
+    selection_reason: 참고용 (송파)
+
+  - id: jamsil_parkrio
+    name: 파크리오
+    region: 잠실
+    sub_region: 잠실나루·몽촌토성역
+    naver_complex_id: "22675"
+    naver_url: https://fin.land.naver.com/complexes/22675
+    address: 서울시 송파구 올림픽로 435 (신천동)
+    lawd_cd: "11710"
+    molit_umd_nm: 신천동
+    molit_apt_name: 파크리오
+    complex_type: 아파트
+    households: 6864
+    buildings: 66
+    completion_date: "2008-08"
+    parking_per_household: 1.42
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 해당없음 (2008년 잠실시영 재건축 준공)
+      note: 현대건설 외 5개사 · 용적률 283% / 건폐율 14% · 잠실아파트지구단위계획구역
+    location_variance:
+      has_variance: true
+      note: 66개동(1~3단지) 대단지로 잠실나루역(2호선)·몽촌토성역(8호선)·한강/올림픽공원 인접 동 및 배정 초등학교(잠현초/잠실초)별 입지 편차 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59A(86㎡)
+        is_primary: true
+        naver_area_label: 86.85A㎡
+        naver_pyeong_no: 3
+        supply_m2: 86.85
+        exclusive_m2: 59.95
+        type_households: 600
+        exclude_special_types: true
+    selection_reason: 참고용 (잠실)
