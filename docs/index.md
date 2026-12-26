@@ -15,21 +15,21 @@
 
 | 권역 | 단지명 | 평형 | 변동 항목 | 전주 → 금주 | 변동폭 |
 | :--- | :--- | :---: | :--- | :---: | :---: |
-| <span class="tag-region">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | 74B | KB시세 | 14.90억 → **15.00억** | <span class="delta-up">▲ +1,000만</span> |
-| <span class="tag-region">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | 59A | 매매 일반 최저 | 14.90억 → **14.50억** | <span class="delta-down">▼ -4,000만</span> |
-| <span class="tag-region">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | 59A | 최근 실거래 | 10.20억 → **9.53억** | <span class="delta-down">▼ -6,755만</span> |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | 74B | KB시세 | 14.90억 → **15.00억** | <span class="delta-up">▲ +1,000만</span> |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | 59A | 매매 일반 최저 | 14.90억 → **14.50억** | <span class="delta-down">▼ -4,000만</span> |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | 59A | 최근 실거래 | 10.20억 → **9.53억** | <span class="delta-down">▼ -6,755만</span> |
 
 ## 전체 단지 최신 현황 — 대표 평형 (컬럼 클릭 시 정렬)
 
 | 권역 | 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| <span class="tag-region">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | **74B** (+3) | 14.50억 | <span class="delta-flat">보합</span> | - | 6.30억 | <span class="changed-cell">15.00억</span> | 15.40억 (26-11) | 95 / 38 |
-| <span class="tag-region">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | **59A** (+1) | <span class="changed-cell">14.50억</span> | <span class="delta-down">▼ -4,000만</span> | 13.29억 | - | - | <span class="changed-cell">9.53억 (26-12)</span> | 15 / 0 |
-| <span class="tag-region">분당</span> | [상록라이프](complexes/bundang_sangnok_life.md) | **20평(49)** | 15.20억 | <span class="delta-flat">보합</span> | 15.00억 | 5.80억 | 15.00억 | 15.50억 (26-06) | 5 / 4 |
-| <span class="tag-region">분당</span> | [한솔6단지주공](complexes/bundang_hansol_6.md) | **26평(58.71)** (+1) | 16.10억 | <span class="delta-flat">-</span> | 16.00억 | 5.00억 | 15.55억 | 16.20억 (26-12) | 6 / 1 |
-| <span class="tag-region">분당</span> | [상록우성](complexes/bundang_sangnok_woosung.md) | **55A(74㎡)** (+1) | 18.40억 | <span class="delta-flat">-</span> | - | 5.80억 | 18.00억 | 19.00억 (26-10) | 6 / 3 |
-| <span class="tag-region">송파</span> | [헬리오시티](complexes/songpa_helio_city.md) | **59A(84㎡)** | 23.00억 | <span class="delta-flat">-</span> | - | 10.40억 | 24.75억 | 24.50억 (26-12) | 173 / 83 |
-| <span class="tag-region">잠실</span> | [파크리오](complexes/jamsil_parkrio.md) | **59A(86㎡)** | 23.40억 | <span class="delta-flat">-</span> | - | 11.00억 | 24.65억 | 26.00억 (26-10) | 132 / 7 |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | **74B** (+3) | 14.50억 | <span class="delta-flat">보합</span> | - | 6.30억 | <span class="changed-cell">15.00억</span> | 15.40억 (26-11) | 95 / 38 |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | **59A** (+1) | <span class="changed-cell">14.50억</span> | <span class="delta-down">▼ -4,000만</span> | 13.29억 | - | - | <span class="changed-cell">9.53억 (26-12)</span> | 15 / 0 |
+| <span class="tag-region tag-region--bundang">분당</span> | [상록라이프](complexes/bundang_sangnok_life.md) | **20평(49)** | 15.20억 | <span class="delta-flat">보합</span> | 15.00억 | 5.80억 | 15.00억 | 15.50억 (26-06) | 5 / 4 |
+| <span class="tag-region tag-region--bundang">분당</span> | [한솔6단지주공](complexes/bundang_hansol_6.md) | **26평(58.71)** (+1) | 16.10억 | <span class="delta-flat">-</span> | 16.00억 | 5.00억 | 15.55억 | 16.20억 (26-12) | 6 / 1 |
+| <span class="tag-region tag-region--bundang">분당</span> | [상록우성](complexes/bundang_sangnok_woosung.md) | **55A(74㎡)** (+1) | 18.40억 | <span class="delta-flat">-</span> | - | 5.80억 | 18.00억 | 19.00억 (26-10) | 6 / 3 |
+| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](complexes/songpa_helio_city.md) | **59A(84㎡)** | 23.00억 | <span class="delta-flat">-</span> | - | 10.40억 | 24.75억 | 24.50억 (26-12) | 173 / 83 |
+| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](complexes/jamsil_parkrio.md) | **59A(86㎡)** | 23.40억 | <span class="delta-flat">-</span> | - | 11.00억 | 24.65억 | 26.00억 (26-10) | 132 / 7 |
 
 ## 단지별 현재 가격 비교
 
@@ -42,6 +42,6 @@
 
 <div class="chart-box"><canvas id="overview-region-trend"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-region-trend">
-{"type": "line", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.5], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 16.57], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "송파 평균 매매 최저가", "data": [null, 23.0], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "잠실 평균 매매 최저가", "data": [null, 23.4], "borderColor": "#d97706", "backgroundColor": "#d97706", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "line", "data": {"labels": ["2026-W51", "2026-W52"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.5], "borderColor": "#0d9488", "backgroundColor": "#0d9488", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 16.57], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "송파 평균 매매 최저가", "data": [null, 23.0], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "잠실 평균 매매 최저가", "data": [null, 23.4], "borderColor": "#ea580c", "backgroundColor": "#ea580c", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 

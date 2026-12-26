@@ -1,6 +1,6 @@
 # 파크리오
 
-<span class="tag-region">잠실 · 잠실나루·몽촌토성역</span> · [아파트 · Npay 부동산 바로가기](https://fin.land.naver.com/complexes/22675){ target="_blank" }
+<div class="complex-meta-bar complex-meta-bar--jamsil"><span class="tag-region tag-region--jamsil">잠실 · 잠실나루·몽촌토성역</span> <span>아파트</span> · <a href="https://fin.land.naver.com/complexes/22675" target="_blank" rel="noopener">Npay 부동산 바로가기 ↗</a></div>
 
 ## 단지 개요
 

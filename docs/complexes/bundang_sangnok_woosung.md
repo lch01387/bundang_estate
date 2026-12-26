@@ -1,6 +1,6 @@
 # 상록우성
 
-<span class="tag-region">분당 · 정자역</span> · [아파트 · Npay 부동산 바로가기](https://fin.land.naver.com/complexes/2645){ target="_blank" }
+<div class="complex-meta-bar complex-meta-bar--bundang"><span class="tag-region tag-region--bundang">분당 · 정자역</span> <span>아파트</span> · <a href="https://fin.land.naver.com/complexes/2645" target="_blank" rel="noopener">Npay 부동산 바로가기 ↗</a></div>
 
 ## 단지 개요
 

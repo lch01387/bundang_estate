@@ -51,6 +51,30 @@ PALETTE = [
 ]
 
 
+REGION_META: dict[str, tuple[str, str]] = {
+    "구성남": ("guseongnam", "#0d9488"),
+    "분당": ("bundang", "#2563eb"),
+    "송파": ("songpa", "#7c3aed"),
+    "잠실": ("jamsil", "#ea580c"),
+}
+
+
+def region_slug(region: str) -> str:
+    return REGION_META.get(region, ("default", "#475569"))[0]
+
+
+def region_color(region: str, fallback_idx: int) -> str:
+    if region in REGION_META:
+        return REGION_META[region][1]
+    return PALETTE[fallback_idx % len(PALETTE)]
+
+
+def region_badge(region: str, sub_region: str | None = None) -> str:
+    slug = region_slug(region)
+    label = f"{region} · {sub_region}" if sub_region else region
+    return f'<span class="tag-region tag-region--{slug}">{label}</span>'
+
+
 def parse_opt_int(raw: str | None) -> int | None:
     if raw is None:
         return None
@@ -257,7 +281,7 @@ def build_overview(
         for c, r, changes in changed_items:
             for label, p_val, c_val in changes:
                 lines.append(
-                    f"| <span class=\"tag-region\">{c['region']}</span> "
+                    f"| {region_badge(c['region'])} "
                     f"| [{c['name']}](complexes/{c['id']}.md) "
                     f"| {r['area_type']} "
                     f"| {label} "
@@ -298,7 +322,7 @@ def build_overview(
             lt_txt = f"{lt_txt} ({r['last_trade_date'][2:7]})"
 
         lines.append(
-            f"| <span class=\"tag-region\">{c['region']}</span> "
+            f"| {region_badge(c['region'])} "
             f"| [{c['name']}](complexes/{c['id']}.md) "
             f"| {area_label} "
             f"| {maybe_highlight(fmt_eok_compact(s_norm), s_norm, p_norm)} "
@@ -380,7 +404,7 @@ def build_overview(
                 and (v := effective_sale_min(r)) is not None
             ]
             series.append(round(sum(vals) / len(vals) / 10000, 2) if vals else None)
-        color = PALETTE[idx % len(PALETTE)]
+        color = region_color(region, idx)
         region_datasets.append(
             {
                 "label": f"{region} 평균 매매 최저가",
@@ -468,7 +492,7 @@ def build_weekly_report(
     else:
         for region, items in changed_by_region.items():
             lines.extend([
-                f"### {region}",
+                f"### {region_badge(region)}",
                 "",
                 "| 단지명 | 평형 | 변동 항목 | 전주 | 금주 | 변동폭 | 메모 |",
                 "| :--- | :---: | :--- | :---: | :---: | :---: | :--- |",
@@ -498,7 +522,7 @@ def build_weekly_report(
 
     for region, region_rows in rows_by_region.items():
         lines.extend([
-            f"### {region}",
+            f"### {region_badge(region)}",
             "",
             "| 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) | 비고 |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
@@ -554,13 +578,16 @@ def build_complex_page(
         if c.get("parking_per_household") is not None
         else "-"
     )
-    sub_reg = f" · {c['sub_region']}" if c.get("sub_region") else ""
+    reg_slug = region_slug(c["region"])
 
     lines = [
         f"# {c['name']}",
         "",
-        f'<span class="tag-region">{c["region"]}{sub_reg}</span> '
-        f"· [{c['complex_type']} · Npay 부동산 바로가기]({c['naver_url']}){{ target=\"_blank\" }}",
+        f'<div class="complex-meta-bar complex-meta-bar--{reg_slug}">'
+        f'{region_badge(c["region"], c.get("sub_region"))} '
+        f'<span>{c["complex_type"]}</span> · '
+        f'<a href="{c["naver_url"]}" target="_blank" rel="noopener">Npay 부동산 바로가기 ↗</a>'
+        f"</div>",
         "",
         "## 단지 개요",
         "",

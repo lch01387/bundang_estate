@@ -1,6 +1,6 @@
 # 산성역헤리스톤
 
-<span class="tag-region">구성남 · 산성역</span> · [아파트분양권 · Npay 부동산 바로가기](https://fin.land.naver.com/complexes/170718){ target="_blank" }
+<div class="complex-meta-bar complex-meta-bar--guseongnam"><span class="tag-region tag-region--guseongnam">구성남 · 산성역</span> <span>아파트분양권</span> · <a href="https://fin.land.naver.com/complexes/170718" target="_blank" rel="noopener">Npay 부동산 바로가기 ↗</a></div>
 
 ## 단지 개요
 
