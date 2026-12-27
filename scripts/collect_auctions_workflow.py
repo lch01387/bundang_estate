@@ -276,8 +276,9 @@ SEARCH STEPS ON `courtauction.go.kr`:
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_rletCortOfc`), 대분류 `건물`, 중분류 `주거용건물`, 소분류 `아파트`, click `mf_wfm_mainFrame_btn_gdsDtlSrch`, set page size to `40` (and paginate if >40).
 2. **매각예정물건** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ157M00.xml`):
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslSchdGdsCortOfc`), `건물 > 주거용건물 > 아파트`, click `mf_wfm_mainFrame_btn_dspslSchdGdsSrch`, set page size to `40`.
-3. **매각결과검색** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ158M00.xml`):
-   - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslRsltSrchCortOfc`), result `매각`, search and check for any sold apartments matching our target complexes.
+3. **매각결과검색** (`https://www.courtauction.go.kr/pgj/index.on` → 메뉴 `경매물건 > 매각결과검색`, `PGJ158M00.xml`):
+   - **7-DAY RETENTION NOTE**: `courtauction.go.kr` only retains sold results for **7 days** after the sale date (no date-range search). For regular weekly runs (past 7 days), query `courtauction.go.kr` directly.
+   - **6-MONTH SOLD HISTORY BACKFILL / ONBOARDING**: For newly onboarded complexes (`is_new_complex: true`) or `mode == "sold_backfill"`, query the public auction archive **`https://apartsearcher.ai`** (no login required) for residential apartment sold (`매각`/`낙찰`) records over the past 6 months, and optionally cross-check case basics on `courtauction.go.kr` `경매사건검색` (`PGJ159M00.xml`).
 4. **배당요구종기공고** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ141M00.xml&pgjId=142M01`) — captures **감정평가·배당요구 진행대기** cases BEFORE a sale date is set!
    - Select `소재지(지번주소)` radio (`mf_wfm_mainFrame_rad_srchCond_input_2`) and query each target complex's `umd_nm` (exclude non-residential 상가/근린생활시설).
    - For any matched pending case (or active case), query **경매사건검색** (`PGJ159M00.xml`) to collect rich details: `case_type` (부동산임의경매/강제경매), `receipt_date`, `claim_amount` (만원), `dividend_deadline`, `stage`, `occupancy_status` (임차인·근저당·가압류 요약), `special_rights`, `case_detail_summary`.
