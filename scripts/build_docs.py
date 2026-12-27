@@ -46,6 +46,7 @@ AUCTION_EVENTS_PATH = AUCTIONS_DIR / "events.csv"
 AUCTION_SNAPSHOTS_DIR = AUCTIONS_DIR / "snapshots"
 NOTES_DIR = ROOT / "notes"
 WEEKLY_NOTES_DIR = NOTES_DIR / "weekly"
+AUCTION_NOTES_DIR = NOTES_DIR / "auctions"
 DOCS_DIR = ROOT / "docs"
 WEEKLY_DOCS_DIR = DOCS_DIR / "weekly"
 COMPLEX_DOCS_DIR = DOCS_DIR / "complexes"
@@ -562,7 +563,7 @@ def build_overview(
     lines: list[str] = [
         "# 전체 시세 요약",
         "",
-        f"최신 조사일: **{latest_date_ko}** · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 추이 보기 ({auction_link_label})](auctions/index.md)",
+        f"최신 조사일: **{latest_date_ko}** · [이번 주 주간 시세 보기](weekly/{latest_week}.md) · [주간 경매 보기 ({auction_link_label})](auctions/index.md)",
         "",
         "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.",
         "",
@@ -792,10 +793,8 @@ def synthesize_weekly_summary(
     complex_map: dict[str, dict[str, Any]],
     rows: list[dict[str, Any]],
     prev_rows: list[dict[str, Any]] | None,
-    week_auction_cases: list[dict[str, Any]],
-    week_map: dict[tuple[str, str], dict[str, Any]],
 ) -> list[str]:
-    """Return curated notes/weekly/<week>.md lines if present, else auto-synthesize 2-4 concise sentences."""
+    """Return curated notes/weekly/<week>.md lines if present, else auto-synthesize pure price/supply bullets."""
     note_path = WEEKLY_NOTES_DIR / f"{week}.md"
     if note_path.exists():
         raw_lines = [ln.strip() for ln in note_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -861,25 +860,49 @@ def synthesize_weekly_summary(
         if s2_parts:
             sentences.append(f"- **실거래·KB**: {' · '.join(s2_parts)}.")
 
-    if week_auction_cases:
-        act = [a for a in week_auction_cases if is_active_case(a)]
-        pend = [a for a in week_auction_cases if is_pending_case(a)]
-        bargains: list[str] = []
-        for a in act:
-            cp, _ = resolve_comp_price(a, week_map)
-            _, pct = calc_discount(a.get("min_bid_price"), cp)
-            if pct is not None and pct <= -10.0:
-                cname = complex_map.get(a["complex_id"], {}).get("name", a["complex_id"])
-                bargains.append(f"{cname} `{a['case_no']}`(유찰 {a.get('fail_count') or 0}회, **{pct:.1f}%**)")
-        if bargains:
-            sentences.append(
-                f"- **경매**: 진행 **{len(act)}건**·대기 **{len(pend)}건** 중 {', '.join(bargains[:3])}이 동기간 호가 대비 -10% 이상 접근 검토 구간에 도달했습니다."
-            )
-        elif act or pend:
-            sentences.append(
-                f"- **경매**: 진행 **{len(act)}건**(신건 중심)·감정평가 진행대기 **{len(pend)}건**으로, 아직 동기간 호가 대비 -10% 이상 할인 구간 물건은 없습니다."
-            )
     return sentences
+
+
+def synthesize_auction_summary(
+    week: str,
+    complex_map: dict[str, dict[str, Any]],
+    week_cases: list[dict[str, Any]],
+    week_weekly_map: dict[tuple[str, str], dict[str, Any]],
+) -> list[str]:
+    """Return curated notes/auctions/<week>.md lines if present, else auto-synthesize 1-2 auction bullets."""
+    note_path = AUCTION_NOTES_DIR / f"{week}.md"
+    if note_path.exists():
+        raw_lines = [ln.strip() for ln in note_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if raw_lines:
+            return raw_lines
+
+    bullets: list[str] = []
+    act = [a for a in week_cases if is_active_case(a)]
+    pend = [a for a in week_cases if is_pending_case(a)]
+    bargains: list[str] = []
+    for a in act:
+        cp, _ = resolve_comp_price(a, week_weekly_map)
+        _, pct = calc_discount(a.get("min_bid_price"), cp)
+        if pct is not None and pct <= -10.0:
+            cname = complex_map.get(a["complex_id"], {}).get("name", a["complex_id"])
+            bargains.append(f"{cname} `{a['case_no']}`(유찰 {a.get('fail_count') or 0}회, **{pct:.1f}%**)")
+
+    if bargains:
+        bullets.append(
+            f"- **접근 검토 구간**: 진행 **{len(act)}건** 중 {', '.join(bargains[:3])}이 동기간 호가 대비 -10% 이상 할인 구간에 도달했습니다."
+        )
+    elif act:
+        bullets.append(
+            f"- **진행 물건**: 매각기일 확정 물건 **{len(act)}건**(신건 중심)으로, 아직 동기간 호가 대비 -10% 이상 할인 구간에 진입한 물건은 없습니다."
+        )
+    else:
+        bullets.append("- **진행 물건**: 현재 추적 단지 중 매각기일이 확정된 진행 경매 물건은 없습니다.")
+
+    if pend:
+        bullets.append(
+            f"- **감정평가 진행대기**: 총 **{len(pend)}건**이 감정평가·배당요구 단계에서 대기 중입니다."
+        )
+    return bullets
 
 
 def build_weekly_report(
@@ -888,27 +911,19 @@ def build_weekly_report(
     complexes: list[dict[str, Any]],
     rows: list[dict[str, Any]],
     prev_rows: list[dict[str, Any]] | None,
-    auction_cases: list[dict[str, Any]],
-    has_auction_snapshot: bool,
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
     primaries = primary_area_map(complexes)
     primary_rows = filter_primary_rows(rows, primaries)
     prev_primary_rows = filter_primary_rows(prev_rows, primaries) if prev_rows else []
     prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_primary_rows}
-    week_map = {(r["complex_id"], r["area_type"]): r for r in rows}
     week_date = primary_rows[0]["date"] if primary_rows else "-"
     prev_date = prev_primary_rows[0]["date"] if prev_primary_rows else None
     week_date_ko = fmt_date_ko(week_date)
     prev_date_ko = fmt_date_ko(prev_date) if prev_date else None
 
-    week_auctions = [
-        a for a in auction_cases
-        if has_auction_snapshot and (a.get("first_seen_week") or "") <= week
-    ]
-
     summary_lines = synthesize_weekly_summary(
-        week, prev_week, complex_map, rows, prev_rows, week_auctions, week_map
+        week, prev_week, complex_map, rows, prev_rows
     )
 
     changed_by_region: dict[str, list[tuple[dict[str, Any], dict[str, Any], list[tuple[str, int, int]]]]] = defaultdict(list)
@@ -920,13 +935,13 @@ def build_weekly_report(
             changed_by_region[c["region"]].append((c, r, changes))
 
     lines = [
-        f"# 주간 요약 리포트 — {week_date_ko}",
+        f"# 주간 시세 — {week_date_ko}",
         "",
         f"- **조사일**: {week_date_ko}",
         f"- **비교 기준 조사일**: {prev_date_ko}" if prev_date_ko else "- **비교 기준 조사일**: 없음 (초기 기준 조사)",
         f"- **표시 기준**: 단지별 대표 평형 ({len(primary_rows)}개 단지 · 전체 추적 평형 {len(rows)}개)",
         "",
-        '!!! abstract "이번 주 시장 추이 요약 (매매 · 호가 · 경매)"',
+        '!!! abstract "이번 주 시세 추이 요약 (매매 · 전세 · 호가)"',
     ]
     for sl in summary_lines:
         lines.append(f"    {sl}")
@@ -1015,48 +1030,6 @@ def build_weekly_report(
                 f"| {r.get('note') or '-'} |"
             )
         lines.append("")
-
-    if week_auctions:
-        w_active = [a for a in week_auctions if is_active_case(a)]
-        w_pending = [a for a in week_auctions if is_pending_case(a)]
-        lines.extend([
-            "## 3. 이번 주 경매 요약",
-            "",
-            f"진행 경매 **{len(w_active)}건** · 감정평가 진행대기 **{len(w_pending)}건** · [경매 추이 전체 보기](../auctions/index.md)",
-            "",
-        ])
-        if w_active:
-            lines.extend([
-                "| 단지명 | 사건번호 | 동·호수 (전용㎡ · 층군) | 최저매각가 (율) | 동기간 비교 호가 | 호가 대비 괴리 | 진행상태 (유찰) | 매각기일 |",
-                "| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |",
-            ])
-            for a in w_active:
-                c = complex_map.get(a["complex_id"])
-                cname = c["name"] if c else a["complex_id"]
-                cp, _ = resolve_comp_price(a, week_map)
-                excl = f"{a['exclusive_m2']:.2f}㎡" if a.get("exclusive_m2") is not None else "-"
-                rate_s = f" ({a['min_bid_rate']}%)" if a.get("min_bid_rate") is not None else ""
-                mtype = a.get("comp_match_type") or "동일조건"
-                lines.append(
-                    f"| [{cname}](../complexes/{a['complex_id']}.md#auctions) "
-                    f"| `{a['case_no']}` "
-                    f"| {a.get('dong_ho') or '-'} ({excl} · {a.get('floor_band') or '-'}) "
-                    f"| **{fmt_eok_compact(a.get('min_bid_price'))}**{rate_s} "
-                    f"| {fmt_eok_compact(cp)} ({mtype}) "
-                    f"| {discount_badge(a.get('min_bid_price'), cp)} "
-                    f"| {auction_status_badge(a.get('status'), a.get('fail_count'))} "
-                    f"| {a.get('auction_date') or '-'} |"
-                )
-            lines.append("")
-        if w_pending:
-            lines.append(
-                "**감정평가·배당요구 진행대기 물건**: "
-                + " / ".join(
-                    f"[{complex_map.get(a['complex_id'], {}).get('name', a['complex_id'])}](../complexes/{a['complex_id']}.md#auctions) `{a['case_no']}` ({a.get('dong_ho') or '-'}, {a.get('note') or '감정평가 진행 중'})"
-                    for a in w_pending
-                )
-            )
-            lines.append("")
 
     return "\n".join(lines)
 
@@ -1156,10 +1129,20 @@ def build_auctions_page(
         for w in snap_weeks
     }
 
+    latest_auc_summary = synthesize_auction_summary(
+        latest_week_snap, complex_map, active_cases + pending_cases, latest_weekly_map
+    )
+
     lines: list[str] = [
-        "# 경매 추이",
+        "# 전체 경매 추이",
         "",
         f"최신 조사일: **{latest_date_ko}** (`{latest_scope_label}`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
+        "",
+        '!!! abstract "최근 주간 경매 요약"',
+    ]
+    for sl in latest_auc_summary:
+        lines.append(f"    {sl}")
+    lines.extend([
         "",
         f"> **조사 범위 · 주간 변화량 트래킹 기준**: 최초 기준일(**{first_snap_date_ko}**)은 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.",
         ">",
@@ -1174,7 +1157,7 @@ def build_auctions_page(
         "",
         "## 1. 주차별 경매 추이 (전체 · 권역별)",
         "",
-    ]
+    ])
 
     if not snap_weeks:
         lines.extend(["아직 누적된 경매 스냅샷이 없습니다.", ""])
@@ -1724,17 +1707,28 @@ def build_weekly_auction_report(
         best_val = "-"
         best_sub = "진행 물건 없음"
 
-    quick_links = ["[전체 경매 추이 요약](index.md)"]
+    quick_links = ["[전체 경매 추이](index.md)"]
     if has_weekly_price_page:
-        quick_links.append(f"[같은 주 주간 시세 요약](../weekly/{week}.md)")
+        quick_links.append(f"[같은 주 주간 시세](../weekly/{week}.md)")
+
+    w_cases_for_summary = [a for a in auction_cases if (a.get("first_seen_week") or "") <= week]
+    auc_summary_lines = synthesize_auction_summary(
+        week, complex_map, w_cases_for_summary, week_weekly_map
+    )
 
     lines: list[str] = [
-        f"# 경매 주간 리포트 — {w_date_ko}",
+        f"# 주간 경매 — {w_date_ko}",
         "",
         f"- **조사일**: {w_date_ko}",
         f"- **조사 범위**: `{scope_label}`",
         f"- **비교 기준 조사일**: {prev_date_ko}" if prev_date_ko else "- **비교 기준 조사일**: 없음 (최초 3개월 기준선)",
         f"- **바로가기**: {' · '.join(quick_links)}",
+        "",
+        '!!! abstract "이번 주 경매 요약"',
+    ]
+    for sl in auc_summary_lines:
+        lines.append(f"    {sl}")
+    lines.extend([
         "",
         '<div class="kpi-grid kpi-grid-4">',
         f'  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">{tot_active}건 / 대기 {tot_pending}건</div><div class="kpi-sub">신건 {tot_new} · 유찰 {tot_failed} · 감정중 {tot_pending}</div></div>',
@@ -1745,7 +1739,7 @@ def build_weekly_auction_report(
         "",
         "## 1. 당기 변화 내역 (신규 · 유찰 · 낙찰 · 변경)",
         "",
-    ]
+    ])
 
     if not week_events:
         lines.extend([
@@ -2559,14 +2553,14 @@ def update_mkdocs_nav(
         NAV_START,
         "nav:",
         "  - 전체 요약: index.md",
-        "  - 주간 요약:",
+        "  - 주간 시세:",
     ]
     for w in reversed(weeks):
         label = fmt_date_ko(week_date_map.get(w)) if week_date_map.get(w) else w
         nav_lines.append(f"      - {label}: weekly/{w}.md")
 
-    nav_lines.append("  - 경매 추이:")
-    nav_lines.append("      - 전체 추이 요약: auctions/index.md")
+    nav_lines.append("  - 주간 경매:")
+    nav_lines.append("      - 전체 경매 추이: auctions/index.md")
     for sw in reversed(snap_weeks):
         slabel = fmt_date_ko(snap_date_map.get(sw)) if snap_date_map.get(sw) else sw
         nav_lines.append(f"      - {slabel}: auctions/{sw}.md")
@@ -2639,8 +2633,7 @@ def main() -> int:
     overview_md = build_overview(complexes, weeks, by_week, history_by_key, auction_cases)
     (DOCS_DIR / "index.md").write_text(overview_md + "\n", encoding="utf-8")
 
-    # 2. Weekly summary archives (docs/weekly/*.md)
-    snap_week_set = set(snap_weeks)
+    # 2. Weekly price summary archives (docs/weekly/*.md)
     for idx, w in enumerate(weeks):
         prev_w = weeks[idx - 1] if idx > 0 else None
         weekly_md = build_weekly_report(
@@ -2649,8 +2642,6 @@ def main() -> int:
             complexes,
             by_week[w],
             by_week[prev_w] if prev_w else None,
-            auction_cases,
-            w in snap_week_set,
         )
         (WEEKLY_DOCS_DIR / f"{w}.md").write_text(weekly_md + "\n", encoding="utf-8")
 
