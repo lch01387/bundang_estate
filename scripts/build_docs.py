@@ -2561,6 +2561,7 @@ def update_mkdocs_nav(
         NAV_START,
         "nav:",
         "  - 전체 요약: index.md",
+        "  - 전체 지도: map.md",
         "  - 주간 시세:",
     ]
     for w in reversed(weeks):
@@ -2618,9 +2619,36 @@ def load_env_var(name: str) -> str:
     return ""
 
 
+def build_full_map_page(
+    complexes: list[dict[str, Any]],
+    latest_date: str,
+) -> str:
+    """Generate dedicated full-width interactive Naver Map page (docs/map.md)."""
+    total_cnt = sum(1 for c in complexes if c.get("lat") is not None and c.get("lng") is not None)
+    return "\n".join(
+        [
+            "---",
+            "hide:",
+            "  - navigation",
+            "  - toc",
+            "---",
+            "",
+            "# 전체 단지 지도",
+            "",
+            f"추적 중인 **{total_cnt}개 단지**의 위치와 최신 대표 평형 최저 호가({fmt_date_ko(latest_date)} 기준)를 넓은 화면에서 한눈에 비교합니다. 마커나 우측 목록을 클릭하면 시세 요약과 상세 추이 페이지로 이동할 수 있습니다.",
+            "",
+            '<div id="full-naver-map-app" class="fmap-app">',
+            '  <div class="fmap-loading">네이버 전체 지도를 불러오는 중...</div>',
+            "</div>",
+            "",
+        ]
+    )
+
+
 def write_map_assets(
     complexes: list[dict[str, Any]],
     latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
+    auctions_by_complex: dict[str, list[dict[str, Any]]],
 ) -> None:
     """Generate Naver Map config (gitignored) and public complex coordinate/price dataset."""
     JS_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -2644,6 +2672,9 @@ def write_map_assets(
         latest = latest_weekly_map.get((c["id"], area_type), {})
         sale_min = latest.get("sale_min_normal")
         jeonse_min = latest.get("jeonse_min_normal")
+        c_auctions = auctions_by_complex.get(c["id"], [])
+        active_auc = sum(1 for a in c_auctions if is_active_case(a))
+        pending_auc = sum(1 for a in c_auctions if is_pending_case(a))
         items.append(
             {
                 "id": c["id"],
@@ -2655,11 +2686,16 @@ def write_map_assets(
                 "lat": float(lat),
                 "lng": float(lng),
                 "area_type": area_type,
+                "sale_min_normal": sale_min,
+                "jeonse_min_normal": jeonse_min,
                 "price_compact": fmt_eok_compact(sale_min),
                 "jeonse_compact": fmt_eok_compact(jeonse_min),
                 "naver_url": c.get("naver_url") or "",
                 "address": c.get("address") or "",
                 "households": c.get("households") or 0,
+                "completion_date": str(c.get("completion_date") or ""),
+                "active_auctions": active_auc,
+                "pending_auctions": pending_auc,
             }
         )
 
@@ -2772,8 +2808,11 @@ def main() -> int:
         )
         (COMPLEX_DOCS_DIR / f"{c['id']}.md").write_text(complex_md + "\n", encoding="utf-8")
 
-    # 5. Generate interactive Naver Map assets (gitignored key config + public coordinates)
-    write_map_assets(complexes, latest_weekly_map)
+    # 5. Generate interactive Naver Map page (docs/map.md) and JS assets
+    latest_date = by_week[weeks[-1]][0]["date"] if by_week[weeks[-1]] else weeks[-1]
+    full_map_md = build_full_map_page(complexes, latest_date)
+    (DOCS_DIR / "map.md").write_text(full_map_md + "\n", encoding="utf-8")
+    write_map_assets(complexes, latest_weekly_map, auctions_by_complex)
 
     # 6. Update mkdocs.yml nav
     week_date_map = {w: (by_week[w][0]["date"] if by_week[w] else w) for w in weeks}

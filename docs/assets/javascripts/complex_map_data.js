@@ -10,11 +10,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.453493,
     "lng": 127.146951,
     "area_type": "74B",
+    "sale_min_normal": 145000,
+    "jeonse_min_normal": 63000,
     "price_compact": "14.50억",
     "jeonse_compact": "6.30억",
     "naver_url": "https://fin.land.naver.com/complexes/118771",
     "address": "경기도 성남시 수정구 신흥동 (수정로 319)",
-    "households": 4089
+    "households": 4089,
+    "completion_date": "2020-07",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "sanseong_harriston",
@@ -26,11 +31,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.45576,
     "lng": 127.15291,
     "area_type": "59A",
+    "sale_min_normal": 145000,
+    "jeonse_min_normal": null,
     "price_compact": "14.50억",
     "jeonse_compact": "-",
     "naver_url": "https://fin.land.naver.com/complexes/170718",
     "address": "경기도 성남시 수정구 산성동",
-    "households": 3487
+    "households": 3487,
+    "completion_date": "2027-12 (입주예정)",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "sanseong_xi_prugio_1",
@@ -42,11 +52,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.448421,
     "lng": 127.149561,
     "area_type": "59A",
+    "sale_min_normal": 135000,
+    "jeonse_min_normal": 62000,
     "price_compact": "13.50억",
     "jeonse_compact": "6.20억",
     "naver_url": "https://fin.land.naver.com/complexes/137596",
     "address": "경기도 성남시 수정구 수정로 260 (신흥동 6961)",
-    "households": 1852
+    "households": 1852,
+    "completion_date": "2024-03",
+    "active_auctions": 0,
+    "pending_auctions": 1
   },
   {
     "id": "bundang_sangnok_life",
@@ -58,11 +73,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.362498,
     "lng": 127.111102,
     "area_type": "20평(49)",
+    "sale_min_normal": 152000,
+    "jeonse_min_normal": 58000,
     "price_compact": "15.20억",
     "jeonse_compact": "5.80억",
     "naver_url": "https://fin.land.naver.com/complexes/2623",
     "address": "경기도 성남시 분당구 정자로 56 (정자동 124)",
-    "households": 750
+    "households": 750,
+    "completion_date": "1994-06",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "bundang_hansol_6",
@@ -74,11 +94,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.364847,
     "lng": 127.11583,
     "area_type": "26평(58.71)",
+    "sale_min_normal": 161000,
+    "jeonse_min_normal": 50000,
     "price_compact": "16.10억",
     "jeonse_compact": "5.00억",
     "naver_url": "https://fin.land.naver.com/complexes/2784",
     "address": "경기도 성남시 분당구 내정로 54 (정자동 117)",
-    "households": 1039
+    "households": 1039,
+    "completion_date": "1995-06",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "bundang_sangnok_woosung",
@@ -90,11 +115,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.364345,
     "lng": 127.112282,
     "area_type": "55A(74㎡)",
+    "sale_min_normal": 184000,
+    "jeonse_min_normal": 58000,
     "price_compact": "18.40억",
     "jeonse_compact": "5.80억",
     "naver_url": "https://fin.land.naver.com/complexes/2645",
     "address": "경기도 성남시 분당구 내정로 55 (정자동 121)",
-    "households": 1762
+    "households": 1762,
+    "completion_date": "1994-06",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "bundang_jeongdeun_woosung6",
@@ -106,11 +136,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.363343,
     "lng": 127.121358,
     "area_type": "48㎡(19평)",
+    "sale_min_normal": 133000,
+    "jeonse_min_normal": 50000,
     "price_compact": "13.30억",
     "jeonse_compact": "5.00억",
     "naver_url": "https://fin.land.naver.com/complexes/2719",
     "address": "경기도 성남시 분당구 불정로 195 (정자동 192)",
-    "households": 706
+    "households": 706,
+    "completion_date": "1994-06",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "bundang_hansol_1",
@@ -122,11 +157,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.364793,
     "lng": 127.122672,
     "area_type": "49㎡(19평)",
+    "sale_min_normal": 139000,
+    "jeonse_min_normal": null,
     "price_compact": "13.90억",
     "jeonse_compact": "-",
     "naver_url": "https://fin.land.naver.com/complexes/2797",
     "address": "경기도 성남시 분당구 불정로 219 (정자동 110)",
-    "households": 858
+    "households": 858,
+    "completion_date": "1994-04",
+    "active_auctions": 0,
+    "pending_auctions": 2
   },
   {
     "id": "bundang_pureun_ssangyong",
@@ -138,11 +178,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.368438,
     "lng": 127.122741,
     "area_type": "59㎡(21평)",
+    "sale_min_normal": 140000,
+    "jeonse_min_normal": 55000,
     "price_compact": "14.00억",
     "jeonse_compact": "5.50억",
     "naver_url": "https://fin.land.naver.com/complexes/2063",
     "address": "경기도 성남시 분당구 수내로 174 (수내동 71)",
-    "households": 2598
+    "households": 2598,
+    "completion_date": "1992-06",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "suji_park_prugio",
@@ -154,11 +199,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.327601,
     "lng": 127.097884,
     "area_type": "59A",
+    "sale_min_normal": 129000,
+    "jeonse_min_normal": null,
     "price_compact": "12.90억",
     "jeonse_compact": "-",
     "naver_url": "https://fin.land.naver.com/complexes/114527",
     "address": "경기도 용인시 수지구 풍덕천로171번길 9 (풍덕천동 1223)",
-    "households": 430
+    "households": 430,
+    "completion_date": "2019-03",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "suji_sinjeong_9",
@@ -170,11 +220,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.323163,
     "lng": 127.095879,
     "area_type": "59A(26평)",
+    "sale_min_normal": 131000,
+    "jeonse_min_normal": 53000,
     "price_compact": "13.10억",
     "jeonse_compact": "5.30억",
     "naver_url": "https://fin.land.naver.com/complexes/3746",
     "address": "경기도 용인시 수지구 풍덕천로 76 (풍덕천동 1104)",
-    "households": 812
+    "households": 812,
+    "completion_date": "2000-05",
+    "active_auctions": 0,
+    "pending_auctions": 0
   },
   {
     "id": "songpa_helio_city",
@@ -186,11 +241,16 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.499722,
     "lng": 127.111983,
     "area_type": "59A(84㎡)",
+    "sale_min_normal": 230000,
+    "jeonse_min_normal": 104000,
     "price_compact": "23.00억",
     "jeonse_compact": "10.40억",
     "naver_url": "https://fin.land.naver.com/complexes/111515",
     "address": "서울시 송파구 송파대로 345 (가락동)",
-    "households": 9510
+    "households": 9510,
+    "completion_date": "2018-12",
+    "active_auctions": 0,
+    "pending_auctions": 1
   },
   {
     "id": "jamsil_parkrio",
@@ -202,10 +262,15 @@ window.BUNDANG_COMPLEX_MAP_DATA = [
     "lat": 37.519236,
     "lng": 127.107951,
     "area_type": "59A(86㎡)",
+    "sale_min_normal": 234000,
+    "jeonse_min_normal": 110000,
     "price_compact": "23.40억",
     "jeonse_compact": "11.00억",
     "naver_url": "https://fin.land.naver.com/complexes/22675",
     "address": "서울시 송파구 올림픽로 435 (신천동)",
-    "households": 6864
+    "households": 6864,
+    "completion_date": "2008-08",
+    "active_auctions": 1,
+    "pending_auctions": 2
   }
 ];
