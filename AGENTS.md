@@ -12,7 +12,7 @@
   - 단지별 정성 메모 및 주간 시황 요약: `notes/<complex_id>.md`, `notes/weekly/YYYY-Www.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
-  - `docs/index.md`, `docs/weekly/*.md`, `docs/auctions/index.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
+  - `docs/index.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
 
 ## 2. 단지 추가 프로토콜 ("XX단지를 추가하겠다" / "XX단지 추가해줘")
 
