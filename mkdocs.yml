@@ -56,6 +56,9 @@ extra_javascript:
   - assets/javascripts/tablesort.js
   - assets/javascripts/charts.js
   - assets/javascripts/regions.js
+  - assets/javascripts/naver_map_config.js
+  - assets/javascripts/complex_map_data.js
+  - assets/javascripts/naver_map.js
 
 # === AUTO-GENERATED NAV START ===
 nav:

@@ -45,11 +45,16 @@ bundang_estate/
 # 1. 의존성 설치 (최초 1회)
 pip install -r requirements.txt
 
-# 2. 데이터 검증 및 문서/차트 재생성
+# 2. 환경변수 설정 (.env는 gitignored, .env.example 참고)
+#    - MOLIT_API_KEY: 국토교통부 아파트 매매 실거래가 Open API 키
+#    - NAVER_MAP_CLIENT_ID: 네이버 클라우드 플랫폼 Web Dynamic Map Client ID
+#      (GitHub Pages 배포 시에는 GitHub Actions Secret의 NAVER_MAP_CLIENT_ID를 자동 주입)
+
+# 3. 데이터 검증 및 문서/차트 재생성
 python3 scripts/validate_data.py
 python3 scripts/build_docs.py
 
-# 3. 로컬 미리보기 (http://127.0.0.1:8000)
+# 4. 로컬 미리보기 (http://127.0.0.1:8000)
 mkdocs serve
 ```
 

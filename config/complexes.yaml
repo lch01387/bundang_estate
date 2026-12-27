@@ -9,6 +9,8 @@ complexes:
     naver_complex_id: "118771"
     naver_url: https://fin.land.naver.com/complexes/118771
     address: 경기도 성남시 수정구 신흥동 (수정로 319)
+    lat: 37.453493
+    lng: 127.146951
     lawd_cd: "41131"
     molit_umd_nm: 신흥동
     molit_apt_name: 산성역포레스티아
@@ -71,6 +73,8 @@ complexes:
     naver_complex_id: "170718"
     naver_url: https://fin.land.naver.com/complexes/170718
     address: 경기도 성남시 수정구 산성동
+    lat: 37.455760
+    lng: 127.152910
     lawd_cd: "41131"
     molit_umd_nm: 산성동
     molit_apt_name: 산성역헤리스톤
@@ -117,6 +121,8 @@ complexes:
     naver_complex_id: "137596"
     naver_url: https://fin.land.naver.com/complexes/137596
     address: 경기도 성남시 수정구 수정로 260 (신흥동 6961)
+    lat: 37.448421
+    lng: 127.149561
     lawd_cd: "41131"
     molit_umd_nm: 신흥동
     molit_apt_name: 산성역자이푸르지오1단지
@@ -163,6 +169,8 @@ complexes:
     naver_complex_id: "2623"
     naver_url: https://fin.land.naver.com/complexes/2623
     address: 경기도 성남시 분당구 정자로 56 (정자동 124)
+    lat: 37.362498
+    lng: 127.111102
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 상록마을(라이프2차)
@@ -202,6 +210,8 @@ complexes:
     naver_complex_id: "2784"
     naver_url: https://fin.land.naver.com/complexes/2784
     address: 경기도 성남시 분당구 내정로 54 (정자동 117)
+    lat: 37.364847
+    lng: 127.115830
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 한솔마을(6단지)(주공)
@@ -249,6 +259,8 @@ complexes:
     naver_complex_id: "2645"
     naver_url: https://fin.land.naver.com/complexes/2645
     address: 경기도 성남시 분당구 내정로 55 (정자동 121)
+    lat: 37.364345
+    lng: 127.112282
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 상록마을(우성)1
@@ -296,6 +308,8 @@ complexes:
     naver_complex_id: "2719"
     naver_url: https://fin.land.naver.com/complexes/2719
     address: 경기도 성남시 분당구 불정로 195 (정자동 192)
+    lat: 37.363343
+    lng: 127.121358
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 정든마을(6단지)(우성)
@@ -335,6 +349,8 @@ complexes:
     naver_complex_id: "2797"
     naver_url: https://fin.land.naver.com/complexes/2797
     address: 경기도 성남시 분당구 불정로 219 (정자동 110)
+    lat: 37.364793
+    lng: 127.122672
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 한솔마을(1단지)(청구)
@@ -374,6 +390,8 @@ complexes:
     naver_complex_id: "2063"
     naver_url: https://fin.land.naver.com/complexes/2063
     address: 경기도 성남시 분당구 수내로 174 (수내동 71)
+    lat: 37.368438
+    lng: 127.122741
     lawd_cd: "41135"
     molit_umd_nm: 수내동
     molit_apt_name: 푸른마을(쌍용)
@@ -412,6 +430,8 @@ complexes:
     naver_complex_id: "114527"
     naver_url: https://fin.land.naver.com/complexes/114527
     address: 경기도 용인시 수지구 풍덕천로171번길 9 (풍덕천동 1223)
+    lat: 37.327601
+    lng: 127.097884
     lawd_cd: "41465"
     molit_umd_nm: 풍덕천동
     molit_apt_name: 수지파크푸르지오
@@ -450,6 +470,8 @@ complexes:
     naver_complex_id: "3746"
     naver_url: https://fin.land.naver.com/complexes/3746
     address: 경기도 용인시 수지구 풍덕천로 76 (풍덕천동 1104)
+    lat: 37.323163
+    lng: 127.095879
     lawd_cd: "41465"
     molit_umd_nm: 풍덕천동
     molit_apt_name: 용인수지신정마을9단지
@@ -497,6 +519,8 @@ complexes:
     naver_complex_id: "111515"
     naver_url: https://fin.land.naver.com/complexes/111515
     address: 서울시 송파구 송파대로 345 (가락동)
+    lat: 37.499722
+    lng: 127.111983
     lawd_cd: "11710"
     molit_umd_nm: 가락동
     molit_apt_name: 헬리오시티
@@ -535,6 +559,8 @@ complexes:
     naver_complex_id: "22675"
     naver_url: https://fin.land.naver.com/complexes/22675
     address: 서울시 송파구 올림픽로 435 (신천동)
+    lat: 37.519236
+    lng: 127.107951
     lawd_cd: "11710"
     molit_umd_nm: 신천동
     molit_apt_name: 파크리오

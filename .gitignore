@@ -5,3 +5,4 @@ __pycache__/
 venv/
 .DS_Store
 .env
+docs/assets/javascripts/naver_map_config.js
