@@ -542,63 +542,61 @@ def build_weekly_report(
 
 def _render_trades_history_section(
     trades: list[dict[str, Any]],
+    excluded_direct_count: int,
     current_asking: int | None,
 ) -> list[str]:
-    """Render recent 6-month MOLIT actual trades summary & table for a tracked area."""
-    if not trades:
+    """Render recent 6-month MOLIT actual trades summary & table (direct-deal outliers excluded)."""
+    if not trades and excluded_direct_count == 0:
         return []
 
-    broker_amounts = [
-        t["deal_amount"]
-        for t in trades
-        if t.get("deal_amount") is not None and (t.get("dealing_gbn") or "중개거래") != "직거래"
-    ]
-    all_amounts = [t["deal_amount"] for t in trades if t.get("deal_amount") is not None]
-    range_amounts = broker_amounts or all_amounts
-    range_label = "중개거래 범위" if broker_amounts and len(broker_amounts) < len(all_amounts) else "거래가 범위"
-
+    amounts = [t["deal_amount"] for t in trades if t.get("deal_amount") is not None]
     month_counts = Counter((t.get("deal_date") or "")[:7] for t in trades if t.get("deal_date"))
     month_chips = " · ".join(
         f"<code>{m[2:]}</code> {cnt}건"
         for m, cnt in sorted(month_counts.items(), reverse=True)
     )
     range_txt = (
-        f"최저 <strong>{fmt_eok_compact(min(range_amounts))}</strong> ~ 최고 <strong>{fmt_eok_compact(max(range_amounts))}</strong>"
-        if range_amounts
+        f"최저 <strong>{fmt_eok_compact(min(amounts))}</strong> ~ 최고 <strong>{fmt_eok_compact(max(amounts))}</strong>"
+        if amounts
         else "-"
     )
 
     show_limit = 8
     shown = trades[:show_limit]
-    extra_note = (
-        f"*(총 {len(trades)}건 중 최근 {show_limit}건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*"
-        if len(trades) > show_limit
-        else ""
-    )
+    footnotes: list[str] = []
+    if len(trades) > show_limit:
+        footnotes.append(f"총 {len(trades)}건 중 최근 {show_limit}건 표시")
+    if excluded_direct_count > 0:
+        footnotes.append(f"직거래 이상치 {excluded_direct_count}건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관)")
+    elif len(trades) > show_limit:
+        footnotes.append("전체 원본: `data/transactions/apt_trades.csv`")
 
     out: list[str] = [
         f"#### 최근 6개월 국토부 실거래 내역 (총 {len(trades)}건)",
         "",
-        f'<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: {month_chips}</span><span><strong>{range_label}</strong>: {range_txt}</span></div>',
+        f'<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: {month_chips or "-"}</span><span><strong>거래가 범위</strong>: {range_txt}</span></div>',
         "",
-        "| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |",
-        "| :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for t in shown:
-        amt = t.get("deal_amount")
-        excl = f"{t['exclu_use_ar']:.2f}㎡" if t.get("exclu_use_ar") is not None else "-"
-        flr = f"{t['floor']}층" if t.get("floor") else "-"
-        gbn = t.get("dealing_gbn") or "중개거래"
-        out.append(
-            f"| {t.get('deal_date') or '-'} "
-            f"| **{fmt_eok_compact(amt)}** ({fmt_eok_korean(amt)}) "
-            f"| {trade_gap_badge(current_asking, amt)} "
-            f"| {excl} "
-            f"| {flr} "
-            f"| {gbn} |"
-        )
-    if extra_note:
-        out.extend(["", extra_note])
+    if shown:
+        out.extend([
+            "| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |",
+            "| :---: | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for t in shown:
+            amt = t.get("deal_amount")
+            excl = f"{t['exclu_use_ar']:.2f}㎡" if t.get("exclu_use_ar") is not None else "-"
+            flr = f"{t['floor']}층" if t.get("floor") else "-"
+            gbn = t.get("dealing_gbn") or "중개거래"
+            out.append(
+                f"| {t.get('deal_date') or '-'} "
+                f"| **{fmt_eok_compact(amt)}** ({fmt_eok_korean(amt)}) "
+                f"| {trade_gap_badge(current_asking, amt)} "
+                f"| {excl} "
+                f"| {flr} "
+                f"| {gbn} |"
+            )
+    if footnotes:
+        out.extend(["", f"*({' · '.join(footnotes)})*"])
     out.append("")
     return out
 
@@ -607,6 +605,7 @@ def build_complex_page(
     c: dict[str, Any],
     history_by_area: dict[str, list[dict[str, Any]]],
     trades_by_area: dict[str, list[dict[str, Any]]],
+    excluded_direct_by_area: dict[str, int],
     week_date_map: dict[str, str],
     latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
     complex_auctions: list[dict[str, Any]],
@@ -837,10 +836,11 @@ def build_complex_page(
 
         lines.append("")
 
-        # Content upgrade 1: 6-month actual trade history from apt_trades.csv
+        # Content upgrade 1: 6-month actual trade history (direct-deal outliers excluded in Pages)
         area_trades = trades_by_area.get(area, [])
-        if area_trades:
-            lines.extend(_render_trades_history_section(area_trades, latest["sale_min_normal"]))
+        excl_direct_cnt = excluded_direct_by_area.get(area, 0)
+        if area_trades or excl_direct_cnt > 0:
+            lines.extend(_render_trades_history_section(area_trades, excl_direct_cnt, latest["sale_min_normal"]))
 
         # Chart 2 + Table 2: Jeonse trend
         has_jeonse = any(

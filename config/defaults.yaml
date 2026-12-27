@@ -33,6 +33,11 @@ price_indicators:
   include_listing_counts: true     # 매매/전세 매물 수 포함
   unit: manwon                     # CSV 저장 단위: 만원 단위 정수 (예: 155000 = 15억 5,000만)
 
+trade_filtering:
+  keep_raw_in_csv: true                    # 직거래 이상치도 data/transactions/apt_trades.csv 및 data/weekly/*.csv 원본에 그대로 기록·보관
+  exclude_direct_deal_outliers_in_pages: true  # Pages 리포트(최근 실거래가, 실거래 대비 괴리, 6개월 실거래 표·범위, 차트)에서는 직거래 이상치 제외
+  outlier_deviation_pct: 20.0              # 동일 평형 중개거래 중앙값(없으면 KB시세·매매 최저가) 대비 ±20% 이상 괴리된 직거래를 이상치로 판정
+
 redevelopment_metadata:
   track_land_share_pyeong: true    # 대지지분(평) 메타정보 저장
   track_stage: true                # 추진 단계(선도지구, 통합재건축, 예비안전진단, 조합설립 등) 저장

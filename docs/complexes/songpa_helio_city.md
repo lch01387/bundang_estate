@@ -35,9 +35,9 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 23.00억 | <span class="delta-flat">-</span> | - | 24.75억 | 24.50억 (26-12-08) | 173건 | - |
 
-#### 최근 6개월 국토부 실거래 내역 (총 9건)
+#### 최근 6개월 국토부 실거래 내역 (총 8건)
 
-<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 2건 · <code>26-11</code> 1건 · <code>26-10</code> 1건 · <code>26-09</code> 3건 · <code>26-07</code> 2건</span><span><strong>중개거래 범위</strong>: 최저 <strong>24.50억</strong> ~ 최고 <strong>27.00억</strong></span></div>
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 2건 · <code>26-11</code> 1건 · <code>26-10</code> 1건 · <code>26-09</code> 3건 · <code>26-07</code> 1건</span><span><strong>거래가 범위</strong>: 최저 <strong>24.50억</strong> ~ 최고 <strong>27.00억</strong></span></div>
 
 | 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,9 +48,9 @@
 | 2026-09-30 | **26.00억** (26억) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.00억 (-3억)">▼ -11.5%</span> | 59.96㎡ | 12층 | 중개거래 |
 | 2026-09-29 | **27.00억** (27억) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 27.00억 (-4억)">▼ -14.8%</span> | 59.96㎡ | 3층 | 중개거래 |
 | 2026-09-06 | **26.90억** (26억 9,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.90억 (-3억 9,000)">▼ -14.5%</span> | 59.96㎡ | 17층 | 중개거래 |
-| 2026-07-23 | **19.30억** (19억 3,000) | <span class="discount-premium" title="호가 23.00억 vs 최근 실거래 19.30억 (+3억 7,000)">▲ +19.2%</span> | 59.96㎡ | 19층 | 직거래 |
+| 2026-07-17 | **26.47억** (26억 4,700) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.47억 (-3억 4,700)">▼ -13.1%</span> | 59.96㎡ | 18층 | 중개거래 |
 
-*(총 9건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
+*(직거래 이상치 1건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관))*
 
 ### 전세 추이
 

@@ -24,70 +24,17 @@ import time
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 ROOT = Path.cwd()
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
 
 
-def load_complexes_stdlib(path: Path) -> list[dict[str, Any]]:
-    """Zero-dependency parser for config/complexes.yaml (works on system python3 without PyYAML)."""
-    complexes: list[dict[str, Any]] = []
-    cur: dict[str, Any] | None = None
-    in_areas = False
-    cur_area: dict[str, Any] | None = None
-
-    def parse_val(raw: str) -> Any:
-        s = raw.strip()
-        if not s or s == "null":
-            return None
-        if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
-            return s[1:-1]
-        if s == "true":
-            return True
-        if s == "false":
-            return False
-        try:
-            return int(s)
-        except ValueError:
-            pass
-        try:
-            return float(s)
-        except ValueError:
-            return s
-
-    for line in path.read_text(encoding="utf-8").splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        indent = len(line) - len(line.lstrip(" "))
-        if indent == 2 and stripped.startswith("- "):
-            cur = {"tracked_areas": []}
-            complexes.append(cur)
-            in_areas = False
-            cur_area = None
-            k, _, v = stripped[2:].partition(":")
-            cur[k.strip()] = parse_val(v)
-        elif cur is not None and indent == 4:
-            if stripped == "tracked_areas:":
-                in_areas = True
-                cur_area = None
-            else:
-                in_areas = False
-                cur_area = None
-                if ":" in stripped:
-                    k, _, v = stripped.partition(":")
-                    if v.strip():
-                        cur[k.strip()] = parse_val(v)
-        elif cur is not None and in_areas and indent == 6 and stripped.startswith("- "):
-            cur_area = {}
-            cur["tracked_areas"].append(cur_area)
-            k, _, v = stripped[2:].partition(":")
-            cur_area[k.strip()] = parse_val(v)
-        elif cur_area is not None and in_areas and indent == 8 and ":" in stripped:
-            k, _, v = stripped.partition(":")
-            cur_area[k.strip()] = parse_val(v)
-
-    return complexes
+def load_complexes(path: Path) -> list[dict[str, Any]]:
+    """Load complexes from config/complexes.yaml via PyYAML."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return data.get("complexes", [])
 
 CSV_COLUMNS = [
     "date",
@@ -196,7 +143,7 @@ only_ids = set(args.get("complex_ids") or [])
 write_csv = bool(args.get("write_csv", True))
 
 phase("Load targets and shard across Chrome pool")
-all_complexes = args.get("complexes") or load_complexes_stdlib(COMPLEXES_PATH)
+all_complexes = args.get("complexes") or load_complexes(COMPLEXES_PATH)
 complexes = list(all_complexes)
 if only_ids:
     complexes = [c for c in complexes if c["id"] in only_ids]

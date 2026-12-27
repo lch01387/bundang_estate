@@ -7,6 +7,7 @@ import datetime as dt
 import html
 import json
 import re
+import statistics
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,7 @@ PYEONG_M2 = 3.305785
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ENV_PATH = ROOT / ".env"
+DEFAULTS_PATH = ROOT / "config" / "defaults.yaml"
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
 TRANSACTIONS_PATH = ROOT / "data" / "transactions" / "apt_trades.csv"
@@ -412,6 +414,113 @@ def filter_primary_rows(
     primaries: dict[str, str],
 ) -> list[dict[str, Any]]:
     return [r for r in rows if primaries.get(r["complex_id"]) == r["area_type"]]
+
+
+def load_trade_filter_config() -> tuple[bool, float]:
+    """Read direct-deal outlier exclusion settings from config/defaults.yaml."""
+    if not DEFAULTS_PATH.exists():
+        return True, 20.0
+    data = yaml.safe_load(DEFAULTS_PATH.read_text(encoding="utf-8")) or {}
+    tf = data.get("trade_filtering") or {}
+    exclude = bool(tf.get("exclude_direct_deal_outliers_in_pages", True))
+    threshold = float(tf.get("outlier_deviation_pct", 20.0))
+    return exclude, threshold
+
+
+def is_direct_deal_outlier(
+    amount: int | None,
+    is_direct: bool,
+    reference_price: int | None,
+    threshold_pct: float = 20.0,
+) -> bool:
+    """Return True if a direct deal deviates from reference_price by >= threshold_pct."""
+    if not is_direct or amount is None or reference_price is None or reference_price <= 0:
+        return False
+    dev_pct = abs(amount / reference_price - 1.0) * 100.0
+    return dev_pct >= threshold_pct
+
+
+def filter_display_trades(
+    trades: list[dict[str, Any]],
+    fallback_ref_price: int | None = None,
+    exclude_outliers: bool = True,
+    threshold_pct: float = 20.0,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Split trades into (display_trades, excluded_direct_outliers) for GitHub Pages."""
+    if not exclude_outliers or not trades:
+        return list(trades), []
+
+    broker_prices = [
+        t["deal_amount"]
+        for t in trades
+        if t.get("deal_amount") is not None and (t.get("dealing_gbn") or "").strip() != "직거래"
+    ]
+    ref_price = int(statistics.median(broker_prices)) if broker_prices else fallback_ref_price
+
+    display: list[dict[str, Any]] = []
+    excluded: list[dict[str, Any]] = []
+    for t in trades:
+        is_direct = (t.get("dealing_gbn") or "").strip() == "직거래"
+        if is_direct_deal_outlier(t.get("deal_amount"), is_direct, ref_price, threshold_pct):
+            excluded.append(t)
+        else:
+            display.append(t)
+    return display, excluded
+
+
+def sanitize_weekly_rows_for_pages(
+    by_week: dict[str, list[dict[str, Any]]],
+    display_trades_by_key: dict[tuple[str, str], list[dict[str, Any]]],
+    excluded_trades_by_key: dict[tuple[str, str], list[dict[str, Any]]],
+    exclude_outliers: bool = True,
+    threshold_pct: float = 20.0,
+) -> dict[str, list[dict[str, Any]]]:
+    """Return display copies of weekly rows with direct-deal outlier last_trade_* excluded for Pages."""
+    if not exclude_outliers:
+        return by_week
+
+    sanitized: dict[str, list[dict[str, Any]]] = {}
+    for w, rows in by_week.items():
+        new_rows: list[dict[str, Any]] = []
+        for r in rows:
+            nr = dict(r)
+            lt_price = nr.get("last_trade_price")
+            if lt_price is not None:
+                key = (nr["complex_id"], nr["area_type"])
+                excl_set = {
+                    (t.get("deal_date"), t.get("deal_amount"))
+                    for t in excluded_trades_by_key.get(key, [])
+                }
+                is_matched_excluded = (nr.get("last_trade_date"), lt_price) in excl_set
+
+                note_txt = nr.get("note") or ""
+                type_txt = nr.get("last_trade_type") or ""
+                is_direct_noted = ("직거래" in type_txt) or ("직거래" in note_txt)
+                ref_p = nr.get("kb_price") or effective_sale_min(nr)
+                is_noted_outlier = is_direct_deal_outlier(lt_price, is_direct_noted, ref_p, threshold_pct)
+
+                if is_matched_excluded or is_noted_outlier:
+                    # Try falling back to latest non-outlier trade on or before this week's date
+                    w_date = (nr.get("date") or "").strip()
+                    candidates = [
+                        t
+                        for t in display_trades_by_key.get(key, [])
+                        if not w_date or (t.get("deal_date") or "") <= w_date
+                    ]
+                    if candidates:
+                        fb = candidates[0]
+                        nr["last_trade_price"] = fb["deal_amount"]
+                        nr["last_trade_date"] = fb.get("deal_date") or ""
+                        nr["last_trade_floor"] = str(fb.get("floor") or "")
+                        nr["last_trade_type"] = "매매"
+                    else:
+                        nr["last_trade_price"] = None
+                        nr["last_trade_date"] = ""
+                        nr["last_trade_floor"] = ""
+                        nr["last_trade_type"] = ""
+            new_rows.append(nr)
+        sanitized[w] = new_rows
+    return sanitized
 
 
 def load_complexes() -> list[dict[str, Any]]:

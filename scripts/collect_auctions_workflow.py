@@ -29,6 +29,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 ROOT = Path.cwd()
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
@@ -181,69 +183,10 @@ WORKER_SCHEMA: dict[str, Any] = {
 }
 
 
-def load_complexes_stdlib(path: Path) -> list[dict[str, Any]]:
-    complexes: list[dict[str, Any]] = []
-    cur: dict[str, Any] | None = None
-    section: str | None = None
-    cur_area: dict[str, Any] | None = None
-
-    def parse_val(raw: str) -> Any:
-        s = raw.strip()
-        if not s or s == "null":
-            return None
-        if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
-            return s[1:-1]
-        if s == "true":
-            return True
-        if s == "false":
-            return False
-        try:
-            return int(s)
-        except ValueError:
-            pass
-        try:
-            return float(s)
-        except ValueError:
-            return s
-
-    for line in path.read_text(encoding="utf-8").splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        indent = len(line) - len(line.lstrip(" "))
-        if indent == 2 and stripped.startswith("- "):
-            cur = {"tracked_areas": [], "auction_keywords": []}
-            complexes.append(cur)
-            section = None
-            cur_area = None
-            k, _, v = stripped[2:].partition(":")
-            cur[k.strip()] = parse_val(v)
-        elif cur is not None and indent == 4:
-            if stripped == "tracked_areas:":
-                section = "tracked_areas"
-                cur_area = None
-            elif stripped == "auction_keywords:":
-                section = "auction_keywords"
-                cur_area = None
-            else:
-                section = None
-                cur_area = None
-                if ":" in stripped:
-                    k, _, v = stripped.partition(":")
-                    if v.strip():
-                        cur[k.strip()] = parse_val(v)
-        elif cur is not None and section == "auction_keywords" and indent == 6 and stripped.startswith("- "):
-            cur["auction_keywords"].append(str(parse_val(stripped[2:])))
-        elif cur is not None and section == "tracked_areas" and indent == 6 and stripped.startswith("- "):
-            cur_area = {}
-            cur["tracked_areas"].append(cur_area)
-            k, _, v = stripped[2:].partition(":")
-            cur_area[k.strip()] = parse_val(v)
-        elif cur_area is not None and section == "tracked_areas" and indent == 8 and ":" in stripped:
-            k, _, v = stripped.partition(":")
-            cur_area[k.strip()] = parse_val(v)
-
-    return complexes
+def load_complexes(path: Path) -> list[dict[str, Any]]:
+    """Load complexes from config/complexes.yaml via PyYAML."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return data.get("complexes", [])
 
 
 today = dt.date.today()
@@ -256,7 +199,7 @@ collection_mode = str(args.get("mode") or "weekly")
 onboarding_ids = set(args.get("onboarding_complex_ids") or [])
 
 phase("Group tracked complexes by court")
-all_complexes = load_complexes_stdlib(COMPLEXES_PATH)
+all_complexes = load_complexes(COMPLEXES_PATH)
 by_court: dict[str, list[dict[str, Any]]] = {}
 for c in all_complexes:
     court = c.get("court")

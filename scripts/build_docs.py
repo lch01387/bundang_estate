@@ -26,12 +26,16 @@ from lib.common import (
     COMPLEX_DOCS_DIR,
     DOCS_DIR,
     WEEKLY_DOCS_DIR,
+    effective_sale_min,
+    filter_display_trades,
     load_apt_trades,
     load_auction_cases,
     load_auction_events,
     load_auction_snapshots,
     load_complexes,
+    load_trade_filter_config,
     load_weekly_data,
+    sanitize_weekly_rows_for_pages,
     week_representative_date,
 )
 from lib.prices import build_complex_page, build_overview, build_weekly_report
@@ -45,6 +49,7 @@ def main() -> int:
         raise RuntimeError("No weekly CSV files found in data/weekly/")
 
     trades_by_key = load_apt_trades()
+    exclude_direct_outliers, outlier_threshold_pct = load_trade_filter_config()
     auction_cases = load_auction_cases()
     auction_events = load_auction_events()
     snap_weeks, snaps_by_week = load_auction_snapshots()
@@ -56,6 +61,31 @@ def main() -> int:
     # Unified single representative date per week (latest date within that week)
     week_date_map = {w: week_representative_date(by_week[w], w) for w in weeks}
     snap_date_map = {sw: week_representative_date(snaps_by_week[sw], sw) for sw in snap_weeks}
+
+    raw_latest_map = {(r["complex_id"], r["area_type"]): r for r in by_week[weeks[-1]]}
+
+    # Filter out direct-deal outliers for Pages display (raw CSV data stays untouched)
+    display_trades_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    excluded_trades_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for key, tlist in trades_by_key.items():
+        wrow = raw_latest_map.get(key, {})
+        fallback_ref = wrow.get("kb_price") or effective_sale_min(wrow)
+        disp, excl = filter_display_trades(
+            tlist,
+            fallback_ref_price=fallback_ref,
+            exclude_outliers=exclude_direct_outliers,
+            threshold_pct=outlier_threshold_pct,
+        )
+        display_trades_by_key[key] = disp
+        excluded_trades_by_key[key] = excl
+
+    by_week = sanitize_weekly_rows_for_pages(
+        by_week,
+        display_trades_by_key,
+        excluded_trades_by_key,
+        exclude_outliers=exclude_direct_outliers,
+        threshold_pct=outlier_threshold_pct,
+    )
 
     # Index history per (complex_id, area_type)
     history_by_key: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
@@ -134,14 +164,17 @@ def main() -> int:
     for c in complexes:
         area_hist: dict[str, list[dict[str, Any]]] = {}
         area_trades: dict[str, list[dict[str, Any]]] = {}
+        area_excl_direct: dict[str, int] = {}
         for area_cfg in c.get("tracked_areas", []):
             area = str(area_cfg["area_type"])
             area_hist[area] = history_by_key.get((c["id"], area), [])
-            area_trades[area] = trades_by_key.get((c["id"], area), [])
+            area_trades[area] = display_trades_by_key.get((c["id"], area), [])
+            area_excl_direct[area] = len(excluded_trades_by_key.get((c["id"], area), []))
         complex_md = build_complex_page(
             c,
             area_hist,
             area_trades,
+            area_excl_direct,
             week_date_map,
             latest_weekly_map,
             auctions_by_complex.get(c["id"], []),
