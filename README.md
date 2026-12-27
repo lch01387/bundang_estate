@@ -1,6 +1,6 @@
 # Bundang Estate — 분당·구성남 아파트 주간 시세 아카이브
 
-분당·구성남 및 인접 수도권 약 20개 주요 아파트 단지의 **매매/전세 호가, KB시세, 최근 실거래가, 매물 수**를 매주 추적하고, GitHub Pages로 정리하는 리서치 레포지토리입니다.
+분당·구성남 및 인접 수도권 약 20개 주요 아파트 단지의 **매매/전세 호가, KB시세, 최근 실거래가, 매물 수, 법원 경매 진행·추이(동일조건 최저 호가 대비 괴리)**를 매주 추적하고, GitHub Pages로 정리하는 리서치 레포지토리입니다.
 
 - **GitHub Pages 대시보드**: [https://lch01387.github.io/bundang_estate/](https://lch01387.github.io/bundang_estate/)
 
@@ -16,20 +16,24 @@ bundang_estate/
 │   ├── defaults.yaml         # 전역 조사 기본값 (매매+전세, 동일매물 묶기, 저층/특수 분리, KB시세 등)
 │   └── complexes.yaml        # 조사 대상 단지 마스터 (권역, 평형, 대지지분·재건축 단계 등)
 ├── data/
-│   └── weekly/               # 주차별 원본 CSV (YYYY-Www.csv, 만원 단위 정수 + 동/층 상세)
+│   ├── weekly/               # 주차별 원본 CSV (YYYY-Www.csv, 만원 단위 정수 + 동/층 상세)
+│   ├── transactions/         # 국토부 실거래가 Open API 원본 CSV (apt_trades.csv)
+│   └── auctions/             # 법원 경매 마스터(cases.csv) · 사건 이력(events.csv) · 주차별 스냅샷(snapshots/)
 ├── notes/                    # 단지별 정성 메모 (빌드 시 단지 페이지 하단에 자동 병합)
 ├── scripts/
 │   ├── start_chrome_pool.sh  # 4중 병렬 수집용 전용 크롬 4개 기동 (포트 9321~9324)
 │   ├── stop_chrome_pool.sh   # 전용 크롬 4개 일괄 종료
 │   ├── setup_mcp_chrome_pool.sh # Antigravity MCP 서버(chrome-1~4) 최초 1회 등록
-│   ├── collect_weekly_workflow.py # 4중 병렬 주간 수집 워크플로우 (run_workflow + flash)
+│   ├── collect_weekly_workflow.py   # 4중 병렬 주간 호가·시세 수집 워크플로우 (run_workflow + flash)
+│   ├── collect_auctions_workflow.py # 법원별 병렬 경매 진행·예정·낙찰 수집 워크플로우
 │   ├── fetch_molit_trades.py # 국토교통부 실거래가 Open API 일괄 수집 (.env의 MOLIT_API_KEY 사용)
-│   ├── validate_data.py      # 주간 CSV 정합성·이상치 검증
+│   ├── validate_data.py      # 주간·경매 CSV 정합성·이상치 검증
 │   └── build_docs.py         # data/ + config/ + notes/ → docs/ 리포트·차트·네비게이션 자동 생성
 └── docs/
     ├── index.md              # [자동생성] 전체 요약표(정렬 가능) + 권역별 비교 차트 + 변동 하이라이트
     ├── weekly/               # [자동생성] 주차별 요약 리포트 (가격 변동 단지 집중 정리)
-    ├── complexes/            # [자동생성] 단지별 추이 페이지 (인터랙티브 차트 + 주차별 표 + 메모)
+    ├── auctions/             # [자동생성] 경매 현황·추이 대시보드 (동일조건 최저 호가 대비 할인 비교)
+    ├── complexes/            # [자동생성] 단지별 추이 페이지 (매매/전세/경매 차트 + 표 + 메모)
     └── methodology/          # [수동관리] 조사 방법 · 지표 정의 · 단지 온보딩 · 주간 체크리스트
 ```
 

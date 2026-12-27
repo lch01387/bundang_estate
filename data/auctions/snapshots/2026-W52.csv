@@ -1,0 +1,8 @@
+date,week,complex_id,active_count,new_count,failed_count,appraisal_low,appraisal_high,min_bid_low,min_bid_high,avg_min_bid_rate,best_discount_amount,best_discount_pct,avg_discount_pct,sold_count,avg_winning_rate
+2026-12-27,2026-W52,sanseong_forestia,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,sanseong_harriston,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_sangnok_life,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_hansol_6,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_sangnok_woosung,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,songpa_helio_city,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,jamsil_parkrio,1,1,0,140000,140000,140000,140000,100.0,-5000,-3.4,-3.4,0,

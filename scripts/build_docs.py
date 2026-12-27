@@ -15,11 +15,19 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
+AUCTIONS_DIR = ROOT / "data" / "auctions"
+AUCTION_CASES_PATH = AUCTIONS_DIR / "cases.csv"
+AUCTION_EVENTS_PATH = AUCTIONS_DIR / "events.csv"
+AUCTION_SNAPSHOTS_DIR = AUCTIONS_DIR / "snapshots"
 NOTES_DIR = ROOT / "notes"
 DOCS_DIR = ROOT / "docs"
 WEEKLY_DOCS_DIR = DOCS_DIR / "weekly"
 COMPLEX_DOCS_DIR = DOCS_DIR / "complexes"
+AUCTION_DOCS_DIR = DOCS_DIR / "auctions"
 MKDOCS_PATH = ROOT / "mkdocs.yml"
+
+AUCTION_ACTIVE_STATUSES = {"신건", "유찰", "재매각", "변경", "예정"}
+AUCTION_SOLD_STATUSES = {"매각", "낙찰"}
 
 NAV_START = "# === AUTO-GENERATED NAV START ==="
 NAV_END = "# === AUTO-GENERATED NAV END ==="
@@ -82,6 +90,13 @@ def parse_opt_int(raw: str | None) -> int | None:
     return int(s) if s else None
 
 
+def parse_opt_float(raw: str | None) -> float | None:
+    if raw is None:
+        return None
+    s = raw.strip()
+    return float(s) if s else None
+
+
 def fmt_eok_compact(manwon: int | None) -> str:
     """Format manwon as compact sortable '16.15억'."""
     if manwon is None:
@@ -123,6 +138,159 @@ def delta_badge(curr: int | None, prev: int | None) -> str:
     if diff < 0:
         return f'<span class="delta-down">▼ {fmt_delta_amount(diff)}</span>'
     return '<span class="delta-flat">보합</span>'
+
+
+def calc_discount(price: int | None, comp_price: int | None) -> tuple[int | None, float | None]:
+    """Return (diff_manwon, pct) comparing auction price vs comparable asking price."""
+    if price is None or comp_price is None or comp_price <= 0:
+        return None, None
+    diff = price - comp_price
+    pct = round((price / comp_price - 1.0) * 100.0, 1)
+    return diff, pct
+
+
+def discount_badge(
+    price: int | None,
+    comp_price: int | None,
+    compact: bool = False,
+) -> str:
+    diff, pct = calc_discount(price, comp_price)
+    if diff is None or pct is None:
+        return '<span class="delta-flat">-</span>'
+    if pct <= -10.0:
+        cls = "discount-strong"
+    elif pct < 0.0:
+        cls = "discount-mild"
+    elif pct > 0.0:
+        cls = "discount-premium"
+    else:
+        return '<span class="delta-flat">동일 (0.0%)</span>'
+
+    if diff < 0:
+        text = f"▼ {pct:.1f}%" if compact else f"▼ {fmt_delta_amount(diff)} ({pct:.1f}%)"
+    else:
+        text = f"▲ +{pct:.1f}%" if compact else f"▲ {fmt_delta_amount(diff)} (+{pct:.1f}%)"
+    return f'<span class="{cls}">{text}</span>'
+
+
+def auction_status_badge(status: str | None, fail_count: int | None = None) -> str:
+    st = (status or "").strip()
+    if st in AUCTION_SOLD_STATUSES:
+        return '<span class="auction-status auction-status--sold">매각</span>'
+    if (fail_count is not None and fail_count > 0) or st == "유찰":
+        label = f"유찰 {fail_count}회" if (fail_count is not None and fail_count > 0) else st
+        return f'<span class="auction-status auction-status--failed">{label}</span>'
+    return f'<span class="auction-status auction-status--new">{st or "신건"}</span>'
+
+
+def is_active_case(case: dict[str, Any]) -> bool:
+    return (case.get("status") or "").strip() in AUCTION_ACTIVE_STATUSES
+
+
+def is_sold_case(case: dict[str, Any]) -> bool:
+    return (case.get("status") or "").strip() in AUCTION_SOLD_STATUSES
+
+
+def resolve_comp_price(
+    case: dict[str, Any],
+    latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
+) -> tuple[int | None, str]:
+    """Resolve comparable lowest asking price for an auction case."""
+    if case.get("comp_asking_price") is not None:
+        return case["comp_asking_price"], (case.get("comp_source") or "직접조회")
+
+    area_type = (case.get("matched_area_type") or "").strip()
+    if area_type:
+        wrow = latest_weekly_map.get((case["complex_id"], area_type))
+        if wrow:
+            if (case.get("floor_band") or "").startswith("저층") and wrow.get("sale_min_special") is not None:
+                return wrow["sale_min_special"], "주간CSV(저층·특수)"
+            if wrow.get("sale_min_normal") is not None:
+                return wrow["sale_min_normal"], "주간CSV(일반)"
+            if wrow.get("sale_min_special") is not None:
+                return wrow["sale_min_special"], "주간CSV(보조)"
+    return None, "-"
+
+
+def load_auction_cases() -> list[dict[str, Any]]:
+    if not AUCTION_CASES_PATH.exists():
+        return []
+    int_cols = [
+        "appraisal_price",
+        "min_bid_price",
+        "min_bid_rate",
+        "fail_count",
+        "comp_asking_price",
+        "winning_price",
+        "winning_rate",
+    ]
+    rows: list[dict[str, Any]] = []
+    with AUCTION_CASES_PATH.open("r", encoding="utf-8", newline="") as f:
+        for raw in csv.DictReader(f):
+            row: dict[str, Any] = {k: (v.strip() if isinstance(v, str) else v) for k, v in raw.items()}
+            for col in int_cols:
+                row[col] = parse_opt_int(row.get(col))
+            row["exclusive_m2"] = parse_opt_float(row.get("exclusive_m2"))
+            rows.append(row)
+    return rows
+
+
+def load_auction_events() -> list[dict[str, Any]]:
+    if not AUCTION_EVENTS_PATH.exists():
+        return []
+    int_cols = [
+        "fail_count",
+        "min_bid_price",
+        "min_bid_rate",
+        "comp_asking_price",
+        "winning_price",
+    ]
+    rows: list[dict[str, Any]] = []
+    with AUCTION_EVENTS_PATH.open("r", encoding="utf-8", newline="") as f:
+        for raw in csv.DictReader(f):
+            row: dict[str, Any] = {k: (v.strip() if isinstance(v, str) else v) for k, v in raw.items()}
+            for col in int_cols:
+                row[col] = parse_opt_int(row.get(col))
+            rows.append(row)
+    return rows
+
+
+def load_auction_snapshots() -> tuple[list[str], dict[str, list[dict[str, Any]]]]:
+    if not AUCTION_SNAPSHOTS_DIR.exists():
+        return [], {}
+    int_cols = [
+        "active_count",
+        "new_count",
+        "failed_count",
+        "appraisal_low",
+        "appraisal_high",
+        "min_bid_low",
+        "min_bid_high",
+        "best_discount_amount",
+        "sold_count",
+    ]
+    float_cols = [
+        "avg_min_bid_rate",
+        "best_discount_pct",
+        "avg_discount_pct",
+        "avg_winning_rate",
+    ]
+    weeks: list[str] = []
+    by_week: dict[str, list[dict[str, Any]]] = {}
+    for csv_path in sorted(AUCTION_SNAPSHOTS_DIR.glob("*.csv")):
+        week = csv_path.stem
+        rows: list[dict[str, Any]] = []
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            for raw in csv.DictReader(f):
+                row: dict[str, Any] = {k: (v.strip() if isinstance(v, str) else v) for k, v in raw.items()}
+                for col in int_cols:
+                    row[col] = parse_opt_int(row.get(col))
+                for col in float_cols:
+                    row[col] = parse_opt_float(row.get(col))
+                rows.append(row)
+        weeks.append(week)
+        by_week[week] = rows
+    return weeks, by_week
 
 
 def maybe_highlight(text: str, curr: int | None, prev: int | None) -> str:
@@ -223,16 +391,24 @@ def build_overview(
     weeks: list[str],
     by_week: dict[str, list[dict[str, Any]]],
     history_by_key: dict[tuple[str, str], list[dict[str, Any]]],
+    auction_cases: list[dict[str, Any]],
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
     primaries = primary_area_map(complexes)
     latest_week = weeks[-1]
     prev_week = weeks[-2] if len(weeks) >= 2 else None
     all_latest_rows = by_week[latest_week]
+    latest_weekly_map = {(r["complex_id"], r["area_type"]): r for r in all_latest_rows}
     latest_rows = filter_primary_rows(all_latest_rows, primaries)
     prev_rows = filter_primary_rows(by_week[prev_week], primaries) if prev_week else []
     prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_rows}
     latest_date = latest_rows[0]["date"] if latest_rows else "-"
+
+    active_auctions_by_complex: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ac in auction_cases:
+        if is_active_case(ac):
+            active_auctions_by_complex[ac["complex_id"]].append(ac)
+    total_active_auctions = sum(len(v) for v in active_auctions_by_complex.values())
 
     changed_items: list[tuple[dict[str, Any], dict[str, Any], list[tuple[str, int, int]]]] = []
     normal_prices = [v for r in latest_rows if (v := effective_sale_min(r)) is not None]
@@ -247,7 +423,7 @@ def build_overview(
     lines: list[str] = [
         "# 전체 시세 요약",
         "",
-        f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md)",
+        f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 현황 보기 ({total_active_auctions}건)](auctions/index.md)",
         "",
         "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.",
         "",
@@ -294,8 +470,8 @@ def build_overview(
     lines.extend([
         "## 전체 단지 최신 현황 — 대표 평형 (컬럼 클릭 시 정렬)",
         "",
-        "| 권역 | 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) |",
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| 권역 | 단지명 | 대표 평형 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | 전세 일반 최저 | KB시세 | 최근 실거래 | 매물(매/전) | 경매 (호가 대비) |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ])
 
     for r in latest_rows:
@@ -321,6 +497,23 @@ def build_overview(
         if lt is not None and r.get("last_trade_date"):
             lt_txt = f"{lt_txt} ({r['last_trade_date'][2:7]})"
 
+        c_auctions = active_auctions_by_complex.get(c["id"], [])
+        if c_auctions:
+            best_pair: tuple[float, int | None, int | None] | None = None
+            for ac in c_auctions:
+                comp_p, _ = resolve_comp_price(ac, latest_weekly_map)
+                _, pct = calc_discount(ac.get("min_bid_price"), comp_p)
+                if pct is not None and (best_pair is None or pct < best_pair[0]):
+                    best_pair = (pct, ac.get("min_bid_price"), comp_p)
+            badge = (
+                " " + discount_badge(best_pair[1], best_pair[2], compact=True)
+                if best_pair is not None
+                else ""
+            )
+            auction_cell = f"[{len(c_auctions)}건](complexes/{c['id']}.md#auctions){badge}"
+        else:
+            auction_cell = "-"
+
         lines.append(
             f"| {region_badge(c['region'])} "
             f"| [{c['name']}](complexes/{c['id']}.md) "
@@ -331,7 +524,8 @@ def build_overview(
             f"| {maybe_highlight(fmt_eok_compact(j_norm), j_norm, p_jnorm)} "
             f"| {maybe_highlight(fmt_eok_compact(kb), kb, p_kb)} "
             f"| {maybe_highlight(lt_txt, lt, p_lt)} "
-            f"| {s_cnt} / {j_cnt} |"
+            f"| {s_cnt} / {j_cnt} "
+            f"| {auction_cell} |"
         )
 
     lines.append("")
@@ -561,9 +755,513 @@ def build_weekly_report(
     return "\n".join(lines)
 
 
+def build_auctions_page(
+    complexes: list[dict[str, Any]],
+    latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
+    auction_cases: list[dict[str, Any]],
+    auction_events: list[dict[str, Any]],
+    snap_weeks: list[str],
+    snaps_by_week: dict[str, list[dict[str, Any]]],
+) -> str:
+    complex_map = {c["id"]: c for c in complexes}
+    active_cases = [ac for ac in auction_cases if is_active_case(ac)]
+    sold_cases = [ac for ac in auction_cases if is_sold_case(ac)]
+
+    # Sort active cases by soonest auction_date, then largest discount
+    def _active_sort_key(ac: dict[str, Any]) -> tuple[str, float]:
+        comp_p, _ = resolve_comp_price(ac, latest_weekly_map)
+        _, pct = calc_discount(ac.get("min_bid_price"), comp_p)
+        return (ac.get("auction_date") or "9999-99-99", pct if pct is not None else 999.0)
+
+    active_cases.sort(key=_active_sort_key)
+    sold_cases.sort(key=lambda ac: ac.get("auction_date") or "", reverse=True)
+
+    # Latest inspection date
+    latest_date = "-"
+    if snap_weeks:
+        last_snaps = snaps_by_week[snap_weeks[-1]]
+        if last_snaps and last_snaps[0].get("date"):
+            latest_date = last_snaps[0]["date"]
+    elif auction_cases:
+        dates = [ac.get("last_updated_date") for ac in auction_cases if ac.get("last_updated_date")]
+        if dates:
+            latest_date = max(dates)
+
+    # Aggregate KPIs
+    new_cnt = sum(1 for ac in active_cases if (ac.get("fail_count") or 0) == 0)
+    failed_cnt = sum(1 for ac in active_cases if (ac.get("fail_count") or 0) > 0)
+    active_complex_ids = {ac["complex_id"] for ac in active_cases}
+    courts = sorted({c.get("court") for c in complexes if c.get("court")})
+
+    best_disc_case: dict[str, Any] | None = None
+    best_disc_comp: int | None = None
+    best_disc_pct: float | None = None
+    disc_pcts: list[float] = []
+    min_rates: list[int] = []
+    for ac in active_cases:
+        if ac.get("min_bid_rate") is not None:
+            min_rates.append(ac["min_bid_rate"])
+        comp_p, _ = resolve_comp_price(ac, latest_weekly_map)
+        _, pct = calc_discount(ac.get("min_bid_price"), comp_p)
+        if pct is not None:
+            disc_pcts.append(pct)
+            if best_disc_pct is None or pct < best_disc_pct:
+                best_disc_pct = pct
+                best_disc_case = ac
+                best_disc_comp = comp_p
+
+    avg_rate_txt = f"{sum(min_rates) / len(min_rates):.1f}%" if min_rates else "-"
+    avg_disc_sub = (
+        f"호가 대비 평균 {sum(disc_pcts) / len(disc_pcts):+.1f}%"
+        if disc_pcts
+        else "동일조건 호가 비교 대상 없음"
+    )
+    if best_disc_case is not None and best_disc_comp is not None:
+        best_c = complex_map.get(best_disc_case["complex_id"])
+        best_c_name = best_c["name"] if best_c else best_disc_case["complex_id"]
+        best_excl = f"{best_disc_case['exclusive_m2']:.2f}㎡" if best_disc_case.get("exclusive_m2") else ""
+        best_kpi_val = discount_badge(best_disc_case.get("min_bid_price"), best_disc_comp)
+        best_kpi_sub = f"{best_c_name} · 전용 {best_excl} ({best_disc_case.get('floor_band') or '-'})"
+    else:
+        best_kpi_val = "-"
+        best_kpi_sub = "진행 물건 없음"
+
+    lines: list[str] = [
+        "# 경매 현황 및 추이",
+        "",
+        f"최신 조사 기준일: **`{latest_date}`** ({snap_weeks[-1] if snap_weeks else '-'}) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
+        "",
+        "> **동일조건 최저 호가 대비 괴리**: 경매 물건은 추적 중인 대표 평형 외 모든 평형에서 발생할 수 있으므로, **같은 단지 · 같은 전용면적 · 같은 층군(저층 1~3층 vs 일반 4층+)**의 Npay 최저 호가와 경매 최저매각가를 비교합니다. 호가 대비 **-10% 이상 할인**은 진한 초록 배지, **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.",
+        "",
+        '<div class="kpi-grid kpi-grid-4">',
+        f'  <div class="kpi-card"><div class="kpi-label">진행·예정 경매</div><div class="kpi-value">{len(active_cases)}건</div><div class="kpi-sub">신건 {new_cnt} · 유찰 {failed_cnt}</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">경매 진행 단지</div><div class="kpi-value">{len(active_complex_ids)} / {len(complexes)}개</div><div class="kpi-sub">전 평형 기준 집계</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">동일조건 호가 대비 최대 할인</div><div class="kpi-value">{best_kpi_val}</div><div class="kpi-sub">{best_kpi_sub}</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">{avg_rate_txt}</div><div class="kpi-sub">{avg_disc_sub}</div></div>',
+        "</div>",
+        "",
+        "## 1. 단지별 경매 종합 현황 (컬럼 클릭 시 정렬)",
+        "",
+        "| 권역 | 단지명 | 관할법원 | 진행·예정 | 신건 / 유찰 | 최저매각가 범위 | 동일조건 호가 대비 최대 할인 | 평균 최저가율 | 빠른 매각기일 | 최근 낙찰 |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+
+    active_by_c: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    sold_by_c: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ac in active_cases:
+        active_by_c[ac["complex_id"]].append(ac)
+    for sc in sold_cases:
+        sold_by_c[sc["complex_id"]].append(sc)
+
+    # Show complexes with active cases first, preserving config order within ties
+    ordered_complexes = sorted(
+        complexes,
+        key=lambda c: (-len(active_by_c.get(c["id"], [])), -len(sold_by_c.get(c["id"], []))),
+    )
+    for c in ordered_complexes:
+        cid = c["id"]
+        c_act = active_by_c.get(cid, [])
+        c_sold = sold_by_c.get(cid, [])
+        if c_act:
+            c_new = sum(1 for a in c_act if (a.get("fail_count") or 0) == 0)
+            c_fail = sum(1 for a in c_act if (a.get("fail_count") or 0) > 0)
+            min_bids = [a["min_bid_price"] for a in c_act if a.get("min_bid_price") is not None]
+            if min_bids:
+                lo, hi = min(min_bids), max(min_bids)
+                bid_range = fmt_eok_compact(lo) if lo == hi else f"{fmt_eok_compact(lo)} ~ {fmt_eok_compact(hi)}"
+            else:
+                bid_range = "-"
+            rates = [a["min_bid_rate"] for a in c_act if a.get("min_bid_rate") is not None]
+            rate_str = f"{sum(rates) / len(rates):.1f}%" if rates else "-"
+            dates = [a["auction_date"] for a in c_act if a.get("auction_date")]
+            next_date = min(dates) if dates else "-"
+
+            c_best: tuple[float, int | None, int | None] | None = None
+            for a in c_act:
+                cp, _ = resolve_comp_price(a, latest_weekly_map)
+                _, pct = calc_discount(a.get("min_bid_price"), cp)
+                if pct is not None and (c_best is None or pct < c_best[0]):
+                    c_best = (pct, a.get("min_bid_price"), cp)
+            disc_cell = discount_badge(c_best[1], c_best[2]) if c_best else "-"
+            cnt_cell = f"**{len(c_act)}건**"
+            split_cell = f"{c_new} / {c_fail}"
+        else:
+            cnt_cell = "0건"
+            split_cell = "-"
+            bid_range = "-"
+            disc_cell = "-"
+            rate_str = "-"
+            next_date = "-"
+
+        if c_sold:
+            ls = c_sold[0]
+            l_win = fmt_eok_compact(ls.get("winning_price"))
+            l_rate = f"({ls['winning_rate']}%)" if ls.get("winning_rate") is not None else ""
+            sold_cell = f"{l_win} {l_rate}".strip()
+        else:
+            sold_cell = "-"
+
+        lines.append(
+            f"| {region_badge(c['region'])} "
+            f"| [{c['name']}](../complexes/{cid}.md#auctions) "
+            f"| {c.get('court') or '-'} "
+            f"| {cnt_cell} "
+            f"| {split_cell} "
+            f"| {bid_range} "
+            f"| {disc_cell} "
+            f"| {rate_str} "
+            f"| {next_date} "
+            f"| {sold_cell} |"
+        )
+
+    lines.extend([
+        "",
+        "## 2. 진행·예정 경매 물건 상세 (동일조건 최저 호가 비교)",
+        "",
+    ])
+
+    if not active_cases:
+        lines.extend([
+            "현재 추적 단지 중 진행·예정 중인 경매 물건이 없습니다.",
+            "",
+        ])
+    else:
+        lines.extend([
+            "| 권역 | 단지명 | 사건번호 (계) | 동·호수 (전용㎡ · 층군) | 감정가 | 최저매각가 (율) | 동일조건 최저 호가 | 호가 대비 괴리 | 진행상태 | 매각기일 | 비고 |",
+            "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+        ])
+        comp_notes: list[str] = []
+        bar_labels: list[str] = []
+        bar_appraisal: list[float | None] = []
+        bar_comp: list[float | None] = []
+        bar_min_bid: list[float | None] = []
+
+        for ac in active_cases:
+            c = complex_map.get(ac["complex_id"])
+            c_name = c["name"] if c else ac["complex_id"]
+            c_region = c["region"] if c else "-"
+            comp_p, comp_src = resolve_comp_price(ac, latest_weekly_map)
+            excl_txt = f"{ac['exclusive_m2']:.2f}㎡" if ac.get("exclusive_m2") is not None else "-"
+            floor_txt = ac.get("floor_band") or "-"
+            dong_ho = ac.get("dong_ho") or "-"
+            rate_txt = f" ({ac['min_bid_rate']}%)" if ac.get("min_bid_rate") is not None else ""
+            dept_txt = f" ({ac['dept']})" if ac.get("dept") else ""
+            comp_txt = f"{fmt_eok_compact(comp_p)}" if comp_p is not None else "-"
+
+            lines.append(
+                f"| {region_badge(c_region)} "
+                f"| [{c_name}](../complexes/{ac['complex_id']}.md#auctions) "
+                f"| `{ac['case_no']}`{dept_txt} "
+                f"| {dong_ho} ({excl_txt} · {floor_txt}) "
+                f"| {fmt_eok_compact(ac.get('appraisal_price'))} "
+                f"| **{fmt_eok_compact(ac.get('min_bid_price'))}**{rate_txt} "
+                f"| {comp_txt} "
+                f"| {discount_badge(ac.get('min_bid_price'), comp_p)} "
+                f"| {auction_status_badge(ac.get('status'), ac.get('fail_count'))} "
+                f"| {ac.get('auction_date') or '-'} "
+                f"| {ac.get('note') or '-'} |"
+            )
+
+            if ac.get("comp_asking_note"):
+                comp_notes.append(f"- **`{ac['case_no']}` ({c_name})** [{comp_src}]: {ac['comp_asking_note']}")
+
+            bar_labels.append(f"{c_name} {excl_txt} ({ac['case_no']})")
+            bar_appraisal.append(to_eok_float(ac.get("appraisal_price")))
+            bar_comp.append(to_eok_float(comp_p))
+            bar_min_bid.append(to_eok_float(ac.get("min_bid_price")))
+
+        lines.append("")
+        if comp_notes:
+            lines.append("!!! note \"동일조건 비교 호가 산출 근거\"")
+            for cn in comp_notes:
+                lines.append(f"    {cn}")
+            lines.append("")
+
+        # Chart 1: Appraisal vs Comparable Asking Price vs Auction Min Bid
+        all_bar_vals = [v for v in (bar_appraisal + bar_comp + bar_min_bid) if v is not None]
+        y_min = max(0.0, round(min(all_bar_vals) * 0.85, 1)) if all_bar_vals else 0.0
+        compare_cfg = {
+            "type": "bar",
+            "data": {
+                "labels": bar_labels,
+                "datasets": [
+                    {
+                        "label": "감정가 (억원)",
+                        "data": bar_appraisal,
+                        "backgroundColor": "rgba(100, 116, 139, 0.72)",
+                        "maxBarThickness": 52,
+                    },
+                    {
+                        "label": "동일조건 최저 호가 (억원)",
+                        "data": bar_comp,
+                        "backgroundColor": "rgba(37, 99, 235, 0.80)",
+                        "maxBarThickness": 52,
+                    },
+                    {
+                        "label": "경매 최저매각가 (억원)",
+                        "data": bar_min_bid,
+                        "backgroundColor": "rgba(5, 150, 105, 0.85)",
+                        "maxBarThickness": 52,
+                    },
+                ],
+            },
+            "options": {
+                "plugins": {
+                    "title": {
+                        "display": True,
+                        "text": "진행 경매 가격 비교 — 감정가 vs 동일조건 최저 호가 vs 최저매각가 (억원)",
+                    }
+                },
+                "scales": {
+                    "y": {
+                        "beginAtZero": False,
+                        "suggestedMin": y_min,
+                        "title": {"display": True, "text": "억원"},
+                    }
+                },
+            },
+        }
+        lines.extend([
+            "### 가격 비교 차트 (감정가 · 동일조건 최저 호가 · 최저매각가)",
+            "",
+            chart_block("auctions-price-compare", compare_cfg),
+        ])
+
+    # Section 3: Weekly Auction Trends from snapshots
+    lines.extend([
+        "## 3. 주차별 경매 추이",
+        "",
+    ])
+    if not snap_weeks:
+        lines.extend(["아직 누적된 경매 스냅샷이 없습니다.", ""])
+    else:
+        regions: list[str] = []
+        for c in complexes:
+            if c["region"] not in regions:
+                regions.append(c["region"])
+
+        trend_datasets: list[dict[str, Any]] = []
+        max_total_active = 0
+        weekly_summary_rows: list[dict[str, Any]] = []
+
+        for idx, region in enumerate(regions):
+            color = region_color(region, idx)
+            reg_series: list[int] = []
+            for w in snap_weeks:
+                cnt = sum(
+                    (s.get("active_count") or 0)
+                    for s in snaps_by_week[w]
+                    if complex_map.get(s["complex_id"], {}).get("region") == region
+                )
+                reg_series.append(cnt)
+            trend_datasets.append(
+                {
+                    "type": "bar",
+                    "label": f"{region} 진행 건수",
+                    "data": reg_series,
+                    "backgroundColor": color,
+                    "stack": "active_counts",
+                    "maxBarThickness": 42,
+                    "yAxisID": "y",
+                    "order": 2,
+                }
+            )
+
+        avg_min_rate_series: list[float | None] = []
+        avg_vs_comp_ratio_series: list[float | None] = []
+
+        for w in snap_weeks:
+            w_snaps = snaps_by_week[w]
+            w_date = w_snaps[0].get("date") if w_snaps else "-"
+            tot_active = sum((s.get("active_count") or 0) for s in w_snaps)
+            tot_new = sum((s.get("new_count") or 0) for s in w_snaps)
+            tot_failed = sum((s.get("failed_count") or 0) for s in w_snaps)
+            tot_sold = sum((s.get("sold_count") or 0) for s in w_snaps)
+            active_c_cnt = sum(1 for s in w_snaps if (s.get("active_count") or 0) > 0)
+            max_total_active = max(max_total_active, tot_active)
+
+            rate_w_sum = sum(
+                s["avg_min_bid_rate"] * (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
+            )
+            rate_w_den = sum(
+                (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
+            )
+            w_avg_rate = round(rate_w_sum / rate_w_den, 1) if rate_w_den > 0 else None
+
+            disc_w_sum = sum(
+                s["avg_discount_pct"] * (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
+            )
+            disc_w_den = sum(
+                (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
+            )
+            w_avg_disc = round(disc_w_sum / disc_w_den, 1) if disc_w_den > 0 else None
+            w_vs_comp_ratio = round(100.0 + w_avg_disc, 1) if w_avg_disc is not None else None
+
+            best_disc_rows = [s for s in w_snaps if s.get("best_discount_pct") is not None]
+            best_row = min(best_disc_rows, key=lambda s: s["best_discount_pct"]) if best_disc_rows else None
+
+            avg_min_rate_series.append(w_avg_rate)
+            avg_vs_comp_ratio_series.append(w_vs_comp_ratio)
+            weekly_summary_rows.append(
+                {
+                    "week": w,
+                    "date": w_date,
+                    "tot_active": tot_active,
+                    "tot_new": tot_new,
+                    "tot_failed": tot_failed,
+                    "active_c_cnt": active_c_cnt,
+                    "avg_rate": w_avg_rate,
+                    "avg_disc": w_avg_disc,
+                    "best_amt": best_row.get("best_discount_amount") if best_row else None,
+                    "best_pct": best_row.get("best_discount_pct") if best_row else None,
+                    "tot_sold": tot_sold,
+                }
+            )
+
+        trend_datasets.extend(
+            [
+                {
+                    "type": "line",
+                    "label": "감정가 대비 평균 최저가율 (%)",
+                    "data": avg_min_rate_series,
+                    "borderColor": "#d97706",
+                    "backgroundColor": "#d97706",
+                    "borderWidth": 2,
+                    "borderDash": [6, 4],
+                    "tension": 0.2,
+                    "pointRadius": 5,
+                    "spanGaps": True,
+                    "yAxisID": "y1",
+                    "order": 1,
+                },
+                {
+                    "type": "line",
+                    "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)",
+                    "data": avg_vs_comp_ratio_series,
+                    "borderColor": "#059669",
+                    "backgroundColor": "#059669",
+                    "borderWidth": 2.5,
+                    "tension": 0.2,
+                    "pointRadius": 5,
+                    "spanGaps": True,
+                    "yAxisID": "y1",
+                    "order": 1,
+                },
+            ]
+        )
+
+        trend_cfg = {
+            "type": "bar",
+            "data": {"labels": snap_weeks, "datasets": trend_datasets},
+            "options": {
+                "plugins": {
+                    "title": {
+                        "display": True,
+                        "text": "주차별 권역 경매 건수 및 가격 수준 추이",
+                    }
+                },
+                "scales": {
+                    "x": {"stacked": True},
+                    "y": {
+                        "stacked": True,
+                        "beginAtZero": True,
+                        "suggestedMax": max(5, max_total_active * 2),
+                        "position": "left",
+                        "ticks": {"stepSize": 1},
+                        "title": {"display": True, "text": "진행 경매 건수 (건)"},
+                    },
+                    "y1": {
+                        "beginAtZero": False,
+                        "suggestedMin": 60,
+                        "suggestedMax": 110,
+                        "position": "right",
+                        "grid": {"drawOnChartArea": False},
+                        "title": {"display": True, "text": "비율 (%)"},
+                    },
+                },
+            },
+        }
+        lines.extend([
+            chart_block("auctions-weekly-trend", trend_cfg),
+            "| 주차 | 조사일 | 전체 진행·예정 | 신건 / 유찰 | 진행 단지 수 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 | 당주 낙찰 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for wr in reversed(weekly_summary_rows):
+            rate_str = f"{wr['avg_rate']:.1f}%" if wr["avg_rate"] is not None else "-"
+            avg_disc_str = f"{wr['avg_disc']:+.1f}%" if wr["avg_disc"] is not None else "-"
+            if wr["best_amt"] is not None and wr["best_pct"] is not None:
+                cls = "discount-strong" if wr["best_pct"] <= -10 else ("discount-mild" if wr["best_pct"] < 0 else "discount-premium")
+                arrow = "▼" if wr["best_amt"] < 0 else "▲"
+                best_str = f'<span class="{cls}">{arrow} {fmt_delta_amount(wr["best_amt"])} ({wr["best_pct"]:+.1f}%)</span>'
+            else:
+                best_str = "-"
+            lines.append(
+                f"| `{wr['week']}` "
+                f"| {wr['date']} "
+                f"| **{wr['tot_active']}건** "
+                f"| {wr['tot_new']} / {wr['tot_failed']} "
+                f"| {wr['active_c_cnt']}개 "
+                f"| {rate_str} "
+                f"| {avg_disc_str} "
+                f"| {best_str} "
+                f"| {wr['tot_sold']}건 |"
+            )
+        lines.append("")
+
+    # Section 4: Recent Sold (Winning) Results
+    lines.extend([
+        "## 4. 최근 매각(낙찰) 결과 이력",
+        "",
+    ])
+    if not sold_cases:
+        lines.extend([
+            "최근 기록된 매각(낙찰) 이력이 아직 없습니다. 매주 `매각결과검색` 수집 시 낙찰가·낙찰가율·당시 호가 대비 괴리가 자동으로 누적됩니다.",
+            "",
+        ])
+    else:
+        lines.extend([
+            "| 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 동일조건 호가 | 호가 대비 괴리 | 매각기일 | 비고 |",
+            "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
+        ])
+        for sc in sold_cases:
+            c = complex_map.get(sc["complex_id"])
+            c_name = c["name"] if c else sc["complex_id"]
+            c_region = c["region"] if c else "-"
+            comp_p, _ = resolve_comp_price(sc, latest_weekly_map)
+            excl_txt = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
+            w_rate = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+            lines.append(
+                f"| {region_badge(c_region)} "
+                f"| [{c_name}](../complexes/{sc['complex_id']}.md#auctions) "
+                f"| `{sc['case_no']}` "
+                f"| {sc.get('dong_ho') or '-'} ({excl_txt}) "
+                f"| {fmt_eok_compact(sc.get('appraisal_price'))} "
+                f"| **{fmt_eok_compact(sc.get('winning_price'))}**{w_rate} "
+                f"| {fmt_eok_compact(comp_p)} "
+                f"| {discount_badge(sc.get('winning_price'), comp_p)} "
+                f"| {sc.get('auction_date') or '-'} "
+                f"| {sc.get('note') or '-'} |"
+            )
+        lines.append("")
+
+    return "\n".join(lines)
+
+
 def build_complex_page(
     c: dict[str, Any],
     history_by_area: dict[str, list[dict[str, Any]]],
+    latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
+    complex_auctions: list[dict[str, Any]],
+    complex_events: list[dict[str, Any]],
+    complex_snaps: list[tuple[str, dict[str, Any]]],
 ) -> str:
     redev = c.get("redevelopment") or {}
     loc_var = c.get("location_variance") or {}
@@ -913,6 +1611,211 @@ def build_complex_page(
             "",
         ])
 
+    # Auction status & trends section for this complex
+    lines.extend([
+        "## 경매 추이 및 현황 { #auctions }",
+        "",
+    ])
+    c_active = [a for a in complex_auctions if is_active_case(a)]
+    c_sold = [a for a in complex_auctions if is_sold_case(a)]
+    has_snap_activity = any(
+        (s.get("active_count") or 0) > 0 or (s.get("sold_count") or 0) > 0
+        for _, s in complex_snaps
+    )
+    court_label = c.get("court") or "-"
+
+    if not c_active and not c_sold and not has_snap_activity:
+        lines.extend([
+            f"관할법원: **{court_label}** · 현재 진행·예정 중이거나 최근 기록된 경매 물건이 없습니다. ([전체 경매 현황 보기](../auctions/index.md))",
+            "",
+        ])
+    else:
+        c_new = sum(1 for a in c_active if (a.get("fail_count") or 0) == 0)
+        c_fail = sum(1 for a in c_active if (a.get("fail_count") or 0) > 0)
+        c_rates = [a["min_bid_rate"] for a in c_active if a.get("min_bid_rate") is not None]
+        c_avg_rate = f"{sum(c_rates) / len(c_rates):.1f}%" if c_rates else "-"
+        c_best: tuple[float, int | None, int | None, str] | None = None
+        for a in c_active:
+            cp, _ = resolve_comp_price(a, latest_weekly_map)
+            _, pct = calc_discount(a.get("min_bid_price"), cp)
+            if pct is not None and (c_best is None or pct < c_best[0]):
+                excl = f"{a['exclusive_m2']:.2f}㎡" if a.get("exclusive_m2") is not None else "-"
+                c_best = (pct, a.get("min_bid_price"), cp, f"전용 {excl} · {a.get('floor_band') or '-'}")
+
+        lines.extend([
+            f"관할법원: **{court_label}** · 전 평형 기준 집계 · [전체 경매 현황 보기](../auctions/index.md)",
+            "",
+            '<div class="kpi-grid">',
+            f'  <div class="kpi-card"><div class="kpi-label">진행·예정 경매</div><div class="kpi-value">{len(c_active)}건</div><div class="kpi-sub">신건 {c_new} · 유찰 {c_fail}</div></div>',
+            f'  <div class="kpi-card"><div class="kpi-label">동일조건 호가 대비 최대 할인</div><div class="kpi-value">{discount_badge(c_best[1], c_best[2]) if c_best else "-"}</div><div class="kpi-sub">{c_best[3] if c_best else "비교 호가 없음"}</div></div>',
+            f'  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">{c_avg_rate} / {len(c_sold)}건</div><div class="kpi-sub">감정가 대비 기준</div></div>',
+            "</div>",
+            "",
+        ])
+
+        if c_active:
+            c_active_sorted = sorted(c_active, key=lambda a: a.get("auction_date") or "9999-99-99")
+            lines.extend([
+                "### 진행·예정 물건 (동일조건 최저 호가 비교)",
+                "",
+                "| 사건번호 (계) | 동·호수 (전용㎡ · 층군) | 감정가 | 최저매각가 (율) | 동일조건 최저 호가 | 호가 대비 괴리 | 진행상태 | 매각기일 | 비고 |",
+                "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+            ])
+            c_comp_notes: list[str] = []
+            for a in c_active_sorted:
+                cp, csrc = resolve_comp_price(a, latest_weekly_map)
+                excl = f"{a['exclusive_m2']:.2f}㎡" if a.get("exclusive_m2") is not None else "-"
+                rate_s = f" ({a['min_bid_rate']}%)" if a.get("min_bid_rate") is not None else ""
+                dept_s = f" ({a['dept']})" if a.get("dept") else ""
+                lines.append(
+                    f"| `{a['case_no']}`{dept_s} "
+                    f"| {a.get('dong_ho') or '-'} ({excl} · {a.get('floor_band') or '-'}) "
+                    f"| {fmt_eok_compact(a.get('appraisal_price'))} "
+                    f"| **{fmt_eok_compact(a.get('min_bid_price'))}**{rate_s} "
+                    f"| {fmt_eok_compact(cp)} "
+                    f"| {discount_badge(a.get('min_bid_price'), cp)} "
+                    f"| {auction_status_badge(a.get('status'), a.get('fail_count'))} "
+                    f"| {a.get('auction_date') or '-'} "
+                    f"| {a.get('note') or '-'} |"
+                )
+                if a.get("comp_asking_note"):
+                    c_comp_notes.append(f"- **`{a['case_no']}`** [{csrc}]: {a['comp_asking_note']}")
+            lines.append("")
+            if c_comp_notes:
+                lines.append("!!! note \"동일조건 비교 호가 산출 근거\"")
+                for cn in c_comp_notes:
+                    lines.append(f"    {cn}")
+                lines.append("")
+
+        if complex_snaps:
+            snap_labels = [w for w, _ in complex_snaps]
+            snap_counts = [(s.get("active_count") or 0) for _, s in complex_snaps]
+            snap_rates = [s.get("avg_min_bid_rate") for _, s in complex_snaps]
+            snap_vs_comp = [
+                round(100.0 + s["avg_discount_pct"], 1) if s.get("avg_discount_pct") is not None else None
+                for _, s in complex_snaps
+            ]
+            c_auc_cfg = {
+                "type": "bar",
+                "data": {
+                    "labels": snap_labels,
+                    "datasets": [
+                        {
+                            "type": "bar",
+                            "label": "진행 경매 건수 (건)",
+                            "data": snap_counts,
+                            "backgroundColor": "rgba(15, 118, 110, 0.35)",
+                            "borderColor": "rgba(15, 118, 110, 0.7)",
+                            "borderWidth": 1,
+                            "maxBarThickness": 42,
+                            "yAxisID": "y",
+                            "order": 2,
+                        },
+                        {
+                            "type": "line",
+                            "label": "감정가 대비 평균 최저가율 (%)",
+                            "data": snap_rates,
+                            "borderColor": "#d97706",
+                            "backgroundColor": "#d97706",
+                            "borderWidth": 2,
+                            "borderDash": [6, 4],
+                            "tension": 0.2,
+                            "pointRadius": 5,
+                            "spanGaps": True,
+                            "yAxisID": "y1",
+                            "order": 1,
+                        },
+                        {
+                            "type": "line",
+                            "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)",
+                            "data": snap_vs_comp,
+                            "borderColor": "#059669",
+                            "backgroundColor": "#059669",
+                            "borderWidth": 2.5,
+                            "tension": 0.2,
+                            "pointRadius": 5,
+                            "spanGaps": True,
+                            "yAxisID": "y1",
+                            "order": 1,
+                        },
+                    ],
+                },
+                "options": {
+                    "plugins": {
+                        "title": {
+                            "display": True,
+                            "text": f"{c['name']} 주차별 경매 건수 및 가격 수준 추이",
+                        }
+                    },
+                    "scales": {
+                        "y": {
+                            "beginAtZero": True,
+                            "suggestedMax": max(4, max(snap_counts) * 2),
+                            "position": "left",
+                            "ticks": {"stepSize": 1},
+                            "title": {"display": True, "text": "경매 건수 (건)"},
+                        },
+                        "y1": {
+                            "beginAtZero": False,
+                            "suggestedMin": 60,
+                            "suggestedMax": 110,
+                            "position": "right",
+                            "grid": {"drawOnChartArea": False},
+                            "title": {"display": True, "text": "비율 (%)"},
+                        },
+                    },
+                },
+            }
+            lines.extend([
+                "### 주차별 경매 추이",
+                "",
+                chart_block(f"auction-complex-{c['id']}", c_auc_cfg),
+            ])
+
+        if complex_events:
+            lines.extend([
+                "### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)",
+                "",
+                "| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 동일조건 호가 | 호가 대비 괴리 | 메모 |",
+                "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+            ])
+            for ev in reversed(complex_events):
+                ev_rate = f" ({ev['min_bid_rate']}%)" if ev.get("min_bid_rate") is not None else ""
+                ev_price = ev.get("winning_price") or ev.get("min_bid_price")
+                lines.append(
+                    f"| {ev.get('date') or '-'} "
+                    f"| `{ev.get('week') or '-'}` "
+                    f"| `{ev.get('case_no') or '-'}` "
+                    f"| {auction_status_badge(ev.get('status'), ev.get('fail_count'))} "
+                    f"| {fmt_eok_compact(ev.get('min_bid_price'))}{ev_rate} "
+                    f"| {fmt_eok_compact(ev.get('comp_asking_price'))} "
+                    f"| {discount_badge(ev_price, ev.get('comp_asking_price'))} "
+                    f"| {ev.get('note') or '-'} |"
+                )
+            lines.append("")
+
+        if c_sold:
+            lines.extend([
+                "### 최근 매각(낙찰) 이력",
+                "",
+                "| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 동일조건 호가 | 호가 대비 괴리 | 매각기일 |",
+                "| :---: | :--- | :---: | :---: | :---: | :---: | :---: |",
+            ])
+            for sc in sorted(c_sold, key=lambda x: x.get("auction_date") or "", reverse=True):
+                cp, _ = resolve_comp_price(sc, latest_weekly_map)
+                excl = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
+                wr = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+                lines.append(
+                    f"| `{sc['case_no']}` "
+                    f"| {sc.get('dong_ho') or '-'} ({excl}) "
+                    f"| {fmt_eok_compact(sc.get('appraisal_price'))} "
+                    f"| **{fmt_eok_compact(sc.get('winning_price'))}**{wr} "
+                    f"| {fmt_eok_compact(cp)} "
+                    f"| {discount_badge(sc.get('winning_price'), cp)} "
+                    f"| {sc.get('auction_date') or '-'} |"
+                )
+            lines.append("")
+
     # Merge optional qualitative notes
     note_path = NOTES_DIR / f"{c['id']}.md"
     if note_path.exists():
@@ -937,6 +1840,7 @@ def update_mkdocs_nav(complexes: list[dict[str, Any]], weeks: list[str]) -> None
     for w in reversed(weeks):
         nav_lines.append(f"      - {w}: weekly/{w}.md")
 
+    nav_lines.append("  - 경매 현황: auctions/index.md")
     nav_lines.append("  - 단지별 추이:")
     by_region: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for c in complexes:
@@ -971,8 +1875,13 @@ def main() -> int:
     if not weeks:
         raise RuntimeError("No weekly CSV files found in data/weekly/")
 
+    auction_cases = load_auction_cases()
+    auction_events = load_auction_events()
+    snap_weeks, snaps_by_week = load_auction_snapshots()
+
     WEEKLY_DOCS_DIR.mkdir(parents=True, exist_ok=True)
     COMPLEX_DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    AUCTION_DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
     # Index history per (complex_id, area_type)
     history_by_key: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
@@ -980,8 +1889,24 @@ def main() -> int:
         for r in by_week[w]:
             history_by_key[(r["complex_id"], r["area_type"])].append(r)
 
+    latest_weekly_map = {(r["complex_id"], r["area_type"]): r for r in by_week[weeks[-1]]}
+
+    # Index auctions & snapshots per complex_id
+    auctions_by_complex: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ac in auction_cases:
+        auctions_by_complex[ac["complex_id"]].append(ac)
+
+    events_by_complex: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ev in auction_events:
+        events_by_complex[ev["complex_id"]].append(ev)
+
+    snaps_by_complex: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    for sw in snap_weeks:
+        for srow in snaps_by_week[sw]:
+            snaps_by_complex[srow["complex_id"]].append((sw, srow))
+
     # 1. Overview (docs/index.md)
-    overview_md = build_overview(complexes, weeks, by_week, history_by_key)
+    overview_md = build_overview(complexes, weeks, by_week, history_by_key, auction_cases)
     (DOCS_DIR / "index.md").write_text(overview_md + "\n", encoding="utf-8")
 
     # 2. Weekly summary archives (docs/weekly/*.md)
@@ -996,20 +1921,38 @@ def main() -> int:
         )
         (WEEKLY_DOCS_DIR / f"{w}.md").write_text(weekly_md + "\n", encoding="utf-8")
 
-    # 3. Complex detail pages (docs/complexes/*.md)
+    # 3. Auctions dashboard (docs/auctions/index.md)
+    auctions_md = build_auctions_page(
+        complexes,
+        latest_weekly_map,
+        auction_cases,
+        auction_events,
+        snap_weeks,
+        snaps_by_week,
+    )
+    (AUCTION_DOCS_DIR / "index.md").write_text(auctions_md + "\n", encoding="utf-8")
+
+    # 4. Complex detail pages (docs/complexes/*.md)
     for c in complexes:
         area_hist: dict[str, list[dict[str, Any]]] = {}
         for area_cfg in c.get("tracked_areas", []):
             area = str(area_cfg["area_type"])
             area_hist[area] = history_by_key.get((c["id"], area), [])
-        complex_md = build_complex_page(c, area_hist)
+        complex_md = build_complex_page(
+            c,
+            area_hist,
+            latest_weekly_map,
+            auctions_by_complex.get(c["id"], []),
+            events_by_complex.get(c["id"], []),
+            snaps_by_complex.get(c["id"], []),
+        )
         (COMPLEX_DOCS_DIR / f"{c['id']}.md").write_text(complex_md + "\n", encoding="utf-8")
 
-    # 4. Update mkdocs.yml nav
+    # 5. Update mkdocs.yml nav
     update_mkdocs_nav(complexes, weeks)
 
     print(
-        f"Built docs successfully: 1 overview, {len(weeks)} weekly report(s), {len(complexes)} complex page(s)."
+        f"Built docs successfully: 1 overview, {len(weeks)} weekly report(s), 1 auction dashboard, {len(complexes)} complex page(s)."
     )
     return 0
 

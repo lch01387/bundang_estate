@@ -8,10 +8,11 @@
   - 단지 마스터 및 메타정보: `config/complexes.yaml`
   - 전역 조사 기본값: `config/defaults.yaml`
   - 주차별 시세 스냅샷(유일한 시계열 원본): `data/weekly/YYYY-Www.csv`
+  - 법원 경매 원본 및 주간 스냅샷: `data/auctions/cases.csv`, `data/auctions/events.csv`, `data/auctions/snapshots/YYYY-Www.csv`
   - 단지별 정성 메모: `notes/<complex_id>.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
-  - `docs/index.md`, `docs/weekly/*.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
+  - `docs/index.md`, `docs/weekly/*.md`, `docs/auctions/index.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
 
 ## 2. 단지 추가 프로토콜 ("XX단지를 추가하겠다" / "XX단지 추가해줘")
 
@@ -44,6 +45,7 @@
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
 - 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
 - 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
+- 법원 경매 진행·예정·매각결과는 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집하며, 경매 물건과 **동일 단지·동일 전용면적·동일 층군(저층 1~3층 vs 일반 4층+)**의 최저 호가를 비교해 `data/auctions/`에 누적합니다.
 - 금액은 모두 **만원 단위 정수**로 저장합니다 (예: 15억 5,000만원 → `155000`).
 - 수집 후 반드시 아래 명령으로 검증 및 문서 재생성을 수행합니다:
   ```bash
@@ -53,4 +55,4 @@
 
 ## 4. 세부 매물 질의 응답 규칙
 
-- 사용자가 `"포레스티아 최저가 몇 동이야?"`, `"저층 빼고 얼마야?"`, `"대지지분 얼마야?"` 등을 물으면 `data/weekly/*.csv`와 `config/complexes.yaml`을 직접 읽어 답변합니다.
+- 사용자가 `"포레스티아 최저가 몇 동이야?"`, `"저층 빼고 얼마야?"`, `"대지지분 얼마야?"`, `"경매 나온 거 있어?"` 등을 물으면 `data/weekly/*.csv`, `data/auctions/*.csv`, `config/complexes.yaml`을 직접 읽어 답변합니다.

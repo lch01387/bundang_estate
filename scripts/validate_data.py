@@ -13,6 +13,33 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
 WEEKLY_DIR = ROOT / "data" / "weekly"
+AUCTIONS_CASES_PATH = ROOT / "data" / "auctions" / "cases.csv"
+
+AUCTION_CASE_COLUMNS = [
+    "complex_id",
+    "court",
+    "dept",
+    "case_no",
+    "item_no",
+    "dong_ho",
+    "exclusive_m2",
+    "floor_band",
+    "matched_area_type",
+    "appraisal_price",
+    "min_bid_price",
+    "min_bid_rate",
+    "fail_count",
+    "status",
+    "auction_date",
+    "comp_asking_price",
+    "comp_source",
+    "comp_asking_note",
+    "winning_price",
+    "winning_rate",
+    "note",
+    "first_seen_week",
+    "last_updated_date",
+]
 
 REQUIRED_COLUMNS = [
     "date",
@@ -194,6 +221,38 @@ def main() -> int:
                 prev_prices[key] = {
                     col: v for col in ("sale_min_normal", "kb_price") if (v := parsed.get(col)) is not None
                 }
+
+    # Validate data/auctions/cases.csv if present
+    if AUCTIONS_CASES_PATH.exists():
+        seen_cases: set[tuple[str, str, str]] = set()
+        with AUCTIONS_CASES_PATH.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            headers = reader.fieldnames or []
+            missing_ac = [c for c in AUCTION_CASE_COLUMNS if c not in headers]
+            if missing_ac:
+                errors.append(f"auctions/cases.csv: missing columns {missing_ac}")
+            else:
+                for idx, row in enumerate(reader, start=2):
+                    cid = (row.get("complex_id") or "").strip()
+                    if cid not in registry:
+                        errors.append(f"auctions/cases.csv:{idx}: unknown complex_id '{cid}'")
+                    ckey = (
+                        (row.get("court") or "").strip(),
+                        (row.get("case_no") or "").strip(),
+                        (row.get("item_no") or "").strip(),
+                    )
+                    if ckey in seen_cases:
+                        errors.append(f"auctions/cases.csv:{idx}: duplicate case {ckey}")
+                    seen_cases.add(ckey)
+                    for col in ("appraisal_price", "min_bid_price", "comp_asking_price", "winning_price", "fail_count"):
+                        raw = row.get(col, "")
+                        try:
+                            val = parse_opt_int(raw)
+                        except ValueError:
+                            errors.append(f"auctions/cases.csv:{idx}: '{col}' must be integer (got '{raw}')")
+                            continue
+                        if val is not None and val < 0:
+                            errors.append(f"auctions/cases.csv:{idx}: '{col}' cannot be negative ({val})")
 
     for w in warnings:
         print(f"[WARN] {w}")

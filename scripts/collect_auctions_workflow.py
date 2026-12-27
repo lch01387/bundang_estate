@@ -1,0 +1,466 @@
+"""Parallel court auction collection workflow for Antigravity `run_workflow`.
+
+Queries Korea Supreme Court Auction (`courtauction.go.kr`) per unique court configured
+in `config/complexes.yaml` (`물건상세검색` + `매각예정물건` + `매각결과검색`), matches
+tracked complexes by `molit_umd_nm` + `auction_keywords`, looks up comparable same-area /
+same-floor-band lowest asking prices on Npay 부동산 (`fin.land.naver.com`) when needed,
+and updates:
+  - `data/auctions/cases.csv`
+  - `data/auctions/events.csv`
+  - `data/auctions/snapshots/YYYY-Www.csv`
+
+Prerequisites:
+  1. ./scripts/start_chrome_pool.sh 2   (or up to number of unique courts, max 4)
+  2. Invoke via Antigravity `run_workflow`:
+       run_workflow(
+         ScriptPath="/Users/user/Desktop/부동산/scripts/collect_auctions_workflow.py",
+         Cwd="/Users/user/Desktop/부동산",
+         Args={"week": "2026-W52", "date": "2026-12-27", "model": "flash"}
+       )
+  3. ./scripts/stop_chrome_pool.sh
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path.cwd()
+COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
+WEEKLY_DIR = ROOT / "data" / "weekly"
+AUCTIONS_DIR = ROOT / "data" / "auctions"
+CASES_PATH = AUCTIONS_DIR / "cases.csv"
+EVENTS_PATH = AUCTIONS_DIR / "events.csv"
+SNAPSHOTS_DIR = AUCTIONS_DIR / "snapshots"
+
+CASE_COLUMNS = [
+    "complex_id",
+    "court",
+    "dept",
+    "case_no",
+    "item_no",
+    "dong_ho",
+    "exclusive_m2",
+    "floor_band",
+    "matched_area_type",
+    "appraisal_price",
+    "min_bid_price",
+    "min_bid_rate",
+    "fail_count",
+    "status",
+    "auction_date",
+    "comp_asking_price",
+    "comp_source",
+    "comp_asking_note",
+    "winning_price",
+    "winning_rate",
+    "note",
+    "first_seen_week",
+    "last_updated_date",
+]
+
+EVENT_COLUMNS = [
+    "date",
+    "week",
+    "court",
+    "case_no",
+    "item_no",
+    "complex_id",
+    "status",
+    "fail_count",
+    "min_bid_price",
+    "min_bid_rate",
+    "comp_asking_price",
+    "winning_price",
+    "note",
+]
+
+SNAPSHOT_COLUMNS = [
+    "date",
+    "week",
+    "complex_id",
+    "active_count",
+    "new_count",
+    "failed_count",
+    "appraisal_low",
+    "appraisal_high",
+    "min_bid_low",
+    "min_bid_high",
+    "avg_min_bid_rate",
+    "best_discount_amount",
+    "best_discount_pct",
+    "avg_discount_pct",
+    "sold_count",
+    "avg_winning_rate",
+]
+
+ACTIVE_STATUSES = {"신건", "유찰", "매각예정", "변경", "재매각"}
+
+CASE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "complex_id": {"type": "string"},
+        "court": {"type": "string"},
+        "dept": {"type": "string"},
+        "case_no": {"type": "string"},
+        "item_no": {"type": "string"},
+        "dong_ho": {"type": "string"},
+        "exclusive_m2": {"type": "string"},
+        "floor_band": {"type": "string"},
+        "matched_area_type": {"type": "string"},
+        "appraisal_price": {"type": ["integer", "null"]},
+        "min_bid_price": {"type": ["integer", "null"]},
+        "min_bid_rate": {"type": ["number", "null"]},
+        "fail_count": {"type": ["integer", "null"]},
+        "status": {"type": "string"},
+        "auction_date": {"type": "string"},
+        "comp_asking_price": {"type": ["integer", "null"]},
+        "comp_source": {"type": "string"},
+        "comp_asking_note": {"type": "string"},
+        "winning_price": {"type": ["integer", "null"]},
+        "winning_rate": {"type": ["number", "null"]},
+        "note": {"type": "string"},
+    },
+    "required": [
+        "complex_id",
+        "court",
+        "case_no",
+        "item_no",
+        "dong_ho",
+        "exclusive_m2",
+        "floor_band",
+        "appraisal_price",
+        "min_bid_price",
+        "status",
+        "auction_date",
+    ],
+}
+
+WORKER_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "court": {"type": "string"},
+        "cases": {"type": "array", "items": CASE_SCHEMA},
+        "errors": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["court", "cases", "errors"],
+}
+
+
+def load_complexes_stdlib(path: Path) -> list[dict[str, Any]]:
+    complexes: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    section: str | None = None
+    cur_area: dict[str, Any] | None = None
+
+    def parse_val(raw: str) -> Any:
+        s = raw.strip()
+        if not s or s == "null":
+            return None
+        if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
+            return s[1:-1]
+        if s == "true":
+            return True
+        if s == "false":
+            return False
+        try:
+            return int(s)
+        except ValueError:
+            pass
+        try:
+            return float(s)
+        except ValueError:
+            return s
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if indent == 2 and stripped.startswith("- "):
+            cur = {"tracked_areas": [], "auction_keywords": []}
+            complexes.append(cur)
+            section = None
+            cur_area = None
+            k, _, v = stripped[2:].partition(":")
+            cur[k.strip()] = parse_val(v)
+        elif cur is not None and indent == 4:
+            if stripped == "tracked_areas:":
+                section = "tracked_areas"
+                cur_area = None
+            elif stripped == "auction_keywords:":
+                section = "auction_keywords"
+                cur_area = None
+            else:
+                section = None
+                cur_area = None
+                if ":" in stripped:
+                    k, _, v = stripped.partition(":")
+                    if v.strip():
+                        cur[k.strip()] = parse_val(v)
+        elif cur is not None and section == "auction_keywords" and indent == 6 and stripped.startswith("- "):
+            cur["auction_keywords"].append(str(parse_val(stripped[2:])))
+        elif cur is not None and section == "tracked_areas" and indent == 6 and stripped.startswith("- "):
+            cur_area = {}
+            cur["tracked_areas"].append(cur_area)
+            k, _, v = stripped[2:].partition(":")
+            cur_area[k.strip()] = parse_val(v)
+        elif cur_area is not None and section == "tracked_areas" and indent == 8 and ":" in stripped:
+            k, _, v = stripped.partition(":")
+            cur_area[k.strip()] = parse_val(v)
+
+    return complexes
+
+
+today = dt.date.today()
+iso_year, iso_week, _ = today.isocalendar()
+target_date = str(args.get("date") or today.isoformat())
+target_week = str(args.get("week") or f"{iso_year}-W{iso_week:02d}")
+worker_model = str(args.get("model") or "flash")
+
+phase("Group tracked complexes by court")
+all_complexes = load_complexes_stdlib(COMPLEXES_PATH)
+by_court: dict[str, list[dict[str, Any]]] = {}
+for c in all_complexes:
+    court = c.get("court")
+    if court:
+        by_court.setdefault(str(court), []).append(c)
+
+if not by_court:
+    raise RuntimeError("No complexes with `court` configured in config/complexes.yaml")
+
+# Load latest weekly prices so workers know tracked-area comparable prices immediately
+latest_weekly_prices: dict[tuple[str, str], dict[str, Any]] = {}
+weekly_files = sorted(WEEKLY_DIR.glob("*.csv"))
+if weekly_files:
+    with weekly_files[-1].open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            latest_weekly_prices[(row["complex_id"], row["area_type"])] = {
+                "sale_min_normal": int(row["sale_min_normal"]) if row.get("sale_min_normal") else None,
+                "sale_min_special": int(row["sale_min_special"]) if row.get("sale_min_special") else None,
+                "week": row.get("week", ""),
+            }
+
+court_list = list(by_court.items())[:4]
+for idx, (court_name, clist) in enumerate(court_list, start=1):
+    log(f"Worker chrome-{idx} ({court_name}): {', '.join(c['name'] for c in clist)}")
+
+
+def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str, Any]]) -> str:
+    mcp_name = f"chrome-{worker_idx}"
+    target_payload = []
+    for c in targets:
+        areas_info = []
+        for a in c.get("tracked_areas", []):
+            key = (c["id"], str(a["area_type"]))
+            wp = latest_weekly_prices.get(key, {})
+            areas_info.append(
+                {
+                    "area_type": a["area_type"],
+                    "exclusive_m2": a.get("exclusive_m2"),
+                    "latest_normal_price": wp.get("sale_min_normal"),
+                    "latest_special_price": wp.get("sale_min_special"),
+                }
+            )
+        target_payload.append(
+            {
+                "complex_id": c["id"],
+                "name": c["name"],
+                "umd_nm": c.get("molit_umd_nm", ""),
+                "auction_keywords": c.get("auction_keywords") or [c["name"]],
+                "naver_url": c.get("naver_url", ""),
+                "tracked_areas": areas_info,
+            }
+        )
+
+    return f"""You are Auction Worker #{worker_idx} querying Korea Supreme Court Auction (`courtauction.go.kr`) for court `{court_name}` (as of `{target_date}`, week `{target_week}`).
+
+STRICT BROWSER PROTOCOL:
+- ONLY use MCP tools belonging to `{mcp_name}` (port {9320 + worker_idx}).
+- First call `list_pages` (`{{}}`) to get the active `pageId`, then reuse it.
+- Do NOT take screenshots; use `navigate_page` + `evaluate_script` (`waitForStableDom: false`).
+- Do NOT bypass any CAPTCHA or access control; if blocked, record in `errors` and stop.
+
+SEARCH STEPS ON `courtauction.go.kr`:
+1. **물건상세검색** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ151F00.xml`):
+   - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_rletCortOfc`), 대분류 `건물`, 중분류 `주거용건물`, 소분류 `아파트`, click `mf_wfm_mainFrame_btn_gdsDtlSrch`, set page size to `40` (and paginate if >40).
+2. **매각예정물건** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ157M00.xml`):
+   - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslSchdGdsCortOfc`), `건물 > 주거용건물 > 아파트`, click `mf_wfm_mainFrame_btn_dspslSchdGdsSrch`, set page size to `40`.
+3. **매각결과검색** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ158M00.xml`):
+   - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslRsltSrchCortOfc`), result `매각`, search and check for any sold apartments matching our target complexes.
+
+MATCHING & COMPARABLE ASKING PRICE RULES:
+- Match a listing to a target complex ONLY when BOTH its address contains `umd_nm` (법정동) AND ALL `auction_keywords` match (avoid false positives from other cities/complexes!).
+- Collect ALL floor-area types within matched complexes (do NOT filter out non-tracked areas!).
+- **All prices MUST be integers in 만원 (manwon)** (divide 원 by 10,000, e.g. `1,400,000,000원` → `140000`).
+- Set `floor_band`: `"저층(1~3층)"` if floor is 1~3층, else `"일반(4층+)"`.
+- Set `status`: `"신건"` (유찰 0회 진행), `"유찰"` (유찰 1회+), `"매각예정"`, `"매각"`, `"취하"`, or `"변경"`.
+- **CRITICAL — Comparable lowest asking price (`comp_asking_price`)**:
+  - If the auction item's `exclusive_m2` matches one of `tracked_areas` (within ±0.15㎡): set `matched_area_type`, set `comp_source: "주간DB(동일평형)"`, and use `latest_special_price` (for `저층(1~3층)` if present) or `latest_normal_price` (for `일반(4층+)`).
+  - If the auction item is a **non-tracked area** in a matched complex (e.g. Parkrio 35.24㎡): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` area type, sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a brief `comp_asking_note`!
+
+TARGET COMPLEXES FOR `{court_name}`:
+{json.dumps(target_payload, ensure_ascii=False, indent=2)}
+
+Return `court`, `cases`, and `errors` via `finish`."""
+
+
+t_start = time.monotonic()
+phase(f"Query {len(court_list)} court(s) in parallel ({worker_model})")
+worker_tasks = [(idx + 1, court_name, targets) for idx, (court_name, targets) in enumerate(court_list)]
+results = await parallel(
+    worker_tasks,
+    lambda item: agent(
+        build_court_prompt(item[0], item[1], item[2]),
+        schema=WORKER_SCHEMA,
+        role=f"Auction-{item[1]}",
+        type_name="self",
+        model=worker_model,
+    ),
+)
+elapsed = round(time.monotonic() - t_start, 2)
+log(f"Auction collection finished in {elapsed}s across {len(court_list)} court(s).")
+
+phase("Merge cases, append state-change events, and write weekly snapshot")
+AUCTIONS_DIR.mkdir(parents=True, exist_ok=True)
+SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+
+existing_cases: dict[tuple[str, str, str], dict[str, str]] = {}
+if CASES_PATH.exists():
+    with CASES_PATH.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            k = (row["court"], row["case_no"], row["item_no"])
+            existing_cases[k] = row
+
+all_errors: list[str] = []
+new_events: list[dict[str, str]] = []
+collected_count = 0
+
+for res in results:
+    all_errors.extend(res.get("errors") or [])
+    for c in res.get("cases") or []:
+        collected_count += 1
+        k = (str(c["court"]), str(c["case_no"]), str(c["item_no"]))
+        prev = existing_cases.get(k)
+        row = {col: "" for col in CASE_COLUMNS}
+        for col in CASE_COLUMNS:
+            if col in c and c[col] is not None:
+                row[col] = str(c[col])
+        row["first_seen_week"] = prev["first_seen_week"] if prev and prev.get("first_seen_week") else target_week
+        row["last_updated_date"] = target_date
+
+        # Record event if brand new or status/price/fail_count changed
+        changed = (
+            prev is None
+            or prev.get("status") != row["status"]
+            or prev.get("min_bid_price") != row["min_bid_price"]
+            or prev.get("fail_count") != row["fail_count"]
+            or prev.get("winning_price") != row["winning_price"]
+        )
+        if changed:
+            new_events.append(
+                {
+                    "date": target_date,
+                    "week": target_week,
+                    "court": row["court"],
+                    "case_no": row["case_no"],
+                    "item_no": row["item_no"],
+                    "complex_id": row["complex_id"],
+                    "status": row["status"],
+                    "fail_count": row["fail_count"],
+                    "min_bid_price": row["min_bid_price"],
+                    "min_bid_rate": row["min_bid_rate"],
+                    "comp_asking_price": row["comp_asking_price"],
+                    "winning_price": row["winning_price"],
+                    "note": row["note"] or ("신규 포착" if prev is None else "상태/가격 변동"),
+                }
+            )
+        existing_cases[k] = row
+
+# Write cases.csv sorted by active first, then auction_date
+sorted_cases = sorted(
+    existing_cases.values(),
+    key=lambda r: (0 if r.get("status") in ACTIVE_STATUSES else 1, r.get("auction_date") or "9999-99-99", r.get("case_no") or ""),
+)
+with CASES_PATH.open("w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=CASE_COLUMNS)
+    w.writeheader()
+    w.writerows(sorted_cases)
+
+# Append events.csv
+existing_events: list[dict[str, str]] = []
+if EVENTS_PATH.exists():
+    with EVENTS_PATH.open("r", encoding="utf-8", newline="") as f:
+        existing_events = list(csv.DictReader(f))
+existing_events.extend(new_events)
+with EVENTS_PATH.open("w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=EVENT_COLUMNS)
+    w.writeheader()
+    w.writerows(existing_events)
+
+# Build weekly per-complex snapshot for trend charts
+snap_rows: list[dict[str, str]] = []
+for comp in all_complexes:
+    cid = comp["id"]
+    c_cases = [r for r in sorted_cases if r.get("complex_id") == cid]
+    active = [r for r in c_cases if r.get("status") in ACTIVE_STATUSES]
+    sold = [r for r in c_cases if r.get("status") == "매각"]
+
+    new_cnt = sum(1 for r in active if r.get("status") == "신건")
+    fail_cnt = sum(1 for r in active if r.get("status") == "유찰")
+    appraisals = [int(r["appraisal_price"]) for r in active if r.get("appraisal_price")]
+    min_bids = [int(r["min_bid_price"]) for r in active if r.get("min_bid_price")]
+    rates = [float(r["min_bid_rate"]) for r in active if r.get("min_bid_rate")]
+
+    disc_pairs: list[tuple[int, float]] = []
+    for r in active:
+        if r.get("min_bid_price") and r.get("comp_asking_price"):
+            mb = int(r["min_bid_price"])
+            cp = int(r["comp_asking_price"])
+            if cp > 0:
+                disc_pairs.append((mb - cp, round((mb / cp - 1) * 100, 1)))
+
+    best_disc_amt = ""
+    best_disc_pct = ""
+    avg_disc_pct = ""
+    if disc_pairs:
+        best_pair = min(disc_pairs, key=lambda x: x[1])
+        best_disc_amt = str(best_pair[0])
+        best_disc_pct = f"{best_pair[1]:.1f}"
+        avg_disc_pct = f"{sum(p[1] for p in disc_pairs) / len(disc_pairs):.1f}"
+
+    win_rates = [float(r["winning_rate"]) for r in sold if r.get("winning_rate")]
+
+    snap_rows.append(
+        {
+            "date": target_date,
+            "week": target_week,
+            "complex_id": cid,
+            "active_count": str(len(active)),
+            "new_count": str(new_cnt),
+            "failed_count": str(fail_cnt),
+            "appraisal_low": str(min(appraisals)) if appraisals else "",
+            "appraisal_high": str(max(appraisals)) if appraisals else "",
+            "min_bid_low": str(min(min_bids)) if min_bids else "",
+            "min_bid_high": str(max(min_bids)) if min_bids else "",
+            "avg_min_bid_rate": f"{sum(rates)/len(rates):.1f}" if rates else "",
+            "best_discount_amount": best_disc_amt,
+            "best_discount_pct": best_disc_pct,
+            "avg_discount_pct": avg_disc_pct,
+            "sold_count": str(len(sold)),
+            "avg_winning_rate": f"{sum(win_rates)/len(win_rates):.1f}" if win_rates else "",
+        }
+    )
+
+snap_path = SNAPSHOTS_DIR / f"{target_week}.csv"
+with snap_path.open("w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=SNAPSHOT_COLUMNS)
+    w.writeheader()
+    w.writerows(snap_rows)
+
+log(f"Updated cases={len(sorted_cases)}, new_events={len(new_events)}, snapshot={snap_path.name}")
+print(json.dumps({"week": target_week, "collected": collected_count, "total_cases": len(sorted_cases), "new_events": len(new_events), "elapsed_sec": elapsed, "errors": all_errors}, ensure_ascii=False))

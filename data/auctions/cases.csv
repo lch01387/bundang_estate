@@ -1,0 +1,2 @@
+complex_id,court,dept,case_no,item_no,dong_ho,exclusive_m2,floor_band,matched_area_type,appraisal_price,min_bid_price,min_bid_rate,fail_count,status,auction_date,comp_asking_price,comp_source,comp_asking_note,winning_price,winning_rate,note,first_seen_week,last_updated_date
+jamsil_parkrio,서울동부지방법원,경매7계,2026타경50317,1,101동 7층 708호,35.24,일반(4층+),,140000,140000,100,0,신건,2027-01-04,145000,Npay직접조회,"파크리오 52㎡(전용 35.24) 102동 중/23층 일반 최저 호가 14.5억 (101동 중층 15.5억, 26.12.27 기준)",,,"등기상 708호이나 현황(출입문표시) 705호 불일치",2026-W52,2026-12-27

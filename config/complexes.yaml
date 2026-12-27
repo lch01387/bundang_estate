@@ -12,6 +12,9 @@ complexes:
     lawd_cd: "41131"
     molit_umd_nm: 신흥동
     molit_apt_name: 산성역포레스티아
+    court: 성남지원
+    auction_keywords:
+      - 포레스티아
     complex_type: 아파트
     households: 4089
     buildings: 39
@@ -71,6 +74,9 @@ complexes:
     lawd_cd: "41131"
     molit_umd_nm: 산성동
     molit_apt_name: 산성역헤리스톤
+    court: 성남지원
+    auction_keywords:
+      - 헤리스톤
     complex_type: 아파트분양권
     households: 3487
     buildings: 45
@@ -114,6 +120,10 @@ complexes:
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 상록마을(라이프2차)
+    court: 성남지원
+    auction_keywords:
+      - 상록
+      - 라이프
     complex_type: 아파트
     households: 750
     buildings: 13
@@ -149,6 +159,10 @@ complexes:
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 한솔마을(6단지)(주공)
+    court: 성남지원
+    auction_keywords:
+      - 한솔
+      - 6단지
     complex_type: 아파트
     households: 1039
     buildings: 12
@@ -192,6 +206,10 @@ complexes:
     lawd_cd: "41135"
     molit_umd_nm: 정자동
     molit_apt_name: 상록마을(우성)1
+    court: 성남지원
+    auction_keywords:
+      - 상록
+      - 우성
     complex_type: 아파트
     households: 1762
     buildings: 27
@@ -235,6 +253,9 @@ complexes:
     lawd_cd: "11710"
     molit_umd_nm: 가락동
     molit_apt_name: 헬리오시티
+    court: 서울동부지방법원
+    auction_keywords:
+      - 헬리오시티
     complex_type: 아파트
     households: 9510
     buildings: 84
@@ -270,6 +291,9 @@ complexes:
     lawd_cd: "11710"
     molit_umd_nm: 신천동
     molit_apt_name: 파크리오
+    court: 서울동부지방법원
+    auction_keywords:
+      - 파크리오
     complex_type: 아파트
     households: 6864
     buildings: 66

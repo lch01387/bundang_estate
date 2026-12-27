@@ -48,6 +48,38 @@
 
 > **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
+## 경매 추이 및 현황 { #auctions }
+
+관할법원: **서울동부지방법원** · 전 평형 기준 집계 · [전체 경매 현황 보기](../auctions/index.md)
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">진행·예정 경매</div><div class="kpi-value">1건</div><div class="kpi-sub">신건 1 · 유찰 0</div></div>
+  <div class="kpi-card"><div class="kpi-label">동일조건 호가 대비 최대 할인</div><div class="kpi-value"><span class="discount-mild">▼ -5,000만 (-3.4%)</span></div><div class="kpi-sub">전용 35.24㎡ · 일반(4층+)</div></div>
+  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">100.0% / 0건</div><div class="kpi-sub">감정가 대비 기준</div></div>
+</div>
+
+### 진행·예정 물건 (동일조건 최저 호가 비교)
+
+| 사건번호 (계) | 동·호수 (전용㎡ · 층군) | 감정가 | 최저매각가 (율) | 동일조건 최저 호가 | 호가 대비 괴리 | 진행상태 | 매각기일 | 비고 |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `2026타경50317` (경매7계) | 101동 7층 708호 (35.24㎡ · 일반(4층+)) | 14.00억 | **14.00억** (100%) | 14.50억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | <span class="auction-status auction-status--new">신건</span> | 2027-01-04 | 등기상 708호이나 현황(출입문표시) 705호 불일치 |
+
+!!! note "동일조건 비교 호가 산출 근거"
+    - **`2026타경50317`** [Npay직접조회]: 파크리오 52㎡(전용 35.24) 102동 중/23층 일반 최저 호가 14.5억 (101동 중층 15.5억, 26.12.27 기준)
+
+### 주차별 경매 추이
+
+<div class="chart-box"><canvas id="auction-complex-jamsil_parkrio"></canvas></div>
+<script type="application/json" class="bundang-chart-config" data-target="auction-complex-jamsil_parkrio">
+{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [1], "backgroundColor": "rgba(15, 118, 110, 0.35)", "borderColor": "rgba(15, 118, 110, 0.7)", "borderWidth": 1, "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"y": {"beginAtZero": true, "suggestedMax": 4, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
+</script>
+
+### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
+
+| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 동일조건 호가 | 호가 대비 괴리 | 메모 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 2026-12-27 | `2026-W52` | `2026타경50317` | <span class="auction-status auction-status--new">신건</span> | 14.00억 (100%) | 14.50억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 신규 포착 (매각기일 2027-01-04, 동일조건 호가 14.5억 대비 -5,000만 / -3.4%) |
+
 ## 단지 메모
 
 - 서울 송파구 신천동 6,864세대(66개동, 1~3단지) 대단지(2008년 8월 준공, 구 잠실시영 재건축, 주차 세대당 1.42대).

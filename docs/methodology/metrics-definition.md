@@ -91,3 +91,30 @@
 | `last_trade_floor` | 최근 매매 실거래 층 | `22` |
 | `last_trade_type` | 거래 구분 (`매매` / `입주권` / `분양권`) | `매매` |
 | `note` | 이번 주 특이사항 요약 | `KB시세 대비 일반호가 소폭 하회` |
+
+---
+
+## 7. 법원 경매 지표 및 데이터 정의 (`data/auctions/`)
+
+경매 물건은 추적 중인 대표 평형뿐 아니라 단지 내 모든 평형에서 발생할 수 있으므로, **단지 전체 평형**을 대상으로 대법원 경매정보(`courtauction.go.kr`)를 매주 수집해 3개 파일에 누적합니다.
+
+### 핵심 비교 지표: 동일조건 최저 호가 대비 괴리
+
+경매 최저매각가(또는 낙찰가)가 실제 시장에서 얼마나 싼지를 바로 파악하기 위해, 경매 물건과 **동일 단지 · 동일 전용면적 · 동일 층군(`저층(1~3층)` vs `일반(4층+)`)** 조건의 Npay 최저 호가(`comp_asking_price`)를 매칭해 아래 괴리를 계산합니다.
+
+- **할인액(만원)** = `최저매각가 - 동일조건 최저 호가` (음수일수록 저렴)
+- **괴리율(%)** = `(최저매각가 ÷ 동일조건 최저 호가 - 1) × 100`
+  - **-10% 이하**: 진한 초록 배지(`.discount-strong`) — 호가 대비 뚜렷한 할인 구간
+  - **-10% ~ 0%**: 파란 배지(`.discount-mild`) — 호가 대비 소폭 저렴
+  - **0% 초과**: 붉은 배지(`.discount-premium`) — 호가보다 비쌈(신건 고평가 등)
+- **비교 호가 출처 우선순위**:
+  1. 추적 중인 평형과 전용면적이 일치(`matched_area_type`)하면 당주 `data/weekly/YYYY-Www.csv`의 동일 층군 최저 호가를 자동 사용
+  2. 비추적 평형이면 Npay 부동산에서 해당 전용면적·층군의 최저 호가를 직접 조회해 `comp_asking_price`·`comp_asking_note`에 기록
+
+### 경매 파일 구조
+
+| 파일 | 역할 | 주요 컬럼 |
+| :--- | :--- | :--- |
+| `data/auctions/cases.csv` | 사건 마스터 (사건번호+물건번호 단위 최신 상태) | `complex_id`, `court`, `case_no`, `dong_ho`, `exclusive_m2`, `floor_band`, `appraisal_price`, `min_bid_price`, `min_bid_rate`, `fail_count`, `status`, `auction_date`, `comp_asking_price`, `comp_asking_note`, `winning_price`, `winning_rate` |
+| `data/auctions/events.csv` | 사건 상태 변화 타임라인 (신규·유찰·변경·낙찰 append-only) | `date`, `week`, `case_no`, `complex_id`, `status`, `fail_count`, `min_bid_price`, `comp_asking_price`, `winning_price`, `note` |
+| `data/auctions/snapshots/YYYY-Www.csv` | 주차별 × 단지별 경매 추이 스냅샷 | `week`, `complex_id`, `active_count`, `new_count`, `failed_count`, `min_bid_low/high`, `avg_min_bid_rate`, `best_discount_amount/pct`, `avg_discount_pct`, `sold_count`, `avg_winning_rate` |

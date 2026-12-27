@@ -1,0 +1,2 @@
+date,week,court,case_no,item_no,complex_id,status,fail_count,min_bid_price,min_bid_rate,comp_asking_price,winning_price,note
+2026-12-27,2026-W52,서울동부지방법원,2026타경50317,1,jamsil_parkrio,신건,0,140000,100,145000,,"신규 포착 (매각기일 2027-01-04, 동일조건 호가 14.5억 대비 -5,000만 / -3.4%)"
