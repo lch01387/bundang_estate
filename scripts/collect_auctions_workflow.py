@@ -380,6 +380,12 @@ for res in results:
                 row[col] = str(c[col])
         row["first_seen_week"] = prev["first_seen_week"] if prev and prev.get("first_seen_week") else target_week
         row["last_updated_date"] = target_date
+        if row["comp_asking_price"] and not row["comp_date"]:
+            row["comp_date"] = target_date
+        if row["comp_asking_price"] and not row["comp_match_type"]:
+            row["comp_match_type"] = "동일조건"
+        if row["status"] in ACTIVE_STATUSES and row["min_bid_price"] and not row["next_min_bid_price"]:
+            row["next_min_bid_price"] = str(round(int(row["min_bid_price"]) * 0.8))
 
         # Record event if brand new or status/price/fail_count changed
         changed = (

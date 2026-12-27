@@ -208,7 +208,7 @@ def render_case_detail_card(
     complex_name: str,
     latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
 ) -> str:
-    """Render a collapsible HTML <details> card with rich court & comparison details."""
+    """Render a collapsible HTML <details> card with pure HTML content (no md_in_html dependency)."""
     comp_p, comp_src = resolve_comp_price(case, latest_weekly_map)
     fc = case.get("fail_count")
     fc_txt = f"유찰 {fc}회" if fc is not None else "-"
@@ -224,43 +224,49 @@ def render_case_detail_card(
     next_bid = case.get("next_min_bid_price")
     if next_bid is not None:
         next_disc = discount_badge(next_bid, comp_p) if comp_p is not None else ""
-        next_bid_line = f"`{fmt_eok_korean(next_bid)}` ({fmt_eok_compact(next_bid)}) {next_disc}".strip()
+        next_bid_html = f"<code>{fmt_eok_korean(next_bid)}</code> ({fmt_eok_compact(next_bid)}) {next_disc}".strip()
     else:
-        next_bid_line = "-"
+        next_bid_html = "-"
 
     summary_title = (
         f"사건 상세 · <code>{case['case_no']}</code> ({complex_name} {case.get('dong_ho') or '-'}) — "
         f"{stage_txt}"
     )
 
-    detail_rows = [
-        f"- **관할 / 구분 / 진행단계**: {case.get('court') or '-'} {dept} · {case_type} · **{stage_txt}** (`{fc_txt}`)",
-        f"- **접수일 / 배당요구종기 / 매각기일**: 접수 `{case.get('receipt_date') or '-'}` · 배당요구종기 `{case.get('dividend_deadline') or '-'}` · 매각기일 `{case.get('auction_date') or '미지정'}`",
-        f"- **물건 정보 / 청구금액**: {case.get('dong_ho') or '-'} ({excl_txt}{land_txt} · {case.get('floor_band') or '-'}) · 청구금액 `{claim_txt}`",
+    items: list[str] = [
+        f"<li><strong>관할 / 구분 / 진행단계</strong>: {case.get('court') or '-'} {dept} · {case_type} · <strong>{stage_txt}</strong> (<code>{fc_txt}</code>)</li>",
+        f"<li><strong>접수일 / 배당요구종기 / 매각기일</strong>: 접수 <code>{case.get('receipt_date') or '-'}</code> · 배당요구종기 <code>{case.get('dividend_deadline') or '-'}</code> · 매각기일 <code>{case.get('auction_date') or '미지정'}</code></li>",
+        f"<li><strong>물건 정보 / 청구금액</strong>: {case.get('dong_ho') or '-'} ({excl_txt}{land_txt} · {case.get('floor_band') or '-'}) · 청구금액 <code>{claim_txt}</code></li>",
     ]
     if case.get("appraisal_price") is not None or case.get("min_bid_price") is not None:
         rate_s = f" ({case['min_bid_rate']}%)" if case.get("min_bid_rate") is not None else ""
-        detail_rows.append(
-            f"- **경매가 / 다음 유찰 예상가(80%)**: 감정가 `{fmt_eok_korean(case.get('appraisal_price'))}` · 최저매각가 **`{fmt_eok_korean(case.get('min_bid_price'))}`**{rate_s} · 다음 유찰 시 {next_bid_line}"
+        items.append(
+            f"<li><strong>경매가 / 다음 유찰 예상가(80%)</strong>: 감정가 <code>{fmt_eok_korean(case.get('appraisal_price'))}</code> · "
+            f"최저매각가 <strong><code>{fmt_eok_korean(case.get('min_bid_price'))}</code></strong>{rate_s} · "
+            f"다음 유찰 시 {next_bid_html}</li>"
         )
     if comp_p is not None:
-        detail_rows.append(
-            f"- **동기간 {match_type} 호가 비교 ({comp_date})**: `{fmt_eok_korean(comp_p)}` [{comp_src}] 대비 {discount_badge(case.get('min_bid_price'), comp_p)}"
-            + (f" — {case['comp_asking_note']}" if case.get("comp_asking_note") else "")
+        note_suffix = f" — {case['comp_asking_note']}" if case.get("comp_asking_note") else ""
+        items.append(
+            f"<li><strong>동기간 {match_type} 호가 비교 ({comp_date})</strong>: <code>{fmt_eok_korean(comp_p)}</code> [{comp_src}] 대비 "
+            f"{discount_badge(case.get('min_bid_price'), comp_p)}{note_suffix}</li>"
         )
     if case.get("occupancy_status"):
-        detail_rows.append(f"- **점유·임차 / 당사자 현황**: {case['occupancy_status']}")
+        items.append(f"<li><strong>점유·임차 / 당사자 현황</strong>: {case['occupancy_status']}</li>")
     if case.get("special_rights"):
-        detail_rows.append(f"- **특이권리·매각조건**: {case['special_rights']}")
+        items.append(f"<li><strong>특이권리·매각조건</strong>: {case['special_rights']}</li>")
     if case.get("case_detail_summary"):
-        detail_rows.append(f"- **사건 상세 메모**: {case['case_detail_summary']}")
+        items.append(f"<li><strong>사건 상세 메모</strong>: {case['case_detail_summary']}</li>")
 
-    body_md = "\n".join(detail_rows)
+    items_html = "\n".join(f"    {li}" for li in items)
     return (
         f'<details class="auction-detail">\n'
         f"<summary>{summary_title}</summary>\n"
-        f'<div class="auction-detail-body" markdown="1">\n\n'
-        f"{body_md}\n\n"
+        f'<div class="auction-detail-body">\n'
+        f'  <ul class="auction-detail-list">\n'
+        f"{items_html}\n"
+        f"  </ul>\n"
+        f'  <p class="auction-detail-hint">※ 매각물건명세서·현황조사서·감정평가서 세부 내역 등 추가 확인이 필요하면 사건번호로 질의 시 법원 경매정보(courtauction.go.kr)에서 실시간 조회할 수 있습니다.</p>\n'
         f"</div>\n"
         f"</details>\n"
     )
@@ -762,6 +768,8 @@ def synthesize_weekly_summary(
         up_list: list[str] = []
         down_list: list[str] = []
         supply_up_flat: list[str] = []
+        trade_changes: list[str] = []
+        kb_changes: list[str] = []
         for r in rows:
             pr = prev_all_map.get((r["complex_id"], r["area_type"]))
             if not pr:
@@ -777,17 +785,34 @@ def synthesize_weekly_summary(
                     down_list.append(f"{label}({fmt_delta_amount(c_sale - p_sale)})")
                 elif c_cnt is not None and p_cnt is not None and c_cnt > p_cnt:
                     supply_up_flat.append(f"{label}({p_cnt}→{c_cnt}건)")
+            c_lt, p_lt = r.get("last_trade_price"), pr.get("last_trade_price")
+            if c_lt is not None and p_lt is not None and c_lt != p_lt:
+                trade_changes.append(f"{label}({fmt_delta_amount(c_lt - p_lt)})")
+            c_kb, p_kb = r.get("kb_price"), pr.get("kb_price")
+            if c_kb is not None and p_kb is not None and c_kb != p_kb:
+                kb_changes.append(f"{label}({fmt_delta_amount(c_kb - p_kb)})")
 
-        parts: list[str] = []
+        # Sentence 1: Asking price & listing supply divergence
+        s1_clauses: list[str] = []
         if down_list:
-            parts.append(f"매매 일반 최저 호가는 {', '.join(down_list[:3])}에서 하향 조정됐고")
+            s1_clauses.append(f"매매 일반 최저 호가는 {', '.join(down_list[:3])}에서 하향 조정됐습니다.")
         if up_list:
-            parts.append(f"{', '.join(up_list[:3])}은 호가가 상승했습니다")
+            s1_clauses.append(f"{', '.join(up_list[:3])}은 호가가 상향됐습니다.")
         if supply_up_flat:
-            parts.append(f"{', '.join(supply_up_flat[:3])}은 매물이 늘었으나 호가는 내려오지 않고 보합을 유지했습니다")
-        if not parts:
-            parts.append(f"직전 주차(`{prev_week}`) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세를 유지했습니다")
-        sentences.append(" ".join(parts).rstrip("고") + ("" if parts[-1].endswith("다") else "습니다."))
+            s1_clauses.append(f"{', '.join(supply_up_flat[:3])}은 매물이 늘었으나 호가는 내려오지 않고 보합을 유지했습니다.")
+        if not s1_clauses:
+            s1_clauses.append(f"직전 주차(`{prev_week}`) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세를 유지했습니다.")
+        sentences.append(" ".join(s1_clauses))
+
+        # Sentence 2: Actual trade (매매가) & KB index
+        s2_parts: list[str] = []
+        if trade_changes:
+            s2_parts.append(f"최근 실거래가는 {', '.join(trade_changes[:3])}에서 갱신됐고")
+        if kb_changes:
+            s2_parts.append(f"KB시세는 {', '.join(kb_changes[:3])}에서 변동했습니다")
+        if s2_parts:
+            s2 = " ".join(s2_parts)
+            sentences.append(s2 + ("." if s2.endswith("다") else "습니다."))
 
     if week_auction_cases:
         act = [a for a in week_auction_cases if is_active_case(a)]
@@ -2101,7 +2126,7 @@ def build_complex_page(
             lines.extend([
                 "### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)",
                 "",
-                "| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 동일조건 호가 | 호가 대비 괴리 | 메모 |",
+                "| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |",
                 "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
             ])
             for ev in reversed(complex_events):

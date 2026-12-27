@@ -484,3 +484,19 @@ details.auction-detail > .auction-detail-body {
   border-top: 1px solid var(--md-default-fg-color--lightest);
   font-size: 0.88rem;
 }
+
+.auction-detail-list {
+  margin: 0 0 0.45rem 0;
+  padding-left: 1.2rem;
+}
+
+.auction-detail-list li {
+  margin: 0.28rem 0;
+  line-height: 1.55;
+}
+
+.auction-detail-hint {
+  margin: 0.4rem 0 0 0;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
