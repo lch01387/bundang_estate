@@ -82,7 +82,7 @@
 | `2026타경51555` (경매1계) | 부동산강제경매 | 514동 21층 2102호 (일반(4층+)) | 2026-11-06 | 2027-01-25 | 4.69억 | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 감정평가·배당요구 진행 중 (종기 2027-01-25) |
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경51555</code> (헬리오시티 514동 21층 2102호) — 진행대기 (감정평가·배당요구 중)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경51555</code><span>헬리오시티 514동 21층 2102호</span><span class="auction-detail-stage">· 진행대기 (감정평가·배당요구 중)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 서울동부지방법원 경매1계 · 부동산강제경매 · <strong>진행대기 (감정평가·배당요구 중)</strong> (<code>유찰 0회</code>)</li>

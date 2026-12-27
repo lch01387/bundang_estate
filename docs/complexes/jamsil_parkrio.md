@@ -77,7 +77,7 @@
 | `2026타경50317` (경매7계) | 101동 7층 708호 (35.24㎡ · 일반(4층+)) | 14.00억 | **14.00억** (100%) | 14.50억 (동일조건) | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | <span class="auction-status auction-status--new">신건 (유찰 0회)</span> | 2027-01-04 | 11.20억 <span class="discount-strong">▼ -22.8%</span> |
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경50317</code> (파크리오 101동 7층 708호) — 매각공고 (기일확정 · 유찰 0회)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경50317</code><span>파크리오 101동 7층 708호</span><span class="auction-detail-stage">· 매각공고 (기일확정 · 유찰 0회)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 서울동부지방법원 경매7계 · 부동산임의경매 · <strong>매각공고 (기일확정 · 유찰 0회)</strong> (<code>유찰 0회</code>)</li>
@@ -101,7 +101,7 @@
 | `2026타경51810` (경매7계) | - | 309동 14층 1402호 (일반(4층+)) | 2026-12-24 | - | - | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 2026-12-24 개시결정 직후 (감정평가 대기) |
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경51602</code> (파크리오 303동 7층 702호) — 진행대기 (감정평가·배당요구 중)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경51602</code><span>파크리오 303동 7층 702호</span><span class="auction-detail-stage">· 진행대기 (감정평가·배당요구 중)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 서울동부지방법원 경매2계 · 부동산강제경매 · <strong>진행대기 (감정평가·배당요구 중)</strong> (<code>유찰 0회</code>)</li>
@@ -116,7 +116,7 @@
 </details>
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경51810</code> (파크리오 309동 14층 1402호) — 진행대기 (경매개시결정 직후 · 감정평가 대기)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경51810</code><span>파크리오 309동 14층 1402호</span><span class="auction-detail-stage">· 진행대기 (경매개시결정 직후 · 감정평가 대기)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 서울동부지방법원 경매7계 · - · <strong>진행대기 (경매개시결정 직후 · 감정평가 대기)</strong> (<code>유찰 0회</code>)</li>

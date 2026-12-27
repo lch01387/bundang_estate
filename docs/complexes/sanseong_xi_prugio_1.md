@@ -134,7 +134,7 @@
 | `2026타경52178` (경매6계) | 부동산강제경매 | 105동 1층 101호 (저층(1~3층)) | 2026-10-23 | 2027-01-11 | 0.50억 | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 105동 1층 저층 · 감정평가서 제출 완료 (종기 2027-01-11) |
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경52178</code> (산성역자이푸르지오1단지 105동 1층 101호) — 진행대기 (감정평가·배당요구 중)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경52178</code><span>산성역자이푸르지오1단지 105동 1층 101호</span><span class="auction-detail-stage">· 진행대기 (감정평가·배당요구 중)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 성남지원 경매6계 · 부동산강제경매 · <strong>진행대기 (감정평가·배당요구 중)</strong> (<code>유찰 0회</code>)</li>

@@ -477,55 +477,157 @@ article table th[aria-sort="descending"]::after {
   border-color: rgba(167, 139, 250, 0.5);
 }
 
-/* Collapsible detailed auction case card */
-details.auction-detail {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.45rem;
-  padding: 0.55rem 0.9rem;
-  margin: 0.55rem 0;
-  background: var(--md-code-bg-color);
+/* Collapsible detailed auction case card (full reset against MkDocs Material details) */
+.md-typeset details.auction-detail {
+  display: block;
+  padding: 0 !important;
+  margin: 0.6rem 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--md-default-fg-color--lightest) !important;
+  border-left: 3.5px solid var(--md-primary-fg-color) !important;
+  border-radius: 0.5rem !important;
+  background: var(--md-default-bg-color) !important;
+  color: var(--md-default-fg-color) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  font-size: 0.78rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-details.auction-detail > summary {
-  cursor: pointer;
+.md-typeset details.auction-detail:hover {
+  border-color: rgba(15, 118, 110, 0.45) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+.md-typeset details.auction-detail:focus-within {
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2) !important;
+}
+
+.md-typeset details.auction-detail > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.md-typeset details.auction-detail > summary,
+[dir="ltr"] .md-typeset details.auction-detail > summary,
+[dir="rtl"] .md-typeset details.auction-detail > summary {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  margin: 0 !important;
+  padding: 0.58rem 2.3rem 0.58rem 0.85rem !important;
+  min-height: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: var(--md-code-bg-color) !important;
+  color: var(--md-default-fg-color) !important;
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 0.92rem;
+  line-height: 1.4;
   list-style: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.15s ease;
 }
 
-details.auction-detail > summary::-webkit-details-marker {
+.md-typeset details.auction-detail > summary:hover {
+  background: rgba(15, 118, 110, 0.07) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset details.auction-detail > summary:hover {
+  background: rgba(45, 212, 191, 0.1) !important;
+}
+
+.md-typeset details.auction-detail > summary::marker,
+.md-typeset details.auction-detail > summary::-webkit-details-marker {
   display: none;
 }
 
-details.auction-detail > summary::before {
-  content: "▸ ";
-  color: var(--md-primary-fg-color);
+/* Kill MkDocs Material's built-in admonition icon square on ::before */
+.md-typeset details.auction-detail > summary::before,
+[dir="ltr"] .md-typeset details.auction-detail > summary::before,
+[dir="rtl"] .md-typeset details.auction-detail > summary::before {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
-details.auction-detail[open] > summary::before {
-  content: "▾ ";
+/* Clean right-aligned CSS chevron on ::after */
+.md-typeset details.auction-detail > summary::after,
+[dir="ltr"] .md-typeset details.auction-detail > summary::after,
+[dir="rtl"] .md-typeset details.auction-detail > summary::after {
+  content: "" !important;
+  position: absolute !important;
+  left: auto !important;
+  right: 0.9rem !important;
+  top: 50% !important;
+  width: 0.46rem !important;
+  height: 0.46rem !important;
+  background: transparent !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-right: 2px solid var(--md-default-fg-color--light) !important;
+  border-bottom: 2px solid var(--md-default-fg-color--light) !important;
+  transform: translateY(-60%) rotate(-45deg) !important;
+  transition: transform 0.2s ease, border-color 0.15s ease !important;
 }
 
-details.auction-detail > .auction-detail-body {
-  margin-top: 0.65rem;
-  padding-top: 0.55rem;
+.md-typeset details.auction-detail[open] > summary::after,
+[dir="ltr"] .md-typeset details.auction-detail[open] > summary::after,
+[dir="rtl"] .md-typeset details.auction-detail[open] > summary::after {
+  transform: translateY(-65%) rotate(45deg) !important;
+  border-color: var(--md-primary-fg-color) !important;
+}
+
+.auction-detail-tag {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(15, 118, 110, 0.14);
+  color: #0f766e;
+  white-space: nowrap;
+}
+
+[data-md-color-scheme="slate"] .auction-detail-tag {
+  background: rgba(45, 212, 191, 0.2);
+  color: #5eead4;
+}
+
+.auction-detail-stage {
+  font-weight: 600;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset details.auction-detail > .auction-detail-body {
+  margin: 0 !important;
+  padding: 0.7rem 0.95rem 0.75rem 0.95rem !important;
   border-top: 1px solid var(--md-default-fg-color--lightest);
-  font-size: 0.88rem;
+  background: var(--md-default-bg-color);
+  font-size: 0.78rem;
 }
 
 .auction-detail-list {
-  margin: 0 0 0.45rem 0;
-  padding-left: 1.2rem;
+  margin: 0 0 0.45rem 0 !important;
+  padding-left: 1.15rem !important;
 }
 
 .auction-detail-list li {
-  margin: 0.28rem 0;
-  line-height: 1.55;
+  margin: 0.3rem 0 !important;
+  line-height: 1.6;
 }
 
 .auction-detail-hint {
-  margin: 0.4rem 0 0 0;
-  font-size: 0.8rem;
+  margin: 0.45rem 0 0 0 !important;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+  font-size: 0.72rem;
   color: var(--md-default-fg-color--light);
 }
 

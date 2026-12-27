@@ -54,8 +54,10 @@ def render_case_detail_card(
         next_bid_html = "-"
 
     summary_title = (
-        f"사건 상세 · <code>{case['case_no']}</code> ({complex_name} {case.get('dong_ho') or '-'}) — "
-        f"{stage_txt}"
+        f'<span class="auction-detail-tag">사건 상세</span>'
+        f"<code>{case['case_no']}</code>"
+        f"<span>{complex_name} {case.get('dong_ho') or '-'}</span>"
+        f'<span class="auction-detail-stage">· {stage_txt}</span>'
     )
 
     items: list[str] = [

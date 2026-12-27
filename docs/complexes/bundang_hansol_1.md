@@ -83,7 +83,7 @@
 | `2026타경52598` (경매4계) | - | 103동 1층 102호 (저층(1~3층)) | 2026-12-14 | 2027-02-15 | - | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 103동 1층 저층 · 2026-12-14 개시결정 직후 (종기 2027-02-15) |
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경52307</code> (한솔1단지청구 103동 13층 1301호) — 진행대기 (감정평가·배당요구 중)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경52307</code><span>한솔1단지청구 103동 13층 1301호</span><span class="auction-detail-stage">· 진행대기 (감정평가·배당요구 중)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 성남지원 경매3계 · 부동산임의경매 · <strong>진행대기 (감정평가·배당요구 중)</strong> (<code>유찰 0회</code>)</li>
@@ -98,7 +98,7 @@
 </details>
 
 <details class="auction-detail">
-<summary>사건 상세 · <code>2026타경52598</code> (한솔1단지청구 103동 1층 102호) — 진행대기 (경매개시결정 직후 · 감정평가 대기)</summary>
+<summary><span class="auction-detail-tag">사건 상세</span><code>2026타경52598</code><span>한솔1단지청구 103동 1층 102호</span><span class="auction-detail-stage">· 진행대기 (경매개시결정 직후 · 감정평가 대기)</span></summary>
 <div class="auction-detail-body">
   <ul class="auction-detail-list">
     <li><strong>관할 / 구분 / 진행단계</strong>: 성남지원 경매4계 · - · <strong>진행대기 (경매개시결정 직후 · 감정평가 대기)</strong> (<code>유찰 0회</code>)</li>
