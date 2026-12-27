@@ -16,7 +16,7 @@
 ## 59A(86㎡) 추이 (86.85㎡ / 전용 59.95㎡ / 600세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026-W52)</div><div class="kpi-value">23억 4,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.26 (토))</div><div class="kpi-value">23억 4,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">11억</div><div class="kpi-sub">전세가율 약 47.0%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">24억 6,500</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
@@ -28,23 +28,23 @@
 
 <div class="chart-box"><canvas id="sale-jamsil_parkrio-59A86"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-jamsil_parkrio-59A86">
-{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [23.4], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [24.65], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [26.0], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [132], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 59A(86㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 264, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [23.4], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [24.65], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [26.0], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [132], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 59A(86㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 264, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
-| 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [2026-W52](../weekly/2026-W52.md) | 2026-12-26 | 23.40억 | <span class="delta-flat">-</span> | - | 24.65억 | 26.00억 (26-10-29) | 132건 | 315·316·317동 23.4억 매물 다수 |
+| 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 23.40억 | <span class="delta-flat">-</span> | - | 24.65억 | 26.00억 (26-10-29) | 132건 | 315·316·317동 23.4억 매물 다수 |
 
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-jamsil_parkrio-59A86"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="jeonse-jamsil_parkrio-59A86">
-{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [11.0], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [10.5], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [7], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 59A(86㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 14, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [11.0], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [10.5], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [7], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 59A(86㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 14, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
 </script>
 
-| 주차 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026-W52](../weekly/2026-W52.md) | 2026-12-26 | 11.00억 | <span class="delta-flat">-</span> | - | 10.50억 | 47.0% | 7건 |
+| 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 11.00억 | <span class="delta-flat">-</span> | - | 10.50억 | 47.0% | 7건 |
 
 > **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
@@ -122,20 +122,20 @@
 
 <div class="chart-box"><canvas id="auction-complex-jamsil_parkrio"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="auction-complex-jamsil_parkrio">
-{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [1], "backgroundColor": "rgba(15, 118, 110, 0.45)", "borderColor": "rgba(15, 118, 110, 0.8)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "진행대기·감정중 건수 (건)", "data": [2], "backgroundColor": "rgba(124, 58, 237, 0.30)", "borderColor": "rgba(124, 58, 237, 0.7)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 6, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [1], "backgroundColor": "rgba(15, 118, 110, 0.45)", "borderColor": "rgba(15, 118, 110, 0.8)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "진행대기·감정중 건수 (건)", "data": [2], "backgroundColor": "rgba(124, 58, 237, 0.30)", "borderColor": "rgba(124, 58, 237, 0.7)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 6, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
 </script>
 
-| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `2026-W52` | 2026-12-27 | 초기 3개월 기준 | **1건** | 2건 | +3 / 유찰 0 / 낙찰 0 | 14.00억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 100.0% |
+| 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026년 12월 27일 (일) | 초기 3개월 기준 | **1건** | 2건 | +3 / 유찰 0 / 낙찰 0 | 14.00억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 100.0% |
 
 ### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
 
-| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 2026-12-27 | `2026-W52` | `2026타경51810` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 26.12.24 배당요구종기공고 등록 (감정평가 대기) |
-| 2026-12-27 | `2026-W52` | `2026타경51602` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 강제경매 접수(26.11.09), 배당요구종기 27.02.03 · 감정평가 진행 중 |
-| 2026-12-27 | `2026-W52` | `2026타경50317` | <span class="auction-status auction-status--new">신건 (유찰 0회)</span> | 14.00억 (100%) | 14.50억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 신규 포착 — 매각기일 2027-01-04 (유찰 0회, 동기간 동일조건 호가 14.5억 대비 -5,000만 / -3.4%) |
+| 조사일 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 2026년 12월 27일 (일) | `2026타경51810` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 26.12.24 배당요구종기공고 등록 (감정평가 대기) |
+| 2026년 12월 27일 (일) | `2026타경51602` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 강제경매 접수(26.11.09), 배당요구종기 27.02.03 · 감정평가 진행 중 |
+| 2026년 12월 27일 (일) | `2026타경50317` | <span class="auction-status auction-status--new">신건 (유찰 0회)</span> | 14.00억 (100%) | 14.50억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 신규 포착 — 매각기일 2027-01-04 (유찰 0회, 동기간 동일조건 호가 14.5억 대비 -5,000만 / -3.4%) |
 
 ## 단지 메모
 

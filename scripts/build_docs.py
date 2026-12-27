@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import json
 import re
 from collections import defaultdict
@@ -11,6 +12,30 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+WEEKDAY_KO = ["월", "화", "수", "목", "금", "토", "일"]
+
+
+def fmt_date_ko(date_str: str | None) -> str:
+    """Format 'YYYY-MM-DD' as '2026년 12월 26일 (토)'."""
+    if not date_str or date_str == "-":
+        return "-"
+    try:
+        d = dt.date.fromisoformat(date_str.strip()[:10])
+        return f"{d.year}년 {d.month}월 {d.day}일 ({WEEKDAY_KO[d.weekday()]})"
+    except ValueError:
+        return date_str
+
+
+def fmt_date_short(date_str: str | None) -> str:
+    """Format 'YYYY-MM-DD' for compact chart axes as '2026.12.26 (토)'."""
+    if not date_str or date_str == "-":
+        return "-"
+    try:
+        d = dt.date.fromisoformat(date_str.strip()[:10])
+        return f"{d.year}.{d.month:02d}.{d.day:02d} ({WEEKDAY_KO[d.weekday()]})"
+    except ValueError:
+        return date_str
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
@@ -504,6 +529,10 @@ def build_overview(
     prev_rows = filter_primary_rows(by_week[prev_week], primaries) if prev_week else []
     prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_rows}
     latest_date = latest_rows[0]["date"] if latest_rows else "-"
+    prev_date = prev_rows[0]["date"] if prev_rows else None
+    latest_date_ko = fmt_date_ko(latest_date)
+    prev_date_ko = fmt_date_ko(prev_date) if prev_date else None
+    week_date_map = {w: (by_week[w][0]["date"] if by_week[w] else w) for w in weeks}
 
     active_auctions_by_complex: dict[str, list[dict[str, Any]]] = defaultdict(list)
     pending_auctions_by_complex: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -533,14 +562,14 @@ def build_overview(
     lines: list[str] = [
         "# 전체 시세 요약",
         "",
-        f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 추이 보기 ({auction_link_label})](auctions/index.md)",
+        f"최신 조사일: **{latest_date_ko}** · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 추이 보기 ({auction_link_label})](auctions/index.md)",
         "",
         "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.",
         "",
         '<div class="kpi-grid kpi-grid-4">',
-        f'  <div class="kpi-card"><div class="kpi-label">최신 기준 주차</div><div class="kpi-value">{latest_week}</div><div class="kpi-sub">{latest_date}</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">최신 조사일</div><div class="kpi-value">{fmt_date_short(latest_date)}</div><div class="kpi-sub">{latest_date_ko}</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">{len(complexes)}개 / {len(all_latest_rows)}개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">전주 대비 가격 변동</div><div class="kpi-value">{len(changed_items)}건</div><div class="kpi-sub">{"대표 평형 · 직전 주차 대비" if prev_week else "초기 기준 주차"}</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">직전 조사 대비 가격 변동</div><div class="kpi-value">{len(changed_items)}건</div><div class="kpi-sub">{"대표 평형 · " + fmt_date_short(prev_date) + " 대비" if prev_date else "초기 기준 조사"}</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">{fmt_eok_compact(avg_sale)}</div><div class="kpi-sub">일반 매물 기준</div></div>',
         "</div>",
         "",
@@ -550,13 +579,13 @@ def build_overview(
 
     if not prev_week:
         lines.extend([
-            "!!! info \"초기 기준 주차 안내\"",
-            f"    현재 `{latest_week}`는 첫 번째 기록 주차입니다. 다음 주차 데이터가 추가되면 전주 대비 호가·KB시세·실거래가 변동 항목이 자동으로 하이라이트되고 여기에 정리됩니다.",
+            "!!! info \"초기 기준 조사 안내\"",
+            f"    현재 **{latest_date_ko}**은 첫 번째 기록입니다. 다음 조사 데이터가 추가되면 직전 조사 대비 호가·KB시세·실거래가 변동 항목이 자동으로 하이라이트되고 여기에 정리됩니다.",
             "",
         ])
     elif not changed_items:
         lines.extend([
-            f"`{prev_week}` 대비 주요 가격 지표(호가·KB시세·실거래가)에 변동이 발생한 단지가 없습니다.",
+            f"**{prev_date_ko or prev_week}** 대비 주요 가격 지표(호가·KB시세·실거래가)에 변동이 발생한 단지가 없습니다.",
             "",
         ])
     else:
@@ -681,7 +710,7 @@ def build_overview(
             "plugins": {
                 "title": {
                     "display": True,
-                    "text": f"단지별 현재 가격 비교 ({latest_week}, 단위: 억원)",
+                    "text": f"단지별 현재 가격 비교 ({latest_date_ko}, 단위: 억원)",
                 }
             },
             "scales": {
@@ -731,7 +760,7 @@ def build_overview(
 
     region_line_cfg = {
         "type": "line",
-        "data": {"labels": weeks, "datasets": region_datasets},
+        "data": {"labels": [fmt_date_short(week_date_map[w]) for w in weeks], "datasets": region_datasets},
         "options": {
             "plugins": {
                 "title": {
@@ -819,7 +848,8 @@ def synthesize_weekly_summary(
         if supply_up_flat:
             s1_clauses.append(f"{', '.join(supply_up_flat[:3])}은 매물이 늘었으나 호가는 보합을 유지했습니다.")
         if not s1_clauses:
-            s1_clauses.append(f"직전 주차(`{prev_week}`) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세입니다.")
+            prev_lbl = fmt_date_ko(prev_rows[0]["date"]) if prev_rows and prev_rows[0].get("date") else (prev_week or "")
+            s1_clauses.append(f"직전 조사({prev_lbl}) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세입니다.")
         sentences.append(f"- **호가·매물**: {' '.join(s1_clauses)}")
 
         # Bullet 2: Actual trade (매매가) & KB index
@@ -868,6 +898,9 @@ def build_weekly_report(
     prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_primary_rows}
     week_map = {(r["complex_id"], r["area_type"]): r for r in rows}
     week_date = primary_rows[0]["date"] if primary_rows else "-"
+    prev_date = prev_primary_rows[0]["date"] if prev_primary_rows else None
+    week_date_ko = fmt_date_ko(week_date)
+    prev_date_ko = fmt_date_ko(prev_date) if prev_date else None
 
     week_auctions = [
         a for a in auction_cases
@@ -887,10 +920,10 @@ def build_weekly_report(
             changed_by_region[c["region"]].append((c, r, changes))
 
     lines = [
-        f"# 주간 요약 리포트 — {week}",
+        f"# 주간 요약 리포트 — {week_date_ko}",
         "",
-        f"- **조사 기준일**: `{week_date}`",
-        f"- **비교 기준 주차**: `{prev_week}`" if prev_week else "- **비교 기준 주차**: 없음 (초기 기준 주차)",
+        f"- **조사일**: {week_date_ko}",
+        f"- **비교 기준 조사일**: {prev_date_ko}" if prev_date_ko else "- **비교 기준 조사일**: 없음 (초기 기준 조사)",
         f"- **표시 기준**: 단지별 대표 평형 ({len(primary_rows)}개 단지 · 전체 추적 평형 {len(rows)}개)",
         "",
         '!!! abstract "이번 주 시장 추이 요약 (매매 · 호가 · 경매)"',
@@ -905,13 +938,13 @@ def build_weekly_report(
 
     if not prev_week:
         lines.extend([
-            "!!! info \"초기 기준 주차\"",
-            "    이 주차는 최초 기준 스냅샷입니다. 다음 주차부터 변동 단지가 권역별로 자동 집계됩니다.",
+            "!!! info \"초기 기준 조사\"",
+            "    이 날짜는 최초 기준 스냅샷입니다. 다음 조사부터 변동 단지가 권역별로 자동 집계됩니다.",
             "",
         ])
     elif not changed_by_region:
         lines.extend([
-            f"직전 주차(`{prev_week}`) 대비 주요 가격 지표 변동 단지가 없습니다.",
+            f"직전 조사({prev_date_ko or prev_week}) 대비 주요 가격 지표 변동 단지가 없습니다.",
             "",
         ])
     else:
@@ -1112,18 +1145,29 @@ def build_auctions_page(
     latest_scopes = {s.get("window_scope") for s in latest_snaps if s.get("window_scope")}
     latest_scope_label = " · ".join(sorted(latest_scopes)) if latest_scopes else "주간 1주 변화"
 
+    latest_date_ko = fmt_date_ko(latest_date)
+    first_snap_date_ko = (
+        fmt_date_ko(snaps_by_week[snap_weeks[0]][0].get("date"))
+        if snap_weeks and snaps_by_week.get(snap_weeks[0])
+        else latest_date_ko
+    )
+    snap_date_map = {
+        w: (snaps_by_week[w][0].get("date") if snaps_by_week.get(w) else w)
+        for w in snap_weeks
+    }
+
     lines: list[str] = [
         "# 경매 추이",
         "",
-        f"최신 기준 주차: **`{latest_week_snap}`** ({latest_date} · `{latest_scope_label}`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
+        f"최신 조사일: **{latest_date_ko}** (`{latest_scope_label}`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
         "",
-        "> **조사 범위 · 주간 변화량 트래킹 기준**: **`2026-W52`**는 최초 기준선으로 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.",
+        f"> **조사 범위 · 주간 변화량 트래킹 기준**: 최초 기준일(**{first_snap_date_ko}**)은 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.",
         ">",
         "> **동기간 동일/유사 조건 호가 대비 괴리 & 유찰 횟수**: 경매 최저매각가와 동기간의 같은 단지·동일(또는 유사) 전용면적·동일 층군 Npay 최저 호가를 비교하며, **유찰 횟수(`유찰 0회` 등)**를 함께 표시합니다. 호가 대비 **-10% 이상 할인**은 초록 배지(접근 검토 구간), **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.",
         "",
         '<div class="kpi-grid kpi-grid-4">',
         f'  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">{len(active_cases)}건 / 대기 {len(pending_cases)}건</div><div class="kpi-sub">신건 {new_cnt} · 유찰 {failed_cnt} · 감정중 {len(pending_cases)}</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">당기 변화 ({latest_week_snap})</div><div class="kpi-value">신규 {tot_wk_new} · 유찰 {tot_wk_fail} · 낙찰 {tot_wk_sold}</div><div class="kpi-sub">{latest_scope_label} · 관련 {len(any_auction_complex_ids)}/{len(complexes)}개 단지</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">당기 변화 ({fmt_date_short(latest_date)})</div><div class="kpi-value">신규 {tot_wk_new} · 유찰 {tot_wk_fail} · 낙찰 {tot_wk_sold}</div><div class="kpi-sub">{latest_scope_label} · 관련 {len(any_auction_complex_ids)}/{len(complexes)}개 단지</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value">{best_kpi_val}</div><div class="kpi-sub">{best_kpi_sub}</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">{avg_rate_txt}</div><div class="kpi-sub">{avg_disc_sub}</div></div>',
         "</div>",
@@ -1276,7 +1320,7 @@ def build_auctions_page(
 
         trend_cfg = {
             "type": "bar",
-            "data": {"labels": snap_weeks, "datasets": trend_datasets},
+            "data": {"labels": [fmt_date_short(snap_date_map[w]) for w in snap_weeks], "datasets": trend_datasets},
             "options": {
                 "plugins": {
                     "title": {
@@ -1307,8 +1351,8 @@ def build_auctions_page(
         }
         lines.extend([
             chart_block("auctions-weekly-trend", trend_cfg),
-            "| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+            "| 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         ])
         for wr in reversed(weekly_summary_rows):
             rate_str = f"{wr['avg_rate']:.1f}%" if wr["avg_rate"] is not None else "-"
@@ -1320,8 +1364,7 @@ def build_auctions_page(
             else:
                 best_str = "-"
             lines.append(
-                f"| `{wr['week']}` "
-                f"| {wr['date']} "
+                f"| {fmt_date_ko(wr['date'])} "
                 f"| {wr['scope']} "
                 f"| **{wr['tot_active']}건**{count_delta_badge(wr['d_act'])} "
                 f"| {wr['tot_pending']}건{count_delta_badge(wr['d_pend'])} "
@@ -1698,7 +1741,7 @@ def build_complex_page(
 
         lines.extend([
             '<div class="kpi-grid">',
-            f'  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 ({latest["week"]})</div><div class="kpi-value">{fmt_eok_korean(latest["sale_min_normal"])}</div><div class="kpi-sub">{delta_badge(latest["sale_min_normal"], prev["sale_min_normal"] if prev else None)}</div></div>',
+            f'  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 ({fmt_date_short(latest["date"])})</div><div class="kpi-value">{fmt_eok_korean(latest["sale_min_normal"])}</div><div class="kpi-sub">{delta_badge(latest["sale_min_normal"], prev["sale_min_normal"] if prev else None)}</div></div>',
             f'  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">{fmt_eok_korean(latest["sale_min_special"])}</div><div class="kpi-sub">{delta_badge(latest["sale_min_special"], prev["sale_min_special"] if prev else None)}</div></div>',
             f'  <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">{fmt_eok_korean(latest["jeonse_min_normal"])}</div><div class="kpi-sub">{j_ratio or "-"}</div></div>',
             f'  <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">{fmt_eok_korean(latest["kb_price"])}</div><div class="kpi-sub">{delta_badge(latest["kb_price"], prev["kb_price"] if prev else None)}</div></div>',
@@ -1709,7 +1752,7 @@ def build_complex_page(
         ])
 
         # Chart 1: Sale price trend (left axis) + Sale listing count (right axis, translucent bars)
-        week_labels = [r["week"] for r in hist]
+        week_labels = [fmt_date_short(r["date"]) for r in hist]
         safe_area = re.sub(r"[^a-zA-Z0-9_-]", "", area)
         sale_counts = [r["sale_count"] for r in hist if r["sale_count"] is not None]
         sale_count_max = max(sale_counts) * 2 if sale_counts else 10
@@ -1813,8 +1856,8 @@ def build_complex_page(
             "### 매매 추이",
             "",
             chart_block(f"sale-{c['id']}-{safe_area}", sale_chart_cfg),
-            "| 주차 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+            "| 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for i in range(len(hist) - 1, -1, -1):
             r = hist[i]
@@ -1825,8 +1868,7 @@ def build_complex_page(
                 lt_txt = f"{lt_txt} ({r['last_trade_date'][2:]})"
 
             lines.append(
-                f"| [{r['week']}](../weekly/{r['week']}.md) "
-                f"| {r['date']} "
+                f"| [{fmt_date_ko(r['date'])}](../weekly/{r['week']}.md) "
                 f"| {maybe_highlight(fmt_eok_compact(r['sale_min_normal']), r['sale_min_normal'], pr['sale_min_normal'] if pr else None)} "
                 f"| {delta_badge(r['sale_min_normal'], pr['sale_min_normal'] if pr else None)} "
                 f"| {maybe_highlight(fmt_eok_compact(r['sale_min_special']), r['sale_min_special'], pr['sale_min_special'] if pr else None)} "
@@ -1939,8 +1981,8 @@ def build_complex_page(
             }
             lines.extend([
                 chart_block(f"jeonse-{c['id']}-{safe_area}", jeonse_chart_cfg),
-                "| 주차 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |",
-                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+                "| 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
             ])
             for i in range(len(hist) - 1, -1, -1):
                 r = hist[i]
@@ -1950,8 +1992,7 @@ def build_complex_page(
                 if r["jeonse_min_normal"] and r["sale_min_normal"]:
                     ratio_txt = f"{r['jeonse_min_normal'] / r['sale_min_normal'] * 100:.1f}%"
                 lines.append(
-                    f"| [{r['week']}](../weekly/{r['week']}.md) "
-                    f"| {r['date']} "
+                    f"| [{fmt_date_ko(r['date'])}](../weekly/{r['week']}.md) "
                     f"| {maybe_highlight(fmt_eok_compact(r['jeonse_min_normal']), r['jeonse_min_normal'], pr['jeonse_min_normal'] if pr else None)} "
                     f"| {delta_badge(r['jeonse_min_normal'], pr['jeonse_min_normal'] if pr else None)} "
                     f"| {maybe_highlight(fmt_eok_compact(r['jeonse_min_special']), r['jeonse_min_special'], pr['jeonse_min_special'] if pr else None)} "
@@ -2069,7 +2110,7 @@ def build_complex_page(
                 lines.append(render_case_detail_card(pc, c["name"], latest_weekly_map))
 
         if complex_snaps:
-            snap_labels = [w for w, _ in complex_snaps]
+            snap_labels = [fmt_date_short(s.get("date")) for _, s in complex_snaps]
             snap_counts = [(s.get("active_count") or 0) for _, s in complex_snaps]
             snap_pend_counts = [(s.get("pending_count") or 0) for _, s in complex_snaps]
             snap_rates = [s.get("avg_min_bid_rate") for _, s in complex_snaps]
@@ -2167,8 +2208,8 @@ def build_complex_page(
                 "### 주차별 경매 추이",
                 "",
                 chart_block(f"auction-complex-{c['id']}", c_auc_cfg),
-                "| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |",
-                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+                "| 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
             ])
             for sw, s in reversed(complex_snaps):
                 lo, hi = s.get("min_bid_low"), s.get("min_bid_high")
@@ -2185,8 +2226,7 @@ def build_complex_page(
                     b_str = "-"
                 r_str = f"{s['avg_min_bid_rate']:.1f}%" if s.get("avg_min_bid_rate") is not None else "-"
                 lines.append(
-                    f"| `{sw}` "
-                    f"| {s.get('date') or '-'} "
+                    f"| {fmt_date_ko(s.get('date'))} "
                     f"| {s.get('window_scope') or '주간 1주 변화'} "
                     f"| **{s.get('active_count') or 0}건**{count_delta_badge(s.get('delta_active'))} "
                     f"| {s.get('pending_count') or 0}건{count_delta_badge(s.get('delta_pending'))} "
@@ -2201,15 +2241,14 @@ def build_complex_page(
             lines.extend([
                 "### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)",
                 "",
-                "| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |",
-                "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+                "| 조사일 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |",
+                "| :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
             ])
             for ev in reversed(complex_events):
                 ev_rate = f" ({ev['min_bid_rate']}%)" if ev.get("min_bid_rate") is not None else ""
                 ev_price = ev.get("winning_price") or ev.get("min_bid_price")
                 lines.append(
-                    f"| {ev.get('date') or '-'} "
-                    f"| `{ev.get('week') or '-'}` "
+                    f"| {fmt_date_ko(ev.get('date'))} "
                     f"| `{ev.get('case_no') or '-'}` "
                     f"| {auction_status_badge(ev.get('status'), ev.get('fail_count'))} "
                     f"| {fmt_eok_compact(ev.get('min_bid_price'))}{ev_rate} "
@@ -2251,7 +2290,11 @@ def build_complex_page(
     return "\n".join(lines)
 
 
-def update_mkdocs_nav(complexes: list[dict[str, Any]], weeks: list[str]) -> None:
+def update_mkdocs_nav(
+    complexes: list[dict[str, Any]],
+    weeks: list[str],
+    week_date_map: dict[str, str],
+) -> None:
     content = MKDOCS_PATH.read_text(encoding="utf-8")
     if NAV_START not in content or NAV_END not in content:
         raise RuntimeError("Missing AUTO-GENERATED NAV markers in mkdocs.yml")
@@ -2263,7 +2306,8 @@ def update_mkdocs_nav(complexes: list[dict[str, Any]], weeks: list[str]) -> None
         "  - 주간 요약:",
     ]
     for w in reversed(weeks):
-        nav_lines.append(f"      - {w}: weekly/{w}.md")
+        label = fmt_date_ko(week_date_map.get(w)) if week_date_map.get(w) else w
+        nav_lines.append(f"      - {label}: weekly/{w}.md")
 
     nav_lines.append("  - 경매 추이: auctions/index.md")
     nav_lines.append("  - 단지별 추이:")
@@ -2377,7 +2421,8 @@ def main() -> int:
         (COMPLEX_DOCS_DIR / f"{c['id']}.md").write_text(complex_md + "\n", encoding="utf-8")
 
     # 5. Update mkdocs.yml nav
-    update_mkdocs_nav(complexes, weeks)
+    week_date_map = {w: (by_week[w][0]["date"] if by_week[w] else w) for w in weeks}
+    update_mkdocs_nav(complexes, weeks, week_date_map)
 
     print(
         f"Built docs successfully: 1 overview, {len(weeks)} weekly report(s), 1 auction dashboard, {len(complexes)} complex page(s)."

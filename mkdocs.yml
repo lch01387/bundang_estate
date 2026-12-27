@@ -61,8 +61,8 @@ extra_javascript:
 nav:
   - 전체 요약: index.md
   - 주간 요약:
-      - 2026-W52: weekly/2026-W52.md
-      - 2026-W51: weekly/2026-W51.md
+      - 2026년 12월 26일 (토): weekly/2026-W52.md
+      - 2026년 12월 20일 (일): weekly/2026-W51.md
   - 경매 추이: auctions/index.md
   - 단지별 추이:
       - 구성남:

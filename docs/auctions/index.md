@@ -1,14 +1,14 @@
 # 경매 추이
 
-최신 기준 주차: **`2026-W52`** (2026-12-27 · `초기 3개월 기준`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) (서울동부지방법원 · 성남지원)
+최신 조사일: **2026년 12월 27일 (일)** (`초기 3개월 기준`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) (서울동부지방법원 · 성남지원)
 
-> **조사 범위 · 주간 변화량 트래킹 기준**: **`2026-W52`**는 최초 기준선으로 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.
+> **조사 범위 · 주간 변화량 트래킹 기준**: 최초 기준일(**2026년 12월 27일 (일)**)은 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.
 >
 > **동기간 동일/유사 조건 호가 대비 괴리 & 유찰 횟수**: 경매 최저매각가와 동기간의 같은 단지·동일(또는 유사) 전용면적·동일 층군 Npay 최저 호가를 비교하며, **유찰 횟수(`유찰 0회` 등)**를 함께 표시합니다. 호가 대비 **-10% 이상 할인**은 초록 배지(접근 검토 구간), **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.
 
 <div class="kpi-grid kpi-grid-4">
   <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">1건 / 대기 3건</div><div class="kpi-sub">신건 1 · 유찰 0 · 감정중 3</div></div>
-  <div class="kpi-card"><div class="kpi-label">당기 변화 (2026-W52)</div><div class="kpi-value">신규 4 · 유찰 0 · 낙찰 0</div><div class="kpi-sub">초기 3개월 기준 · 관련 2/7개 단지</div></div>
+  <div class="kpi-card"><div class="kpi-label">당기 변화 (2026.12.27 (일))</div><div class="kpi-value">신규 4 · 유찰 0 · 낙찰 0</div><div class="kpi-sub">초기 3개월 기준 · 관련 2/7개 단지</div></div>
   <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value"><span class="discount-mild">▼ -5,000만 (-3.4%)</span></div><div class="kpi-sub">파크리오 · 35.24㎡ · 유찰 0회</div></div>
   <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">100.0%</div><div class="kpi-sub">동기간 호가 대비 평균 -3.4%</div></div>
 </div>
@@ -17,12 +17,12 @@
 
 <div class="chart-box"><canvas id="auctions-weekly-trend"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="auctions-weekly-trend">
-{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "구성남 경매(진행+대기)", "data": [0], "backgroundColor": "#0d9488", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "분당 경매(진행+대기)", "data": [0], "backgroundColor": "#2563eb", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "송파 경매(진행+대기)", "data": [1], "backgroundColor": "#7c3aed", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "잠실 경매(진행+대기)", "data": [3], "backgroundColor": "#ea580c", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "주차별 권역 경매 건수(진행+대기) 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 8, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "bar", "label": "구성남 경매(진행+대기)", "data": [0], "backgroundColor": "#0d9488", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "분당 경매(진행+대기)", "data": [0], "backgroundColor": "#2563eb", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "송파 경매(진행+대기)", "data": [1], "backgroundColor": "#7c3aed", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "잠실 경매(진행+대기)", "data": [3], "backgroundColor": "#ea580c", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "주차별 권역 경매 건수(진행+대기) 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 8, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
 </script>
 
-| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `2026-W52` | 2026-12-27 | 초기 3개월 기준 | **1건** | 3건 | +4 / 유찰 0 / 낙찰 0 | 100.0% | -3.4% | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> |
+| 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026년 12월 27일 (일) | 초기 3개월 기준 | **1건** | 3건 | +4 / 유찰 0 / 낙찰 0 | 100.0% | -3.4% | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> |
 
 ## 2. 단지별 경매 추이 및 종합 현황 (컬럼 클릭 시 정렬)
 
