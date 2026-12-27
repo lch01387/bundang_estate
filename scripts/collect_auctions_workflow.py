@@ -95,10 +95,17 @@ SNAPSHOT_COLUMNS = [
     "date",
     "week",
     "complex_id",
+    "window_scope",
     "active_count",
     "pending_count",
+    "delta_active",
+    "delta_pending",
     "new_count",
     "failed_count",
+    "week_new_cases",
+    "week_failed_events",
+    "week_sold_events",
+    "week_withdrawn_events",
     "appraisal_low",
     "appraisal_high",
     "min_bid_low",
@@ -244,6 +251,9 @@ iso_year, iso_week, _ = today.isocalendar()
 target_date = str(args.get("date") or today.isoformat())
 target_week = str(args.get("week") or f"{iso_year}-W{iso_week:02d}")
 worker_model = str(args.get("model") or "flash")
+# Lookback mode: "weekly" (default: 7-day delta), "onboarding" (1-month initial lookback for new complexes), "baseline" (3-month)
+collection_mode = str(args.get("mode") or "weekly")
+onboarding_ids = set(args.get("onboarding_complex_ids") or [])
 
 phase("Group tracked complexes by court")
 all_complexes = load_complexes_stdlib(COMPLEXES_PATH)
@@ -300,8 +310,17 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
             }
         )
 
+    lookback_instruction = (
+        "LOOKBACK POLICY:\n"
+        "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, sales, withdrawals) from the **past 7 days (1-week delta)**.\n"
+        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** across 진행/예정/매각결과/배당요구종기공고.\n"
+        if collection_mode != "baseline"
+        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** across 진행/예정/매각결과/배당요구종기공고.\n"
+    )
+
     return f"""You are Auction Worker #{worker_idx} querying Korea Supreme Court Auction (`courtauction.go.kr`) for court `{court_name}` (as of `{target_date}`, week `{target_week}`).
 
+{lookback_instruction}
 STRICT BROWSER PROTOCOL:
 - ONLY use MCP tools belonging to `{mcp_name}` (port {9320 + worker_idx}).
 - First call `list_pages` (`{{}}`) to get the active `pageId`, then reuse it.
@@ -440,7 +459,20 @@ with EVENTS_PATH.open("w", encoding="utf-8", newline="") as f:
     w.writeheader()
     w.writerows(existing_events)
 
-# Build weekly per-complex snapshot for trend charts
+# Load previous snapshot (strictly earlier than target_week) to compute 1-week deltas
+prev_snap_by_complex: dict[str, dict[str, str]] = {}
+earlier_snaps = [p for p in sorted(SNAPSHOTS_DIR.glob("*.csv")) if p.stem < target_week]
+if earlier_snaps:
+    with earlier_snaps[-1].open("r", encoding="utf-8", newline="") as f:
+        for srow in csv.DictReader(f):
+            prev_snap_by_complex[srow["complex_id"]] = srow
+
+# Group this week's new events by complex_id for weekly change counts
+new_events_by_c: dict[str, list[dict[str, str]]] = {}
+for ev in new_events:
+    new_events_by_c.setdefault(ev["complex_id"], []).append(ev)
+
+# Build weekly per-complex snapshot for trend charts & delta tracking
 snap_rows: list[dict[str, str]] = []
 for comp in all_complexes:
     cid = comp["id"]
@@ -448,6 +480,23 @@ for comp in all_complexes:
     active = [r for r in c_cases if r.get("status") in ACTIVE_STATUSES]
     pending = [r for r in c_cases if r.get("status") in PENDING_STATUSES]
     sold = [r for r in c_cases if r.get("status") == "매각"]
+
+    prev_s = prev_snap_by_complex.get(cid)
+    if collection_mode == "baseline":
+        window_scope = "초기 3개월 기준"
+    elif prev_s is None or cid in onboarding_ids or collection_mode == "onboarding":
+        window_scope = "신규편입 1개월"
+    else:
+        window_scope = "주간 1주 변화"
+
+    delta_active = "" if prev_s is None else str(len(active) - int(prev_s.get("active_count") or 0))
+    delta_pending = "" if prev_s is None else str(len(pending) - int(prev_s.get("pending_count") or 0))
+
+    c_evs = new_events_by_c.get(cid, [])
+    wk_new = sum(1 for e in c_evs if "신규" in (e.get("note") or ""))
+    wk_failed = sum(1 for e in c_evs if e.get("status") == "유찰")
+    wk_sold = sum(1 for e in c_evs if e.get("status") in ("매각", "낙찰"))
+    wk_withdrawn = sum(1 for e in c_evs if e.get("status") in ("취하", "취소", "변경"))
 
     new_cnt = sum(1 for r in active if r.get("status") == "신건")
     fail_cnt = sum(1 for r in active if r.get("status") == "유찰")
@@ -479,10 +528,17 @@ for comp in all_complexes:
             "date": target_date,
             "week": target_week,
             "complex_id": cid,
+            "window_scope": window_scope,
             "active_count": str(len(active)),
             "pending_count": str(len(pending)),
+            "delta_active": delta_active,
+            "delta_pending": delta_pending,
             "new_count": str(new_cnt),
             "failed_count": str(fail_cnt),
+            "week_new_cases": str(wk_new),
+            "week_failed_events": str(wk_failed),
+            "week_sold_events": str(wk_sold),
+            "week_withdrawn_events": str(wk_withdrawn),
             "appraisal_low": str(min(appraisals)) if appraisals else "",
             "appraisal_high": str(max(appraisals)) if appraisals else "",
             "min_bid_low": str(min(min_bids)) if min_bids else "",

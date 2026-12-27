@@ -109,6 +109,10 @@
   - **0% 초과**: 붉은 배지(`.discount-premium`) — 동기간 호가보다 비쌈
 - **유찰 횟수 명시**: 아직 유찰되지 않아(`유찰 0회` 신건) 호가보다 비싸거나 할인폭이 작은 물건인지, 1~2회 유찰로 가격 메리트가 생긴 물건인지 바로 구분할 수 있도록 **모든 표·배지에 유찰 횟수(`유찰 0회`, `유찰 1회` 등)**와 **다음 유찰 시 예상 최저가(80%)**를 함께 표시합니다.
 - **진행대기(감정평가·배당요구 중) 포착**: `물건상세검색`·`매각예정물건`뿐 아니라 **`배당요구종기공고`(`PGJ141M00.xml`) + `경매사건검색`(`PGJ159M00.xml`)**을 함께 조회해, 경매 개시결정 직후 감정가를 산정하며 매각기일 지정을 기다리는 `진행대기` 물건까지 사전에 기록합니다.
+- **경매 추이 조사 범위 정책 (`config/defaults.yaml`)**:
+  - **최초 기준 주차(`2026-W52`)**: 최근 **3개월치** 경매 진행·대기·매각결과 일괄 반영 (`window_scope: 초기 3개월 기준`)
+  - **정기 주간 업데이트(`2026-W53`~)**: **직전 1주치 변화량**(신규·유찰·낙찰·취하 및 전주 대비 증감) 트래킹 (`window_scope: 주간 1주 변화`)
+  - **신규 단지 추가 시**: 해당 단지의 **직전 1개월치** 경매 이력을 초기 수집해 주간 트래킹에 합류 (`window_scope: 신규편입 1개월`)
 - **비교 호가 출처 우선순위**:
   1. 추적 중인 평형과 전용면적이 일치(`matched_area_type`)하면 당주 `data/weekly/YYYY-Www.csv`의 동일 층군 최저 호가를 자동 사용 (`동일조건`)
   2. 비추적 평형이면 Npay 부동산에서 해당 전용면적(없으면 가장 가까운 유사 평형 → `유사조건`)·동일 층군의 동기간 최저 호가를 직접 조회해 `comp_asking_price`·`comp_date`·`comp_asking_note`에 기록
@@ -119,6 +123,6 @@
 | :--- | :--- | :--- |
 | `data/auctions/cases.csv` | 사건 마스터 (표시 항목 + 질의용 상세 정보) | `complex_id`, `court`, `dept`, `case_no`, `case_type`, `receipt_date`, `claim_amount`, `dividend_deadline`, `stage`, `dong_ho`, `exclusive_m2`, `land_right_m2`, `floor_band`, `appraisal_price`, `min_bid_price`, `min_bid_rate`, `next_min_bid_price`, `fail_count`, `status`, `auction_date`, `comp_date`, `comp_match_type`, `comp_asking_price`, `comp_asking_note`, `occupancy_status`, `special_rights`, `case_detail_summary`, `winning_price`, `winning_rate` |
 | `data/auctions/events.csv` | 사건 상태 변화 타임라인 (신규·유찰·변경·낙찰 append-only) | `date`, `week`, `case_no`, `complex_id`, `status`, `fail_count`, `min_bid_price`, `comp_asking_price`, `winning_price`, `note` |
-| `data/auctions/snapshots/YYYY-Www.csv` | 주차별 × 단지별 경매 추이 스냅샷 | `week`, `complex_id`, `active_count`, `pending_count`, `new_count`, `failed_count`, `min_bid_low/high`, `avg_min_bid_rate`, `best_discount_amount/pct`, `avg_discount_pct`, `sold_count`, `avg_winning_rate` |
+| `data/auctions/snapshots/YYYY-Www.csv` | 주차별 × 단지별 경매 추이·변화량 스냅샷 | `week`, `complex_id`, `window_scope`, `active_count`, `pending_count`, `delta_active`, `delta_pending`, `week_new_cases`, `week_failed_events`, `week_sold_events`, `avg_min_bid_rate`, `best_discount_amount/pct`, `avg_discount_pct` |
 
 > **상세 질의 시 실시간 법원 조회**: CSV에 기록된 요약 외에 매각물건명세서·현황조사서·감정평가서 세부 내용 등 추가 확인이 필요하면 에이전트가 `courtauction.go.kr`에 직접 접속해 조회·답변합니다.

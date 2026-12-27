@@ -1,8 +1,8 @@
-date,week,complex_id,active_count,pending_count,new_count,failed_count,appraisal_low,appraisal_high,min_bid_low,min_bid_high,avg_min_bid_rate,best_discount_amount,best_discount_pct,avg_discount_pct,sold_count,avg_winning_rate
-2026-12-27,2026-W52,sanseong_forestia,0,0,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,sanseong_harriston,0,0,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,bundang_sangnok_life,0,0,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,bundang_hansol_6,0,0,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,bundang_sangnok_woosung,0,0,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,songpa_helio_city,0,1,0,0,,,,,,,,,,0,
-2026-12-27,2026-W52,jamsil_parkrio,1,2,1,0,140000,140000,140000,140000,100.0,-5000,-3.4,-3.4,0,
+date,week,complex_id,window_scope,active_count,pending_count,delta_active,delta_pending,new_count,failed_count,week_new_cases,week_failed_events,week_sold_events,week_withdrawn_events,appraisal_low,appraisal_high,min_bid_low,min_bid_high,avg_min_bid_rate,best_discount_amount,best_discount_pct,avg_discount_pct,sold_count,avg_winning_rate
+2026-12-27,2026-W52,sanseong_forestia,초기 3개월 기준,0,0,,,0,0,0,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,sanseong_harriston,초기 3개월 기준,0,0,,,0,0,0,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_sangnok_life,초기 3개월 기준,0,0,,,0,0,0,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_hansol_6,초기 3개월 기준,0,0,,,0,0,0,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,bundang_sangnok_woosung,초기 3개월 기준,0,0,,,0,0,0,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,songpa_helio_city,초기 3개월 기준,0,1,,,0,0,1,0,0,0,,,,,,,,,,0,
+2026-12-27,2026-W52,jamsil_parkrio,초기 3개월 기준,1,2,,,1,0,3,0,0,0,140000,140000,140000,140000,100.0,-5000,-3.4,-3.4,0,

@@ -142,6 +142,16 @@ def delta_badge(curr: int | None, prev: int | None) -> str:
     return '<span class="delta-flat">보합</span>'
 
 
+def count_delta_badge(delta: int | None) -> str:
+    if delta is None:
+        return ""
+    if delta > 0:
+        return f' <span class="delta-up">+{delta}</span>'
+    if delta < 0:
+        return f' <span class="delta-down">{delta}</span>'
+    return ' <span class="delta-flat">(0)</span>'
+
+
 def calc_discount(price: int | None, comp_price: int | None) -> tuple[int | None, float | None]:
     """Return (diff_manwon, pct) comparing auction price vs comparable asking price."""
     if price is None or comp_price is None or comp_price <= 0:
@@ -345,8 +355,14 @@ def load_auction_snapshots() -> tuple[list[str], dict[str, list[dict[str, Any]]]
     int_cols = [
         "active_count",
         "pending_count",
+        "delta_active",
+        "delta_pending",
         "new_count",
         "failed_count",
+        "week_new_cases",
+        "week_failed_events",
+        "week_sold_events",
+        "week_withdrawn_events",
         "appraisal_low",
         "appraisal_high",
         "min_bid_low",
@@ -517,7 +533,7 @@ def build_overview(
     lines: list[str] = [
         "# 전체 시세 요약",
         "",
-        f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 현황 보기 ({auction_link_label})](auctions/index.md)",
+        f"최신 기준 주차: **`{latest_week}`** ({latest_date}) · [이번 주 주간 요약본 보기](weekly/{latest_week}.md) · [경매 추이 보기 ({auction_link_label})](auctions/index.md)",
         "",
         "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.",
         "",
@@ -973,7 +989,7 @@ def build_weekly_report(
         lines.extend([
             "## 3. 이번 주 경매 요약",
             "",
-            f"진행 경매 **{len(w_active)}건** · 감정평가 진행대기 **{len(w_pending)}건** · [전체 경매 대시보드 보기](../auctions/index.md)",
+            f"진행 경매 **{len(w_active)}건** · 감정평가 진행대기 **{len(w_pending)}건** · [경매 추이 전체 보기](../auctions/index.md)",
             "",
         ])
         if w_active:
@@ -1087,25 +1103,241 @@ def build_auctions_page(
         best_kpi_val = "-"
         best_kpi_sub = "진행 물건 없음"
 
+    latest_week_snap = snap_weeks[-1] if snap_weeks else "-"
+    latest_snaps = snaps_by_week.get(latest_week_snap, []) if snap_weeks else []
+    latest_snap_by_c = {s["complex_id"]: s for s in latest_snaps}
+    tot_wk_new = sum((s.get("week_new_cases") or 0) for s in latest_snaps)
+    tot_wk_fail = sum((s.get("week_failed_events") or 0) for s in latest_snaps)
+    tot_wk_sold = sum((s.get("week_sold_events") or 0) for s in latest_snaps)
+    latest_scopes = {s.get("window_scope") for s in latest_snaps if s.get("window_scope")}
+    latest_scope_label = " · ".join(sorted(latest_scopes)) if latest_scopes else "주간 1주 변화"
+
     lines: list[str] = [
-        "# 경매 현황 및 추이",
+        "# 경매 추이",
         "",
-        f"최신 조사 기준일: **`{latest_date}`** ({snap_weeks[-1] if snap_weeks else '-'}) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
+        f"최신 기준 주차: **`{latest_week_snap}`** ({latest_date} · `{latest_scope_label}`) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) ({' · '.join(courts) if courts else '-'})",
         "",
-        "> **동기간 동일/유사 조건 호가 대비 괴리 & 유찰 횟수**: 경매 최저매각가와 **동기간의 같은 단지 · 동일(또는 유사) 전용면적 · 동일 층군(저층 1~3층 vs 일반 4층+)** Npay 최저 호가를 비교합니다. 아직 유찰되지 않아 호가보다 비싸거나 할인폭이 작은 물건도 **유찰 횟수(`유찰 0회` 등)**를 함께 표시해 바로 판단할 수 있습니다. 호가 대비 **-10% 이상 할인**은 초록 배지(접근 검토 구간), **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.",
+        "> **조사 범위 · 주간 변화량 트래킹 기준**: **`2026-W52`**는 최초 기준선으로 **최근 3개월치** 경매(진행·감정평가 진행대기·매각결과)를 포함하며, **이후 매주 정기 조사는 직전 1주치 변화량(신규·유찰·낙찰·취하)**을 누적 트래킹합니다. **신규 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.",
+        ">",
+        "> **동기간 동일/유사 조건 호가 대비 괴리 & 유찰 횟수**: 경매 최저매각가와 동기간의 같은 단지·동일(또는 유사) 전용면적·동일 층군 Npay 최저 호가를 비교하며, **유찰 횟수(`유찰 0회` 등)**를 함께 표시합니다. 호가 대비 **-10% 이상 할인**은 초록 배지(접근 검토 구간), **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.",
         "",
         '<div class="kpi-grid kpi-grid-4">',
         f'  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">{len(active_cases)}건 / 대기 {len(pending_cases)}건</div><div class="kpi-sub">신건 {new_cnt} · 유찰 {failed_cnt} · 감정중 {len(pending_cases)}</div></div>',
-        f'  <div class="kpi-card"><div class="kpi-label">경매 발생 단지</div><div class="kpi-value">{len(any_auction_complex_ids)} / {len(complexes)}개</div><div class="kpi-sub">진행 {len(active_complex_ids)} · 대기 포함 {len(any_auction_complex_ids)}개</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">당기 변화 ({latest_week_snap})</div><div class="kpi-value">신규 {tot_wk_new} · 유찰 {tot_wk_fail} · 낙찰 {tot_wk_sold}</div><div class="kpi-sub">{latest_scope_label} · 관련 {len(any_auction_complex_ids)}/{len(complexes)}개 단지</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value">{best_kpi_val}</div><div class="kpi-sub">{best_kpi_sub}</div></div>',
         f'  <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">{avg_rate_txt}</div><div class="kpi-sub">{avg_disc_sub}</div></div>',
         "</div>",
         "",
-        "## 1. 단지별 경매 종합 현황 (컬럼 클릭 시 정렬)",
+        "## 1. 주차별 경매 추이 (전체 · 권역별)",
         "",
-        "| 권역 | 단지명 | 관할법원 | 진행 | 대기(감정중) | 신건 / 유찰 | 최저매각가 범위 | 동기간 호가 대비 괴리 (유찰) | 평균 최저가율 | 빠른 매각기일 | 최근 낙찰 |",
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
+
+    if not snap_weeks:
+        lines.extend(["아직 누적된 경매 스냅샷이 없습니다.", ""])
+    else:
+        regions: list[str] = []
+        for c in complexes:
+            if c["region"] not in regions:
+                regions.append(c["region"])
+
+        trend_datasets: list[dict[str, Any]] = []
+        max_total_count = 0
+        weekly_summary_rows: list[dict[str, Any]] = []
+
+        for idx, region in enumerate(regions):
+            color = region_color(region, idx)
+            reg_series: list[int] = []
+            for w in snap_weeks:
+                cnt = sum(
+                    (s.get("active_count") or 0) + (s.get("pending_count") or 0)
+                    for s in snaps_by_week[w]
+                    if complex_map.get(s["complex_id"], {}).get("region") == region
+                )
+                reg_series.append(cnt)
+            trend_datasets.append(
+                {
+                    "type": "bar",
+                    "label": f"{region} 경매(진행+대기)",
+                    "data": reg_series,
+                    "backgroundColor": color,
+                    "stack": "active_counts",
+                    "maxBarThickness": 42,
+                    "yAxisID": "y",
+                    "order": 2,
+                }
+            )
+
+        avg_min_rate_series: list[float | None] = []
+        avg_vs_comp_ratio_series: list[float | None] = []
+        prev_tot_active: int | None = None
+        prev_tot_pending: int | None = None
+
+        for w in snap_weeks:
+            w_snaps = snaps_by_week[w]
+            w_date = w_snaps[0].get("date") if w_snaps else "-"
+            scopes = sorted({s.get("window_scope") for s in w_snaps if s.get("window_scope")})
+            w_scope = " · ".join(scopes) if scopes else "주간 1주 변화"
+            tot_active = sum((s.get("active_count") or 0) for s in w_snaps)
+            tot_pending = sum((s.get("pending_count") or 0) for s in w_snaps)
+            tot_new = sum((s.get("new_count") or 0) for s in w_snaps)
+            tot_failed = sum((s.get("failed_count") or 0) for s in w_snaps)
+            wk_new = sum((s.get("week_new_cases") or 0) for s in w_snaps)
+            wk_fail = sum((s.get("week_failed_events") or 0) for s in w_snaps)
+            wk_sold = sum((s.get("week_sold_events") or 0) for s in w_snaps)
+            d_act = None if prev_tot_active is None else (tot_active - prev_tot_active)
+            d_pend = None if prev_tot_pending is None else (tot_pending - prev_tot_pending)
+            prev_tot_active = tot_active
+            prev_tot_pending = tot_pending
+
+            max_total_count = max(max_total_count, tot_active + tot_pending)
+
+            rate_w_sum = sum(
+                s["avg_min_bid_rate"] * (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
+            )
+            rate_w_den = sum(
+                (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
+            )
+            w_avg_rate = round(rate_w_sum / rate_w_den, 1) if rate_w_den > 0 else None
+
+            disc_w_sum = sum(
+                s["avg_discount_pct"] * (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
+            )
+            disc_w_den = sum(
+                (s.get("active_count") or 0)
+                for s in w_snaps
+                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
+            )
+            w_avg_disc = round(disc_w_sum / disc_w_den, 1) if disc_w_den > 0 else None
+            w_vs_comp_ratio = round(100.0 + w_avg_disc, 1) if w_avg_disc is not None else None
+
+            best_disc_rows = [s for s in w_snaps if s.get("best_discount_pct") is not None]
+            best_row = min(best_disc_rows, key=lambda s: s["best_discount_pct"]) if best_disc_rows else None
+
+            avg_min_rate_series.append(w_avg_rate)
+            avg_vs_comp_ratio_series.append(w_vs_comp_ratio)
+            weekly_summary_rows.append(
+                {
+                    "week": w,
+                    "date": w_date,
+                    "scope": w_scope,
+                    "tot_active": tot_active,
+                    "tot_pending": tot_pending,
+                    "d_act": d_act,
+                    "d_pend": d_pend,
+                    "tot_new": tot_new,
+                    "tot_failed": tot_failed,
+                    "wk_new": wk_new,
+                    "wk_fail": wk_fail,
+                    "wk_sold": wk_sold,
+                    "avg_rate": w_avg_rate,
+                    "avg_disc": w_avg_disc,
+                    "best_amt": best_row.get("best_discount_amount") if best_row else None,
+                    "best_pct": best_row.get("best_discount_pct") if best_row else None,
+                }
+            )
+
+        trend_datasets.extend(
+            [
+                {
+                    "type": "line",
+                    "label": "감정가 대비 평균 최저가율 (%)",
+                    "data": avg_min_rate_series,
+                    "borderColor": "#d97706",
+                    "backgroundColor": "#d97706",
+                    "borderWidth": 2,
+                    "borderDash": [6, 4],
+                    "tension": 0.2,
+                    "pointRadius": 5,
+                    "spanGaps": True,
+                    "yAxisID": "y1",
+                    "order": 1,
+                },
+                {
+                    "type": "line",
+                    "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)",
+                    "data": avg_vs_comp_ratio_series,
+                    "borderColor": "#059669",
+                    "backgroundColor": "#059669",
+                    "borderWidth": 2.5,
+                    "tension": 0.2,
+                    "pointRadius": 5,
+                    "spanGaps": True,
+                    "yAxisID": "y1",
+                    "order": 1,
+                },
+            ]
+        )
+
+        trend_cfg = {
+            "type": "bar",
+            "data": {"labels": snap_weeks, "datasets": trend_datasets},
+            "options": {
+                "plugins": {
+                    "title": {
+                        "display": True,
+                        "text": "주차별 권역 경매 건수(진행+대기) 및 가격 수준 추이",
+                    }
+                },
+                "scales": {
+                    "x": {"stacked": True},
+                    "y": {
+                        "stacked": True,
+                        "beginAtZero": True,
+                        "suggestedMax": max(5, max_total_count * 2),
+                        "position": "left",
+                        "ticks": {"stepSize": 1},
+                        "title": {"display": True, "text": "경매 건수 (건)"},
+                    },
+                    "y1": {
+                        "beginAtZero": False,
+                        "suggestedMin": 60,
+                        "suggestedMax": 110,
+                        "position": "right",
+                        "grid": {"drawOnChartArea": False},
+                        "title": {"display": True, "text": "비율 (%)"},
+                    },
+                },
+            },
+        }
+        lines.extend([
+            chart_block("auctions-weekly-trend", trend_cfg),
+            "| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for wr in reversed(weekly_summary_rows):
+            rate_str = f"{wr['avg_rate']:.1f}%" if wr["avg_rate"] is not None else "-"
+            avg_disc_str = f"{wr['avg_disc']:+.1f}%" if wr["avg_disc"] is not None else "-"
+            if wr["best_amt"] is not None and wr["best_pct"] is not None:
+                cls = "discount-strong" if wr["best_pct"] <= -10 else ("discount-mild" if wr["best_pct"] < 0 else "discount-premium")
+                arrow = "▼" if wr["best_amt"] < 0 else "▲"
+                best_str = f'<span class="{cls}">{arrow} {fmt_delta_amount(wr["best_amt"])} ({wr["best_pct"]:+.1f}%)</span>'
+            else:
+                best_str = "-"
+            lines.append(
+                f"| `{wr['week']}` "
+                f"| {wr['date']} "
+                f"| {wr['scope']} "
+                f"| **{wr['tot_active']}건**{count_delta_badge(wr['d_act'])} "
+                f"| {wr['tot_pending']}건{count_delta_badge(wr['d_pend'])} "
+                f"| +{wr['wk_new']} / 유찰 {wr['wk_fail']} / 낙찰 {wr['wk_sold']} "
+                f"| {rate_str} "
+                f"| {avg_disc_str} "
+                f"| {best_str} |"
+            )
+        lines.append("")
+
+    lines.extend([
+        "## 2. 단지별 경매 추이 및 종합 현황 (컬럼 클릭 시 정렬)",
+        "",
+        "| 권역 | 단지명 | 관할법원 | 진행 (전주 대비) | 대기 (전주 대비) | 신건 / 유찰 | 최저매각가 범위 | 동기간 호가 대비 괴리 (유찰) | 평균 최저가율 | 빠른 매각기일 | 최근 낙찰 |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ])
 
     active_by_c: dict[str, list[dict[str, Any]]] = defaultdict(list)
     pending_by_c: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -1162,7 +1394,13 @@ def build_auctions_page(
             rate_str = "-"
             next_date = "-"
 
-        pend_cell = f'<span class="auction-status auction-status--pending">{len(c_pend)}건</span>' if c_pend else "0건"
+        c_snap = latest_snap_by_c.get(cid, {})
+        d_act_c = c_snap.get("delta_active")
+        d_pend_c = c_snap.get("delta_pending")
+        cnt_cell = (f"**{len(c_act)}건**" if c_act else "0건") + count_delta_badge(d_act_c)
+        pend_cell = (
+            f'<span class="auction-status auction-status--pending">{len(c_pend)}건</span>' if c_pend else "0건"
+        ) + count_delta_badge(d_pend_c)
 
         if c_sold:
             ls = c_sold[0]
@@ -1188,7 +1426,7 @@ def build_auctions_page(
 
     lines.extend([
         "",
-        "## 2. 진행·예정 경매 물건 상세 (동기간 동일/유사조건 호가 비교)",
+        "## 3. 진행 · 진행대기 경매 물건 상세 (동기간 동일/유사조건 호가 비교)",
         "",
     ])
 
@@ -1332,198 +1570,6 @@ def build_auctions_page(
             c = complex_map.get(pc["complex_id"])
             c_name = c["name"] if c else pc["complex_id"]
             lines.append(render_case_detail_card(pc, c_name, latest_weekly_map))
-
-    # Section 3: Weekly Auction Trends from snapshots
-    lines.extend([
-        "## 3. 주차별 경매 추이",
-        "",
-    ])
-    if not snap_weeks:
-        lines.extend(["아직 누적된 경매 스냅샷이 없습니다.", ""])
-    else:
-        regions: list[str] = []
-        for c in complexes:
-            if c["region"] not in regions:
-                regions.append(c["region"])
-
-        trend_datasets: list[dict[str, Any]] = []
-        max_total_active = 0
-        weekly_summary_rows: list[dict[str, Any]] = []
-
-        for idx, region in enumerate(regions):
-            color = region_color(region, idx)
-            reg_series: list[int] = []
-            for w in snap_weeks:
-                cnt = sum(
-                    (s.get("active_count") or 0)
-                    for s in snaps_by_week[w]
-                    if complex_map.get(s["complex_id"], {}).get("region") == region
-                )
-                reg_series.append(cnt)
-            trend_datasets.append(
-                {
-                    "type": "bar",
-                    "label": f"{region} 진행 건수",
-                    "data": reg_series,
-                    "backgroundColor": color,
-                    "stack": "active_counts",
-                    "maxBarThickness": 42,
-                    "yAxisID": "y",
-                    "order": 2,
-                }
-            )
-
-        avg_min_rate_series: list[float | None] = []
-        avg_vs_comp_ratio_series: list[float | None] = []
-
-        for w in snap_weeks:
-            w_snaps = snaps_by_week[w]
-            w_date = w_snaps[0].get("date") if w_snaps else "-"
-            tot_active = sum((s.get("active_count") or 0) for s in w_snaps)
-            tot_pending = sum((s.get("pending_count") or 0) for s in w_snaps)
-            tot_new = sum((s.get("new_count") or 0) for s in w_snaps)
-            tot_failed = sum((s.get("failed_count") or 0) for s in w_snaps)
-            tot_sold = sum((s.get("sold_count") or 0) for s in w_snaps)
-            active_c_cnt = sum(1 for s in w_snaps if (s.get("active_count") or 0) > 0 or (s.get("pending_count") or 0) > 0)
-            max_total_active = max(max_total_active, tot_active)
-
-            rate_w_sum = sum(
-                s["avg_min_bid_rate"] * (s.get("active_count") or 0)
-                for s in w_snaps
-                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
-            )
-            rate_w_den = sum(
-                (s.get("active_count") or 0)
-                for s in w_snaps
-                if s.get("avg_min_bid_rate") is not None and (s.get("active_count") or 0) > 0
-            )
-            w_avg_rate = round(rate_w_sum / rate_w_den, 1) if rate_w_den > 0 else None
-
-            disc_w_sum = sum(
-                s["avg_discount_pct"] * (s.get("active_count") or 0)
-                for s in w_snaps
-                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
-            )
-            disc_w_den = sum(
-                (s.get("active_count") or 0)
-                for s in w_snaps
-                if s.get("avg_discount_pct") is not None and (s.get("active_count") or 0) > 0
-            )
-            w_avg_disc = round(disc_w_sum / disc_w_den, 1) if disc_w_den > 0 else None
-            w_vs_comp_ratio = round(100.0 + w_avg_disc, 1) if w_avg_disc is not None else None
-
-            best_disc_rows = [s for s in w_snaps if s.get("best_discount_pct") is not None]
-            best_row = min(best_disc_rows, key=lambda s: s["best_discount_pct"]) if best_disc_rows else None
-
-            avg_min_rate_series.append(w_avg_rate)
-            avg_vs_comp_ratio_series.append(w_vs_comp_ratio)
-            weekly_summary_rows.append(
-                {
-                    "week": w,
-                    "date": w_date,
-                    "tot_active": tot_active,
-                    "tot_pending": tot_pending,
-                    "tot_new": tot_new,
-                    "tot_failed": tot_failed,
-                    "active_c_cnt": active_c_cnt,
-                    "avg_rate": w_avg_rate,
-                    "avg_disc": w_avg_disc,
-                    "best_amt": best_row.get("best_discount_amount") if best_row else None,
-                    "best_pct": best_row.get("best_discount_pct") if best_row else None,
-                    "tot_sold": tot_sold,
-                }
-            )
-
-        trend_datasets.extend(
-            [
-                {
-                    "type": "line",
-                    "label": "감정가 대비 평균 최저가율 (%)",
-                    "data": avg_min_rate_series,
-                    "borderColor": "#d97706",
-                    "backgroundColor": "#d97706",
-                    "borderWidth": 2,
-                    "borderDash": [6, 4],
-                    "tension": 0.2,
-                    "pointRadius": 5,
-                    "spanGaps": True,
-                    "yAxisID": "y1",
-                    "order": 1,
-                },
-                {
-                    "type": "line",
-                    "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)",
-                    "data": avg_vs_comp_ratio_series,
-                    "borderColor": "#059669",
-                    "backgroundColor": "#059669",
-                    "borderWidth": 2.5,
-                    "tension": 0.2,
-                    "pointRadius": 5,
-                    "spanGaps": True,
-                    "yAxisID": "y1",
-                    "order": 1,
-                },
-            ]
-        )
-
-        trend_cfg = {
-            "type": "bar",
-            "data": {"labels": snap_weeks, "datasets": trend_datasets},
-            "options": {
-                "plugins": {
-                    "title": {
-                        "display": True,
-                        "text": "주차별 권역 경매 건수 및 가격 수준 추이",
-                    }
-                },
-                "scales": {
-                    "x": {"stacked": True},
-                    "y": {
-                        "stacked": True,
-                        "beginAtZero": True,
-                        "suggestedMax": max(5, max_total_active * 2),
-                        "position": "left",
-                        "ticks": {"stepSize": 1},
-                        "title": {"display": True, "text": "진행 경매 건수 (건)"},
-                    },
-                    "y1": {
-                        "beginAtZero": False,
-                        "suggestedMin": 60,
-                        "suggestedMax": 110,
-                        "position": "right",
-                        "grid": {"drawOnChartArea": False},
-                        "title": {"display": True, "text": "비율 (%)"},
-                    },
-                },
-            },
-        }
-        lines.extend([
-            chart_block("auctions-weekly-trend", trend_cfg),
-            "| 주차 | 조사일 | 진행 경매 | 대기(감정중) | 신건 / 유찰 | 관련 단지 수 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 | 당주 낙찰 |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-        ])
-        for wr in reversed(weekly_summary_rows):
-            rate_str = f"{wr['avg_rate']:.1f}%" if wr["avg_rate"] is not None else "-"
-            avg_disc_str = f"{wr['avg_disc']:+.1f}%" if wr["avg_disc"] is not None else "-"
-            if wr["best_amt"] is not None and wr["best_pct"] is not None:
-                cls = "discount-strong" if wr["best_pct"] <= -10 else ("discount-mild" if wr["best_pct"] < 0 else "discount-premium")
-                arrow = "▼" if wr["best_amt"] < 0 else "▲"
-                best_str = f'<span class="{cls}">{arrow} {fmt_delta_amount(wr["best_amt"])} ({wr["best_pct"]:+.1f}%)</span>'
-            else:
-                best_str = "-"
-            lines.append(
-                f"| `{wr['week']}` "
-                f"| {wr['date']} "
-                f"| **{wr['tot_active']}건** "
-                f"| {wr['tot_pending']}건 "
-                f"| {wr['tot_new']} / {wr['tot_failed']} "
-                f"| {wr['active_c_cnt']}개 "
-                f"| {rate_str} "
-                f"| {avg_disc_str} "
-                f"| {best_str} "
-                f"| {wr['tot_sold']}건 |"
-            )
-        lines.append("")
 
     # Section 4: Recent Sold (Winning) Results
     lines.extend([
@@ -1938,7 +1984,7 @@ def build_complex_page(
 
     if not c_active and not c_pending and not c_sold and not has_snap_activity:
         lines.extend([
-            f"관할법원: **{court_label}** · 현재 진행·진행대기 중이거나 최근 기록된 경매 물건이 없습니다. ([전체 경매 현황 보기](../auctions/index.md))",
+            f"관할법원: **{court_label}** · 현재 진행·진행대기 중이거나 최근 기록된 경매 물건이 없습니다. ([전체 경매 추이 보기](../auctions/index.md))",
             "",
         ])
     else:
@@ -1956,7 +2002,7 @@ def build_complex_page(
                 c_best = (pct, a.get("min_bid_price"), cp, f"전용 {excl} · 유찰 {fc}회")
 
         lines.extend([
-            f"관할법원: **{court_label}** · 전 평형 기준 집계 · [전체 경매 현황 보기](../auctions/index.md)",
+            f"관할법원: **{court_label}** · 전 평형 기준 집계 · [전체 경매 추이 보기](../auctions/index.md)",
             "",
             '<div class="kpi-grid">',
             f'  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">{len(c_active)}건 / 대기 {len(c_pending)}건</div><div class="kpi-sub">신건 {c_new} · 유찰 {c_fail} · 감정중 {len(c_pending)}</div></div>',
@@ -2121,7 +2167,35 @@ def build_complex_page(
                 "### 주차별 경매 추이",
                 "",
                 chart_block(f"auction-complex-{c['id']}", c_auc_cfg),
+                "| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
             ])
+            for sw, s in reversed(complex_snaps):
+                lo, hi = s.get("min_bid_low"), s.get("min_bid_high")
+                if lo is not None and hi is not None:
+                    mb_range = fmt_eok_compact(lo) if lo == hi else f"{fmt_eok_compact(lo)} ~ {fmt_eok_compact(hi)}"
+                else:
+                    mb_range = "-"
+                b_amt, b_pct = s.get("best_discount_amount"), s.get("best_discount_pct")
+                if b_amt is not None and b_pct is not None:
+                    cls = "discount-strong" if b_pct <= -10 else ("discount-mild" if b_pct < 0 else "discount-premium")
+                    arrow = "▼" if b_amt < 0 else "▲"
+                    b_str = f'<span class="{cls}">{arrow} {fmt_delta_amount(b_amt)} ({b_pct:+.1f}%)</span>'
+                else:
+                    b_str = "-"
+                r_str = f"{s['avg_min_bid_rate']:.1f}%" if s.get("avg_min_bid_rate") is not None else "-"
+                lines.append(
+                    f"| `{sw}` "
+                    f"| {s.get('date') or '-'} "
+                    f"| {s.get('window_scope') or '주간 1주 변화'} "
+                    f"| **{s.get('active_count') or 0}건**{count_delta_badge(s.get('delta_active'))} "
+                    f"| {s.get('pending_count') or 0}건{count_delta_badge(s.get('delta_pending'))} "
+                    f"| +{s.get('week_new_cases') or 0} / 유찰 {s.get('week_failed_events') or 0} / 낙찰 {s.get('week_sold_events') or 0} "
+                    f"| {mb_range} "
+                    f"| {b_str} "
+                    f"| {r_str} |"
+                )
+            lines.append("")
 
         if complex_events:
             lines.extend([
@@ -2191,7 +2265,7 @@ def update_mkdocs_nav(complexes: list[dict[str, Any]], weeks: list[str]) -> None
     for w in reversed(weeks):
         nav_lines.append(f"      - {w}: weekly/{w}.md")
 
-    nav_lines.append("  - 경매 현황: auctions/index.md")
+    nav_lines.append("  - 경매 추이: auctions/index.md")
     nav_lines.append("  - 단지별 추이:")
     by_region: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for c in complexes:

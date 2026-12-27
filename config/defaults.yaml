@@ -42,3 +42,9 @@ reporting:
   highlight_price_changes: true    # 전주 대비 가격 변동 항목 하이라이트
   weekly_summary_highlight: true   # 주간 요약본에 가격 변동 단지 별도 정리
   show_only_key_metrics: true      # 핵심 지표만 리포트 노출, 자잘한 매물 상세는 data/ 보관
+
+auctions:
+  initial_baseline_week: "2026-W52"
+  initial_lookback_months: 3       # 최초 기준 주차(2026-W52): 최근 3개월치 경매 진행·대기·낙찰 일괄 반영
+  weekly_lookback_days: 7          # 이후 매주 정기 조사: 직전 1주치 변화량(신규·유찰·낙찰·취하) 트래킹
+  onboarding_lookback_months: 1    # 새 단지 추가 시: 직전 1개월치 경매 이력 초기 수집 후 주간 트래킹 합류

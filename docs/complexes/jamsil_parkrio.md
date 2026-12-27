@@ -50,7 +50,7 @@
 
 ## 경매 추이 및 현황 { #auctions }
 
-관할법원: **서울동부지방법원** · 전 평형 기준 집계 · [전체 경매 현황 보기](../auctions/index.md)
+관할법원: **서울동부지방법원** · 전 평형 기준 집계 · [전체 경매 추이 보기](../auctions/index.md)
 
 <div class="kpi-grid">
   <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">1건 / 대기 2건</div><div class="kpi-sub">신건 1 · 유찰 0 · 감정중 2</div></div>
@@ -124,6 +124,10 @@
 <script type="application/json" class="bundang-chart-config" data-target="auction-complex-jamsil_parkrio">
 {"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [1], "backgroundColor": "rgba(15, 118, 110, 0.45)", "borderColor": "rgba(15, 118, 110, 0.8)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "진행대기·감정중 건수 (건)", "data": [2], "backgroundColor": "rgba(124, 58, 237, 0.30)", "borderColor": "rgba(124, 58, 237, 0.7)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "파크리오 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 6, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
 </script>
+
+| 주차 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2026-W52` | 2026-12-27 | 초기 3개월 기준 | **1건** | 2건 | +3 / 유찰 0 / 낙찰 0 | 14.00억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 100.0% |
 
 ### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
 
