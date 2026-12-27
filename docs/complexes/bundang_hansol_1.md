@@ -16,8 +16,8 @@
 ## 49㎡(19평) 추이 (64.18㎡ / 전용 49.35㎡ / 232세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">13억 9,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">13억 9,000</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 9,311만/평</div><div class="listing-meta"><span class="listing-loc" title="급매, 특올수리, 즉시입주(입주일 조정가능)">112동 5/14층</span> <span class="listing-badge listing-badge--livein">실입주</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">13억</div><div class="kpi-sub"><span class="delta-flat">-</span></div><div class="listing-meta"><span class="listing-loc" title="저층(3층), 세안고">112동 3/14층</span> <span class="listing-badge listing-badge--tenant" title="세안고 (2028-06 입주가능)">세안고</span> <span class="listing-badge listing-badge--movein" title="2028-06 초순 (17개월+)">입주 28.06+</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">-</div><div class="kpi-sub">부동산원 전세가율 약 32.9%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">14억 2,500</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">13억 9,000</div><div class="kpi-sub">2026-12-05 · 5층 (매매)</div></div>
@@ -35,6 +35,23 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 13.90억 | <span class="delta-flat">-</span> | 13.00억 | 14.25억 | 13.90억 (26-12-05) | 17건 | 매매 17건(3층 저층 세안고 13억 / 일반 13.9억~15.6억), 전세 0건 |
 
+#### 최근 6개월 국토부 실거래 내역 (총 9건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 1건 · <code>26-11</code> 3건 · <code>26-10</code> 2건 · <code>26-08</code> 1건 · <code>26-07</code> 2건</span><span><strong>거래가 범위</strong>: 최저 <strong>11.00억</strong> ~ 최고 <strong>14.83억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-12-05 | **13.90억** (13억 9,000) | <span class="delta-flat">0.0%</span> | 49.35㎡ | 5층 | 중개거래 |
+| 2026-11-21 | **14.50억** (14억 5,000) | <span class="discount-mild" title="호가 13.90억 vs 최근 실거래 14.50억 (-6,000만)">▼ -4.1%</span> | 49.35㎡ | 9층 | 중개거래 |
+| 2026-11-21 | **13.90억** (13억 9,000) | <span class="delta-flat">0.0%</span> | 49.35㎡ | 6층 | 중개거래 |
+| 2026-11-16 | **14.83억** (14억 8,300) | <span class="discount-strong" title="호가 13.90억 vs 최근 실거래 14.83억 (-9,300만)">▼ -6.3%</span> | 49.35㎡ | 3층 | 중개거래 |
+| 2026-10-30 | **14.65억** (14억 6,500) | <span class="discount-strong" title="호가 13.90억 vs 최근 실거래 14.65억 (-7,500만)">▼ -5.1%</span> | 49.35㎡ | 2층 | 중개거래 |
+| 2026-10-02 | **13.50억** (13억 5,000) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 13.50억 (+4,000만)">▲ +3.0%</span> | 49.35㎡ | 2층 | 중개거래 |
+| 2026-08-10 | **11.00억** (11억) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 11.00억 (+2억 9,000)">▲ +26.4%</span> | 49.35㎡ | 1층 | 중개거래 |
+| 2026-07-22 | **13.30억** (13억 3,000) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 13.30억 (+6,000만)">▲ +4.5%</span> | 49.35㎡ | 14층 | 중개거래 |
+
+*(총 9건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
+
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-bundang_hansol_1-4919"></canvas></div>
@@ -46,7 +63,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | - | <span class="delta-flat">-</span> | - | 4.60억 | - | 0건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 경매 추이 및 현황 { #auctions }
 

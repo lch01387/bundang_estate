@@ -55,14 +55,15 @@ python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www
 ## 2. 검증 · 리포트 생성 · 로컬 확인
 
 ```bash
-# 1) CSV 스키마·단위 오타·급등락 이상치 검증
-python3 scripts/validate_data.py
+# 1) CSV 스키마·단위 오타·좌표·경매 무결성·급등락 이상치 검증
+.venv/bin/python scripts/validate_data.py
 
-# 2) 전체 요약, 주간 요약본, 단지별 페이지, Chart.js 차트, mkdocs.yml nav 재생성
-python3 scripts/build_docs.py
+# 2) 전체 요약, 전체 지도, 주간 시세, 주간 경매, 단지별 페이지, 차트, mkdocs.yml nav 재생성
+.venv/bin/python scripts/build_docs.py
 
-# 3) 로컬 미리보기 (선택)
-mkdocs serve
+# 3) strict 빌드 검증 및 로컬 미리보기 (선택)
+.venv/bin/mkdocs build --strict
+.venv/bin/mkdocs serve
 ```
 
 ---
@@ -71,7 +72,7 @@ mkdocs serve
 
 ```bash
 git add config/ data/ notes/ docs/ mkdocs.yml
-git commit -m "data: update weekly prices (2026-W51)"
+git commit -m "data: update weekly prices & auctions (YYYY-Www)"
 git push origin main
 ```
 

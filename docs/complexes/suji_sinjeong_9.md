@@ -16,7 +16,7 @@
 ## 59A(26평) 추이 (87.55㎡ / 전용 59.39㎡ / 326세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">13억 1,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">13억 1,000</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 7,292만/평</div><div class="listing-meta"><span class="listing-loc" title="남서향, 계단식 3룸 (904동 6층 13.2억 탄천전망)">907동 11/20층</span></div></div>
   <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">5억 3,000</div><div class="kpi-sub">전세가율 약 40.5%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">12억 6,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
@@ -35,6 +35,23 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 13.10억 | <span class="delta-flat">-</span> | - | 12.60억 | 13.30억 (26-12-04) | 6건 | 87A㎡ 계단식 3룸 매매 6건(일반 13.1억~13.6억), 전세 3건(5.3억~5.5억) |
 
+#### 최근 6개월 국토부 실거래 내역 (총 11건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 1건 · <code>26-11</code> 2건 · <code>26-10</code> 4건 · <code>26-09</code> 2건 · <code>26-08</code> 1건 · <code>26-07</code> 1건</span><span><strong>거래가 범위</strong>: 최저 <strong>11.75억</strong> ~ 최고 <strong>13.30억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-12-04 | **13.30억** (13억 3,000) | <span class="discount-mild" title="호가 13.10억 vs 최근 실거래 13.30억 (-2,000만)">▼ -1.5%</span> | 59.39㎡ | 18층 | 중개거래 |
+| 2026-11-21 | **12.80억** (12억 8,000) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.80억 (+3,000만)">▲ +2.3%</span> | 59.39㎡ | 7층 | 중개거래 |
+| 2026-11-09 | **12.90억** (12억 9,000) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.90억 (+2,000만)">▲ +1.6%</span> | 59.39㎡ | 15층 | 중개거래 |
+| 2026-10-31 | **13.30억** (13억 3,000) | <span class="discount-mild" title="호가 13.10억 vs 최근 실거래 13.30억 (-2,000만)">▼ -1.5%</span> | 59.39㎡ | 12층 | 중개거래 |
+| 2026-10-31 | **12.90억** (12억 9,000) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.90억 (+2,000만)">▲ +1.6%</span> | 59.39㎡ | 8층 | 중개거래 |
+| 2026-10-17 | **12.30억** (12억 3,000) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.30억 (+8,000만)">▲ +6.5%</span> | 59.39㎡ | 4층 | 중개거래 |
+| 2026-10-15 | **12.75억** (12억 7,500) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.75억 (+3,500만)">▲ +2.7%</span> | 59.39㎡ | 11층 | 중개거래 |
+| 2026-09-07 | **12.50억** (12억 5,000) | <span class="discount-premium" title="호가 13.10억 vs 최근 실거래 12.50억 (+6,000만)">▲ +4.8%</span> | 59.39㎡ | 11층 | 중개거래 |
+
+*(총 11건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
+
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-suji_sinjeong_9-59A26"></canvas></div>
@@ -46,13 +63,13 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 5.30억 | <span class="delta-flat">-</span> | - | - | 40.5% | 3건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 49㎡(21평) 추이 (72.62㎡ / 전용 49.26㎡ / 428세대)
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">11억 1,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">10억 7,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">11억 1,000</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 7,449만/평</div><div class="listing-meta"><span class="listing-loc" title="로얄동라인, 최근화장실수리, 27년3월하순 입주">906동 4/18층</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">10억 7,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div><div class="listing-meta"><span class="listing-loc" title="저층(1층), 올수리, 27년5월2일 입주협의">906동 1/18층</span> <span class="listing-badge listing-badge--livein">실입주</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">-</div><div class="kpi-sub">부동산원 전세가율 약 38.9%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">11억 1,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">11억 6,500</div><div class="kpi-sub">2026-12-06 · 13층 (매매)</div></div>
@@ -70,6 +87,23 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 11.10억 | <span class="delta-flat">-</span> | 10.70억 | 11.10억 | 11.65억 (26-12-06) | 16건 | 72㎡ 복도식 매매 16건(1층 저층 10.7억 / 일반 11.1억~12억), 전세 3건 모두 저층(4.5억~) |
 
+#### 최근 6개월 국토부 실거래 내역 (총 18건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 2건 · <code>26-11</code> 1건 · <code>26-10</code> 3건 · <code>26-09</code> 4건 · <code>26-08</code> 3건 · <code>26-07</code> 5건</span><span><strong>거래가 범위</strong>: 최저 <strong>8.85억</strong> ~ 최고 <strong>11.65억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-12-06 | **11.65억** (11억 6,500) | <span class="discount-mild" title="호가 11.10억 vs 최근 실거래 11.65억 (-5,500만)">▼ -4.7%</span> | 49.26㎡ | 13층 | 중개거래 |
+| 2026-12-05 | **11.30억** (11억 3,000) | <span class="discount-mild" title="호가 11.10억 vs 최근 실거래 11.30억 (-2,000만)">▼ -1.8%</span> | 49.26㎡ | 12층 | 중개거래 |
+| 2026-11-11 | **10.90억** (10억 9,000) | <span class="discount-premium" title="호가 11.10억 vs 최근 실거래 10.90억 (+2,000만)">▲ +1.8%</span> | 49.26㎡ | 8층 | 중개거래 |
+| 2026-10-31 | **11.30억** (11억 3,000) | <span class="discount-mild" title="호가 11.10억 vs 최근 실거래 11.30억 (-2,000만)">▼ -1.8%</span> | 49.26㎡ | 17층 | 중개거래 |
+| 2026-10-23 | **11.30억** (11억 3,000) | <span class="discount-mild" title="호가 11.10억 vs 최근 실거래 11.30억 (-2,000만)">▼ -1.8%</span> | 49.26㎡ | 6층 | 중개거래 |
+| 2026-10-17 | **10.70억** (10억 7,000) | <span class="discount-premium" title="호가 11.10억 vs 최근 실거래 10.70억 (+4,000만)">▲ +3.7%</span> | 49.26㎡ | 11층 | 중개거래 |
+| 2026-09-29 | **11.30억** (11억 3,000) | <span class="discount-mild" title="호가 11.10억 vs 최근 실거래 11.30억 (-2,000만)">▼ -1.8%</span> | 49.26㎡ | 11층 | 중개거래 |
+| 2026-09-19 | **11.00억** (11억) | <span class="discount-premium" title="호가 11.10억 vs 최근 실거래 11.00억 (+1,000만)">▲ +0.9%</span> | 49.26㎡ | 16층 | 중개거래 |
+
+*(총 18건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
+
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-suji_sinjeong_9-4921"></canvas></div>
@@ -81,7 +115,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | - | <span class="delta-flat">-</span> | 4.50억 | 4.40억 | - | 3건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 경매 추이 및 현황 { #auctions }
 

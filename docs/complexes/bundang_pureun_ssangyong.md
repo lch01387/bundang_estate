@@ -16,7 +16,7 @@
 ## 59㎡(21평) 추이 (71.56㎡ / 전용 59.78㎡ / 360세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">14억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">14억</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 7,742만/평</div><div class="listing-meta"><span class="listing-loc" title="급매, 확장올수리, 정상입주(27년2월초~), 2차특별정비구역">316동 5/5층</span> <span class="listing-badge listing-badge--livein">실입주</span></div></div>
   <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">5억 5,000</div><div class="kpi-sub">전세가율 약 39.3%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
@@ -35,6 +35,17 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 14.00억 | <span class="delta-flat">-</span> | - | - | 15.30억 (26-11-02) | 34건 | 통합(벽산·신성·쌍용) 71.56㎡ 매매 34건(일반 14억~17억; 저층 15억~), 전세 11건(5.5억~6억); KB시세 미제공(부동산원 14.9억) |
 
+#### 최근 6개월 국토부 실거래 내역 (총 4건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-11</code> 1건 · <code>26-10</code> 1건 · <code>26-09</code> 1건 · <code>26-07</code> 1건</span><span><strong>거래가 범위</strong>: 최저 <strong>14.70억</strong> ~ 최고 <strong>15.75억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-11-02 | **15.30억** (15억 3,000) | <span class="discount-strong" title="호가 14.00억 vs 최근 실거래 15.30억 (-1억 3,000)">▼ -8.5%</span> | 59.78㎡ | 3층 | 중개거래 |
+| 2026-10-22 | **15.00억** (15억) | <span class="discount-strong" title="호가 14.00억 vs 최근 실거래 15.00억 (-1억)">▼ -6.7%</span> | 59.78㎡ | 5층 | 중개거래 |
+| 2026-09-02 | **15.75억** (15억 7,500) | <span class="discount-strong" title="호가 14.00억 vs 최근 실거래 15.75억 (-1억 7,500)">▼ -11.1%</span> | 59.78㎡ | 2층 | 중개거래 |
+| 2026-07-04 | **14.70억** (14억 7,000) | <span class="discount-mild" title="호가 14.00억 vs 최근 실거래 14.70억 (-7,000만)">▼ -4.8%</span> | 59.78㎡ | 4층 | 중개거래 |
+
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-bundang_pureun_ssangyong-5921"></canvas></div>
@@ -46,7 +57,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 5.50억 | <span class="delta-flat">-</span> | - | - | 39.3% | 11건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 경매 추이 및 현황 { #auctions }
 

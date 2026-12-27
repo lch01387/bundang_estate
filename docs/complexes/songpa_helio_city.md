@@ -16,7 +16,7 @@
 ## 59A(84㎡) 추이 (84.1㎡ / 전용 59.96㎡ / 746세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.26 (토))</div><div class="kpi-value">23억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">23억</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 12,681만/평</div><div class="listing-meta"><span class="listing-loc" title="남향, 판상형, 입주협의">503동 12/23층</span> <span class="listing-badge listing-badge--livein">실입주</span></div></div>
   <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">10억 4,000</div><div class="kpi-sub">전세가율 약 45.2%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">24억 7,500</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
@@ -28,25 +28,42 @@
 
 <div class="chart-box"><canvas id="sale-songpa_helio_city-59A84"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-songpa_helio_city-59A84">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [23.0], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [24.75], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [24.5], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [173], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "헬리오시티 59A(84㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 346, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [23.0], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [24.75], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [24.5], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [173], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "헬리오시티 59A(84㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 346, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 23.00억 | <span class="delta-flat">-</span> | - | 24.75억 | 24.50억 (26-12-08) | 173건 | - |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 23.00억 | <span class="delta-flat">-</span> | - | 24.75억 | 24.50억 (26-12-08) | 173건 | - |
+
+#### 최근 6개월 국토부 실거래 내역 (총 9건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 2건 · <code>26-11</code> 1건 · <code>26-10</code> 1건 · <code>26-09</code> 3건 · <code>26-07</code> 2건</span><span><strong>중개거래 범위</strong>: 최저 <strong>24.50억</strong> ~ 최고 <strong>27.00억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-12-08 | **24.50억** (24억 5,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 24.50억 (-1억 5,000)">▼ -6.1%</span> | 59.96㎡ | 3층 | 중개거래 |
+| 2026-12-07 | **24.80억** (24억 8,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 24.80억 (-1억 8,000)">▼ -7.3%</span> | 59.96㎡ | 3층 | 중개거래 |
+| 2026-11-14 | **25.50억** (25억 5,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 25.50억 (-2억 5,000)">▼ -9.8%</span> | 59.96㎡ | 21층 | 중개거래 |
+| 2026-10-26 | **25.90억** (25억 9,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 25.90억 (-2억 9,000)">▼ -11.2%</span> | 59.96㎡ | 9층 | 중개거래 |
+| 2026-09-30 | **26.00억** (26억) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.00억 (-3억)">▼ -11.5%</span> | 59.96㎡ | 12층 | 중개거래 |
+| 2026-09-29 | **27.00억** (27억) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 27.00억 (-4억)">▼ -14.8%</span> | 59.96㎡ | 3층 | 중개거래 |
+| 2026-09-06 | **26.90억** (26억 9,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.90억 (-3억 9,000)">▼ -14.5%</span> | 59.96㎡ | 17층 | 중개거래 |
+| 2026-07-23 | **19.30억** (19억 3,000) | <span class="discount-premium" title="호가 23.00억 vs 최근 실거래 19.30억 (+3억 7,000)">▲ +19.2%</span> | 59.96㎡ | 19층 | 직거래 |
+
+*(총 9건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
 
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-songpa_helio_city-59A84"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="jeonse-songpa_helio_city-59A84">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [10.4], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [11.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [83], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "헬리오시티 59A(84㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 166, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [10.4], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [11.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [83], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "헬리오시티 59A(84㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 166, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 10.40억 | <span class="delta-flat">-</span> | - | 11.00억 | 45.2% | 83건 |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 10.40억 | <span class="delta-flat">-</span> | - | 11.00억 | 45.2% | 83건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 경매 추이 및 현황 { #auctions }
 

@@ -12,14 +12,14 @@
   - 단지별 정성 메모 및 주간 시세·경매 요약: `notes/<complex_id>.md`, `notes/weekly/YYYY-Www.md`, `notes/auctions/YYYY-Www.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
-  - `docs/index.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
+  - `docs/index.md`, `docs/map.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, `docs/assets/javascripts/complex_map_data.js`, `docs/assets/javascripts/naver_map_config.js`(gitignored), 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
 
 ## 2. 단지 추가 프로토콜 ("XX단지를 추가하겠다" / "XX단지 추가해줘")
 
 사용자가 새 단지 추가를 요청하면 **바로 등록하지 말고** 반드시 `docs/methodology/complex-onboarding.md` 절차를 따릅니다.
 
 1. **선조사 (질문 전에 먼저 실행)**
-   - Npay 부동산(`/browser`) 또는 공개 자료로 후보 단지의 정식 명칭, 네이버 단지 ID/URL, 주소, 세대수, 동 수, 준공(또는 입주예정)년월, **전체 평형 및 타입별 세대수**를 먼저 파악합니다.
+   - Npay 부동산(`/browser`) 또는 공개 자료로 후보 단지의 정식 명칭, 네이버 단지 ID/URL, 주소, **WGS84 좌표(`lat`, `lng`)**, 세대수, 동 수, 준공(또는 입주예정)년월, **전체 평형 및 타입별 세대수**를 먼저 파악합니다.
    - 구축·재건축·리모델링 대상 단지라면 **대지지분(평)**과 **추진 단계**(선도지구, 통합재건축, 예비안전진단, 조합설립 등)도 함께 조사합니다.
    - 대단지 내 블록·동별 입지 편차가 있는지도 확인합니다.
 2. **사용자에게 묻는 항목은 딱 3가지 (A-1·2·3)만 질문**

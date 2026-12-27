@@ -1176,3 +1176,157 @@ body.has-full-map .md-grid {
   font-size: 0.76rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* ============================================================
+   Overview quick filters, listing badges, 6m trades, note clip
+   ============================================================ */
+.ovf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.7rem 0;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--md-code-bg-color);
+}
+
+.ovf-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.34rem;
+}
+
+.ovf-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ovf-chip span {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+.ovf-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--chip-color, var(--md-primary-fg-color));
+}
+
+.ovf-chip:hover {
+  border-color: var(--chip-color, var(--md-primary-fg-color));
+}
+
+.ovf-chip.is-active {
+  background: var(--chip-color, var(--md-primary-fg-color));
+  border-color: var(--chip-color, var(--md-primary-fg-color));
+  color: #ffffff;
+}
+
+.ovf-chip.is-active .ovf-dot {
+  background: #ffffff;
+}
+
+.ovf-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+  margin-left: 0.2rem;
+}
+
+/* Lowest listing dong / tenant / move-in badges inside KPI cards */
+.listing-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.35rem;
+  padding-top: 0.32rem;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+  font-size: 0.72rem;
+}
+
+.listing-loc {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  cursor: default;
+}
+
+.listing-badge {
+  display: inline-block;
+  padding: 0.06rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.listing-badge--tenant {
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.38);
+}
+
+.listing-badge--movein {
+  background: rgba(124, 58, 237, 0.14);
+  color: #6d28d9;
+  border: 1px solid rgba(124, 58, 237, 0.38);
+}
+
+.listing-badge--livein {
+  background: rgba(5, 150, 105, 0.14);
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.38);
+}
+
+[data-md-color-scheme="slate"] .listing-badge--tenant {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fcd34d;
+}
+
+[data-md-color-scheme="slate"] .listing-badge--movein {
+  background: rgba(167, 139, 250, 0.2);
+  color: #c4b5fd;
+}
+
+[data-md-color-scheme="slate"] .listing-badge--livein {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}
+
+/* 6-month actual trades summary strip */
+.trades-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.48rem 0.72rem;
+  margin: 0.35rem 0 0.75rem 0;
+  border-radius: 0.45rem;
+  background: var(--md-code-bg-color);
+  border-left: 3px solid var(--md-primary-fg-color);
+  font-size: 0.78rem;
+}
+
+/* Slimmed weekly note tooltip */
+.note-clip {
+  border-bottom: 1px dotted var(--md-default-fg-color--light);
+  cursor: help;
+}

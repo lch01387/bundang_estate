@@ -16,7 +16,7 @@
 ## 55A(74㎡) 추이 (74.18㎡ / 전용 55.14㎡ / 160세대) <span class="tag-primary">대표</span>
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.26 (토))</div><div class="kpi-value">18억 4,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">18억 4,000</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 11,031만/평</div><div class="listing-meta"><span class="listing-loc" title="남향, 급매, 27.2.24 이후 정상입주">303동 13/15층</span> <span class="listing-badge listing-badge--livein">실입주</span></div></div>
   <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">-</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">5억 8,000</div><div class="kpi-sub">전세가율 약 31.5%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">18억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
@@ -28,31 +28,40 @@
 
 <div class="chart-box"><canvas id="sale-bundang_sangnok_woosung-55A74"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-bundang_sangnok_woosung-55A74">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [18.4], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [18.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [19.0], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [6], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 55A(74㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 12, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [18.4], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [18.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [19.0], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [6], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 55A(74㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 12, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 18.40억 | <span class="delta-flat">-</span> | - | 18.00억 | 19.00억 (26-10-30) | 6건 | 매매 일반 18.4억(303동 13/15층 급매, 27.2.24입주), 저층 3층 18.5억(세안고)은 일반 최저가보다 높아 분리 없음; 전세 최저 5.8억(303동 13/15층) |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 18.40억 | <span class="delta-flat">-</span> | - | 18.00억 | 19.00억 (26-10-30) | 6건 | 매매 일반 18.4억(303동 13/15층 급매, 27.2.24입주), 저층 3층 18.5억(세안고)은 일반 최저가보다 높아 분리 없음; 전세 최저 5.8억(303동 13/15층) |
+
+#### 최근 6개월 국토부 실거래 내역 (총 2건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-10</code> 1건 · <code>26-07</code> 1건</span><span><strong>거래가 범위</strong>: 최저 <strong>18.80억</strong> ~ 최고 <strong>19.00억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-10-30 | **19.00억** (19억) | <span class="discount-mild" title="호가 18.40억 vs 최근 실거래 19.00억 (-6,000만)">▼ -3.2%</span> | 55.14㎡ | 4층 | 중개거래 |
+| 2026-07-16 | **18.80억** (18억 8,000) | <span class="discount-mild" title="호가 18.40억 vs 최근 실거래 18.80억 (-4,000만)">▼ -2.1%</span> | 55.14㎡ | 8층 | 중개거래 |
 
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-bundang_sangnok_woosung-55A74"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="jeonse-bundang_sangnok_woosung-55A74">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [5.8], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [5.45], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [3], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 55A(74㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 6, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [5.8], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [5.45], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [3], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 55A(74㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 6, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 5.80억 | <span class="delta-flat">-</span> | - | 5.45억 | 31.5% | 3건 |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 5.80억 | <span class="delta-flat">-</span> | - | 5.45억 | 31.5% | 3건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 57B(77㎡) 추이 (77.05㎡ / 전용 57.27㎡ / 58세대)
 
 <div class="kpi-grid">
-  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.26 (토))</div><div class="kpi-value">19억 3,000</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
-  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">18억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 일반 최저가 (2026.12.27 (일))</div><div class="kpi-value">19억 3,000</div><div class="kpi-sub"><span class="delta-flat">-</span> · 전용 11,141만/평</div><div class="listing-meta"><span class="listing-loc" title="계단식 특올수리, 무주택자 매매가능">305동 14/14층</span> <span class="listing-badge listing-badge--tenant" title="세안고 5억4천 (27년12월만기)">세안고</span> <span class="listing-badge listing-badge--movein" title="2027-12 (전세만기)">입주 27.12+</span></div></div>
+  <div class="kpi-card"><div class="kpi-label">매매 저층·특수 최저가</div><div class="kpi-value">18억</div><div class="kpi-sub"><span class="delta-flat">-</span></div><div class="listing-meta"><span class="listing-loc" title="저층(1층), 계단식, 올수리">305동 1/14층</span> <span class="listing-badge listing-badge--tenant" title="짧은세안고 또는 긴정상입주">세안고</span></div></div>
   <div class="kpi-card"><div class="kpi-label">전세 일반 최저가</div><div class="kpi-value">-</div><div class="kpi-sub">부동산원 전세가율 약 30.7%</div></div>
   <div class="kpi-card"><div class="kpi-label">KB시세 (매매)</div><div class="kpi-value">18억</div><div class="kpi-sub"><span class="delta-flat">-</span></div></div>
   <div class="kpi-card"><div class="kpi-label">최근 실거래가</div><div class="kpi-value">19억 4,250</div><div class="kpi-sub">2026-11-25 · 13층 (매매)</div></div>
@@ -63,25 +72,34 @@
 
 <div class="chart-box"><canvas id="sale-bundang_sangnok_woosung-57B77"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="sale-bundang_sangnok_woosung-57B77">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [19.3], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [18.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [18.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [19.425], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [4], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 57B(77㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 8, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "매매 일반 최저가", "data": [19.3], "borderColor": "#0f766e", "backgroundColor": "#0f766e", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "매매 저층·특수 최저가", "data": [18.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB시세", "data": [18.0], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "최근 실거래가", "data": [19.425], "borderColor": "#dc2626", "backgroundColor": "#dc2626", "borderWidth": 2, "borderDash": [2, 3], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "매매 매물 수 (건)", "data": [4], "backgroundColor": "rgba(15, 118, 110, 0.22)", "borderColor": "rgba(15, 118, 110, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 57B(77㎡) 매매 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "매매가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 8, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "매매 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 매매 일반 최저 | 전주 대비 | 저층·특수 최저 | KB시세 | 최근 실거래 | 매매 매물 수 | 메모 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | 19.30억 | <span class="delta-flat">-</span> | 18.00억 | 18.00억 | 19.43억 (26-11-25) | 4건 | 77.05B㎡(57.27B). 동일매물 묶기 기준 매매 4건(1층 저층 18억, 4층이상 최저 305동 14층 19.3억 세안고 5.4억 27년12월만기). 전세 0건. |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 19.30억 | <span class="delta-flat">-</span> | 18.00억 | 18.00억 | 19.43억 (26-11-25) | 4건 | 77.05B㎡(57.27B). 동일매물 묶기 기준 매매 4건(1층 저층 18억, 4층이상 최저 305동 14층 19.3억 세안고 5.4억 27년12월만기). 전세 0건. |
+
+#### 최근 6개월 국토부 실거래 내역 (총 2건)
+
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-11</code> 1건 · <code>26-10</code> 1건</span><span><strong>거래가 범위</strong>: 최저 <strong>19.40억</strong> ~ 최고 <strong>19.43억</strong></span></div>
+
+| 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2026-11-25 | **19.43억** (19억 4,250) | <span class="discount-mild" title="호가 19.30억 vs 최근 실거래 19.43억 (-1,250만)">▼ -0.6%</span> | 57.27㎡ | 13층 | 중개거래 |
+| 2026-10-08 | **19.40억** (19억 4,000) | <span class="discount-mild" title="호가 19.30억 vs 최근 실거래 19.40억 (-1,000만)">▼ -0.5%</span> | 57.27㎡ | 8층 | 중개거래 |
 
 ### 전세 추이
 
 <div class="chart-box"><canvas id="jeonse-bundang_sangnok_woosung-57B77"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="jeonse-bundang_sangnok_woosung-57B77">
-{"type": "bar", "data": {"labels": ["2026.12.26 (토)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [null], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [5.45], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [0], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 57B(77㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 0, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "line", "label": "전세 일반 최저가", "data": [null], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "전세 저층·특수 최저가", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "line", "label": "KB 전세시세", "data": [5.45], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "borderWidth": 2, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y", "order": 1}, {"type": "bar", "label": "전세 매물 수 (건)", "data": [0], "backgroundColor": "rgba(124, 58, 237, 0.20)", "borderColor": "rgba(124, 58, 237, 0.45)", "borderWidth": 1, "maxBarThickness": 44, "yAxisID": "y1", "order": 2}]}, "options": {"plugins": {"title": {"display": true, "text": "상록우성 57B(77㎡) 전세 가격 및 매물 수 추이"}}, "scales": {"y": {"beginAtZero": false, "position": "left", "title": {"display": true, "text": "전세가 (억원)"}}, "y1": {"beginAtZero": true, "suggestedMax": 0, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "전세 매물 수 (건)"}}}}}
 </script>
 
 | 조사일 | 전세 일반 최저 | 전주 대비 | 전세 저층·특수 최저 | KB 전세시세 | 전세가율 | 전세 매물 수 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026년 12월 26일 (토)](../weekly/2026-W52.md) | - | <span class="delta-flat">-</span> | - | 5.45억 | - | 0건 |
+| [2026년 12월 27일 (일)](../weekly/2026-W52.md) | - | <span class="delta-flat">-</span> | - | 5.45억 | - | 0건 |
 
-> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 정보는 `data/weekly/YYYY-Www.csv`에 보관됩니다.
+> **매물 상세(동·층·입주가능일 6개월+·세낀 여부)**: 개별 매물 상세 원문은 `data/weekly/YYYY-Www.csv`에 보관됩니다.
 
 ## 경매 추이 및 현황 { #auctions }
 
