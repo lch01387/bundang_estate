@@ -6,7 +6,7 @@
 
 1. **Single Source of Truth (`config/*.yaml` + `data/{weekly,transactions,auctions}/` + `notes/`)**
    - 모든 표, 인터랙티브 차트, 경매 비교 카드, 네이버 지도 데이터는 원본 CSV와 YAML 설정에서 Python 스크립트(`scripts/build_docs.py`)로 자동 생성합니다.
-   - 자동 생성 페이지(`docs/index.md`, `docs/map.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`)는 수동 편집하지 않습니다.
+   - 자동 생성 페이지(`docs/index.md`, `docs/overview.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`)는 수동 편집하지 않습니다.
 2. **핵심은 리포트에, 세부는 `data/`에**
    - 리포트에는 의사결정에 중요한 지표(일반 최저 호가, 저층·특수 최저 호가, KB시세, 최근 실거래가 및 6개월 실거래 이력, 평당가·실거래 괴리율, 매물 수, 전주 대비 변동, 법원 경매 호가 대비 할인율, 대지지분·재건축 단계)를 깔끔하게 표시합니다.
    - 최저가 매물의 **동(棟)·층·특이사항·입주가능일(6개월+)·세낀 여부** 및 경매 사건 상세는 `data/` CSV에 보관해 두고, 핵심 배지는 카드에 요약 표시하며 필요할 때 바로 질의·추적합니다.

@@ -44,9 +44,10 @@
   function detectFullMapRoute() {
     var rootEl = document.getElementById(FULL_APP_ID);
     if (!rootEl) return null;
-    var path = window.location.pathname || "";
+    var path = window.location.pathname || "/";
     var usesHtmlExt = /\.html$/.test(path) && !/\/index\.html$/.test(path);
-    var siteRoot = path.replace(/map(?:\/index\.html|\/|\.html)?$/, "");
+    var siteRoot = path.replace(/(?:map\/index\.html|map\/|map\.html|index\.html)$/, "");
+    if (siteRoot.charAt(siteRoot.length - 1) !== "/") siteRoot += "/";
     return {
       rootEl: rootEl,
       siteRoot: siteRoot,
@@ -64,7 +65,7 @@
   }
 
   function buildFullMapHref(route) {
-    return route.siteRoot + (route.usesHtmlExt ? "map.html" : "map/");
+    return route.siteRoot + (route.usesHtmlExt ? "index.html" : "");
   }
 
   function getNaverSearchUrl(item) {
@@ -304,7 +305,7 @@
         (item.naver_url
           ? '  <a class="nmap-info-btn" href="' +
             escapeHtml(item.naver_url) +
-            '" target="_blank" rel="noopener">Npay ↗</a>'
+            '" target="_blank" rel="noopener">N부동산 ↗</a>'
           : "") +
         '  <a class="nmap-info-btn" href="' +
         escapeHtml(getNaverSearchUrl(item)) +
@@ -417,7 +418,7 @@
     var npayLinkHtml = current.naver_url
       ? '<a href="' +
         escapeHtml(current.naver_url) +
-        '" target="_blank" rel="noopener">Npay ↗</a>'
+        '" target="_blank" rel="noopener">N부동산 ↗</a>'
       : "";
 
     panel.innerHTML =

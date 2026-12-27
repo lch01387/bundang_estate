@@ -2,8 +2,8 @@
 
 분당·구성남·수지 및 참고 권역(송파·잠실) 주요 아파트 단지(현재 **5개 권역 13개 단지 · 21개 추적 평형**, 목표 약 20개)의 **매매/전세 호가, KB시세, 국토부 실거래가, 매물 수, 법원 경매 추이(동일조건 최저 호가 대비 괴리), 인터랙티브 네이버 지도**를 매주 추적해 GitHub Pages로 정리하는 리서치 레포지토리입니다.
 
-- **GitHub Pages 대시보드**: [https://lch01387.github.io/bundang_estate/](https://lch01387.github.io/bundang_estate/)
-- **전체 단지 지도**: [https://lch01387.github.io/bundang_estate/map/](https://lch01387.github.io/bundang_estate/map/)
+- **GitHub Pages (전체 지도 메인)**: [https://lch01387.github.io/bundang_estate/](https://lch01387.github.io/bundang_estate/)
+- **전체 시세 요약표**: [https://lch01387.github.io/bundang_estate/overview/](https://lch01387.github.io/bundang_estate/overview/)
 
 ---
 
@@ -37,8 +37,8 @@ bundang_estate/
 │   ├── build_docs.py                # 리포트·차트·지도 데이터·네비게이션 자동 생성 엔트리포인트
 │   └── lib/                         # build_docs.py 기능별 모듈 (common, prices, auctions, site_assets)
 └── docs/
-    ├── index.md                     # [자동생성] 전체 요약표(정렬·필터·평당가·실거래 괴리) + 비교 차트
-    ├── map.md                       # [자동생성] 전체 단지 인터랙티브 네이버 지도 (권역·13억 이하·경매 필터)
+    ├── index.md                     # [자동생성] 전체 단지 인터랙티브 네이버 지도 (권역·13억 이하·경매 필터)
+    ├── overview.md                  # [자동생성] 전체 요약표(정렬·필터·평당가·실거래 괴리) + 비교 차트
     ├── weekly/                      # [자동생성] 주간 시세 리포트 (매매·전세 호가·실거래 변동 집중 정리)
     ├── auctions/                    # [자동생성] 주간 경매 리포트 및 전체 추이 (변화량 + 동기간 호가 대비 할인 비교)
     ├── complexes/                   # [자동생성] 단지별 추이 페이지 (매매/전세/6개월 실거래/경매 + 우측 네이버 지도)

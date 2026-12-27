@@ -107,7 +107,7 @@ def build_overview(
     lines: list[str] = [
         "# 전체 시세 요약",
         "",
-        f"최신 조사일: **{latest_date_ko}** · [전체 단지 지도](map.md) · [이번 주 주간 시세](weekly/{latest_week}.md) · [주간 경매 ({auction_link_label})](auctions/index.md)",
+        f"최신 조사일: **{latest_date_ko}** · [전체 단지 지도](index.md) · [이번 주 주간 시세](weekly/{latest_week}.md) · [주간 경매 ({auction_link_label})](auctions/index.md)",
         "",
         "> 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이와 6개월 실거래 이력을 확인할 수 있습니다.",
         "",

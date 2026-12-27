@@ -12,7 +12,7 @@
   - 단지별 정성 메모 및 주간 시세·경매 요약: `notes/<complex_id>.md`, `notes/weekly/YYYY-Www.md`, `notes/auctions/YYYY-Www.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
-  - `docs/index.md`, `docs/map.md`, `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, `docs/assets/javascripts/complex_map_data.js`, `docs/assets/javascripts/naver_map_config.js`(gitignored), 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
+  - `docs/index.md`(전체 지도), `docs/overview.md`(전체 요약), `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, `docs/assets/javascripts/complex_map_data.js`, `docs/assets/javascripts/naver_map_config.js`(gitignored), 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
 
 ## 2. 단지 추가 프로토콜 ("XX단지를 추가하겠다" / "XX단지 추가해줘")
 
@@ -27,7 +27,7 @@
    - **② 추적할 평형·세부 타입 & 대표 평형 선택**: 미리 조사한 전체 평형·세대수 표와 함께 **작은 평수 중 최다 세대수 타입**과 **큰 평수 중 최다 세대수 타입**을 반드시 추천해 제시하고, 사용자가 **추적할 평형 목록**(복수 가능)과 그중 **전체 요약·주간 요약에 노출할 대표 평형 1개(`is_primary: true`)**를 직접 선택하도록 요청 (특수 타입 테라스/펜트 등은 기본 제외 제안)
    - **③ 권역(`region`) 분류**: 전체 요약표·차트·사이드바에서 묶을 권역명 (예: `구성남`, `분당`, `송파` 등) 및 선택적으로 세부 생활권(`sub_region`)·선정 이유 한 줄
 3. **물어보지 않고 디폴트로 자동 적용하는 규칙 (`config/defaults.yaml`)**
-   - 요약본 표시 범위: **전체 요약(`docs/index.md`)과 주간 요약(`docs/weekly/*.md`)에는 각 단지의 대표 평형(`is_primary: true`) 1개만 표시**하고, 단지별 상세 페이지(`docs/complexes/*.md`)에는 추적 중인 모든 평형을 표시
+   - 요약본 표시 범위: **전체 요약(`docs/overview.md`)과 주간 요약(`docs/weekly/*.md`)에는 각 단지의 대표 평형(`is_primary: true`) 1개만 표시**하고, 단지별 상세 페이지(`docs/complexes/*.md`)에는 추적 중인 모든 평형을 표시
    - 거래 유형: **매매 + 전세**만 수집 (월세 제외, 입주 전 분양권 단지는 전세 자동 공란)
    - 매물 집계: **동일매물 묶기 ON**
    - 저층·특수조건 분리: **일반 매물 최저가**(4층 이상 — 일반 급매·세낀 매물·입주 6개월 이후 포함)와 **저층(1~3층)·특수조건(양도세 매수부담/경매/공매/지분매매 등 거래·세금 특수조건만) 최저가**를 별도 컬럼으로 분리 관리

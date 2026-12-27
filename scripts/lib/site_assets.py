@@ -44,7 +44,7 @@ def build_full_map_page(
     complexes: list[dict[str, Any]],
     latest_date: str,
 ) -> str:
-    """Generate dedicated full-width interactive Naver Map page (docs/map.md)."""
+    """Generate dedicated full-width interactive Naver Map landing page (docs/index.md)."""
     total_cnt = sum(1 for c in complexes if c.get("lat") is not None and c.get("lng") is not None)
     return "\n".join(
         [
@@ -56,7 +56,7 @@ def build_full_map_page(
             "",
             "# 전체 단지 지도",
             "",
-            f"추적 중인 **{total_cnt}개 단지**의 위치와 최신 대표 평형 최저 호가({fmt_date_ko(latest_date)} 기준)를 넓은 화면에서 한눈에 비교합니다. 마커나 우측 목록을 클릭하면 시세 요약과 상세 추이 페이지로 이동할 수 있습니다.",
+            f"추적 중인 **{total_cnt}개 단지**의 위치와 최신 대표 평형 최저 호가({fmt_date_ko(latest_date)} 기준)를 넓은 화면에서 한눈에 비교합니다. 마커나 우측 목록을 클릭하면 시세 요약과 상세 추이 페이지로 이동할 수 있습니다. · [전체 요약표 보기](overview.md)",
             "",
             '<div id="full-naver-map-app" class="fmap-app">',
             '  <div class="fmap-loading">네이버 전체 지도를 불러오는 중...</div>',
@@ -141,8 +141,8 @@ def update_mkdocs_nav(
     nav_lines = [
         NAV_START,
         "nav:",
-        "  - 전체 요약: index.md",
-        "  - 전체 지도: map.md",
+        "  - 전체 지도: index.md",
+        "  - 전체 요약: overview.md",
         "  - 주간 시세:",
     ]
     for w in reversed(weeks):

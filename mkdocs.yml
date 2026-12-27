@@ -63,8 +63,8 @@ extra_javascript:
 
 # === AUTO-GENERATED NAV START ===
 nav:
-  - 전체 요약: index.md
-  - 전체 지도: map.md
+  - 전체 지도: index.md
+  - 전체 요약: overview.md
   - 주간 시세:
       - 2026년 12월 27일 (일): weekly/2026-W52.md
       - 2026년 12월 20일 (일): weekly/2026-W51.md

@@ -109,9 +109,9 @@ def main() -> int:
         for srow in snaps_by_week[sw]:
             snaps_by_complex[srow["complex_id"]].append((sw, srow))
 
-    # 1. Overview (docs/index.md)
+    # 1. Overview (docs/overview.md)
     overview_md = build_overview(complexes, weeks, by_week, week_date_map, auction_cases)
-    (DOCS_DIR / "index.md").write_text(overview_md + "\n", encoding="utf-8")
+    (DOCS_DIR / "overview.md").write_text(overview_md + "\n", encoding="utf-8")
 
     # 2. Weekly price summary archives (docs/weekly/*.md)
     for idx, w in enumerate(weeks):
@@ -183,10 +183,10 @@ def main() -> int:
         )
         (COMPLEX_DOCS_DIR / f"{c['id']}.md").write_text(complex_md + "\n", encoding="utf-8")
 
-    # 5. Full-width Naver Map page (docs/map.md) + JS assets
+    # 5. Full-width Naver Map landing page (docs/index.md) + JS assets
     latest_date = week_date_map[weeks[-1]]
     full_map_md = build_full_map_page(complexes, latest_date)
-    (DOCS_DIR / "map.md").write_text(full_map_md + "\n", encoding="utf-8")
+    (DOCS_DIR / "index.md").write_text(full_map_md + "\n", encoding="utf-8")
     write_map_assets(complexes, latest_weekly_map, auctions_by_complex)
 
     # 6. Update mkdocs.yml nav
