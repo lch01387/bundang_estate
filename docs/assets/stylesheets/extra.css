@@ -1432,3 +1432,66 @@ body.has-full-map .md-grid {
   border-bottom: 1px dotted var(--md-default-fg-color--light);
   cursor: help;
 }
+
+/* ============================================================
+   Clear section heading hierarchy (h2 / h3 / h4)
+   ============================================================ */
+.md-typeset h2 {
+  margin: 2.35rem 0 0.95rem 0;
+  padding: 0.48rem 0.8rem;
+  border-left: 4.5px solid var(--md-primary-fg-color);
+  border-bottom: 1.5px solid rgba(15, 118, 110, 0.24);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 118, 110, 0.1) 0%,
+    rgba(15, 118, 110, 0.03) 65%,
+    transparent 100%
+  );
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.md-typeset .complex-meta-bar + h2 {
+  margin-top: 1.25rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  border-bottom-color: rgba(45, 212, 191, 0.28);
+  background: linear-gradient(
+    90deg,
+    rgba(45, 212, 191, 0.15) 0%,
+    rgba(45, 212, 191, 0.04) 65%,
+    transparent 100%
+  );
+}
+
+.md-typeset h3 {
+  margin: 1.8rem 0 0.75rem 0;
+  padding: 0.18rem 0.5rem 0.34rem 0.68rem;
+  border-left: 3.5px solid #4f46e5;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  border-left-color: #818cf8;
+}
+
+.md-typeset h4 {
+  margin: 1.35rem 0 0.5rem 0;
+  padding-left: 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--md-primary-fg-color);
+  line-height: 1.4;
+}
+
+.md-typeset h4::before {
+  content: "▪ ";
+  opacity: 0.85;
+}
