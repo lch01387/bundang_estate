@@ -432,6 +432,46 @@ def load_trade_filter_config() -> tuple[bool, float]:
     return exclude, threshold
 
 
+def load_auction_policy() -> int:
+    """Return sold_comp_asking_max_months from config/defaults.yaml (default: 2)."""
+    if not DEFAULTS_PATH.exists():
+        return 2
+    data = yaml.safe_load(DEFAULTS_PATH.read_text(encoding="utf-8")) or {}
+    auc = data.get("auctions") or {}
+    return int(auc.get("sold_comp_asking_max_months", 2))
+
+
+def subtract_months(d: dt.date, months: int) -> dt.date:
+    """Subtract calendar months from a date, clamping day to month end."""
+    total = d.year * 12 + (d.month - 1) - months
+    year, month = divmod(total, 12)
+    month += 1
+    # Find last valid day in target month
+    if month == 12:
+        next_first = dt.date(year + 1, 1, 1)
+    else:
+        next_first = dt.date(year, month + 1, 1)
+    last_day = (next_first - dt.timedelta(days=1)).day
+    return dt.date(year, month, min(d.day, last_day))
+
+
+def is_sold_within_comp_window(
+    auction_date: str | None,
+    ref_date: str | None,
+    max_months: int = 2,
+) -> bool:
+    """Return True if auction_date is within max_months (default 2) before ref_date."""
+    if not auction_date or auction_date == "-" or not ref_date or ref_date == "-":
+        return False
+    try:
+        sold_d = dt.date.fromisoformat(auction_date.strip()[:10])
+        ref_d = dt.date.fromisoformat(ref_date.strip()[:10])
+    except ValueError:
+        return False
+    cutoff = subtract_months(ref_d, max_months)
+    return sold_d >= cutoff
+
+
 def is_trade_outlier(
     amount: int | None,
     reference_price: int | None,

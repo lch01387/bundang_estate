@@ -20,7 +20,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from lib.auctions import build_auctions_page, build_weekly_auction_report
+from lib.auctions import build_auctions_page, build_sold_auctions_page, build_weekly_auction_report
 from lib.common import (
     AUCTION_DOCS_DIR,
     COMPLEX_DOCS_DIR,
@@ -31,6 +31,7 @@ from lib.common import (
     load_apt_trades,
     load_auction_cases,
     load_auction_events,
+    load_auction_policy,
     load_auction_snapshots,
     load_complexes,
     load_trade_filter_config,
@@ -50,6 +51,7 @@ def main() -> int:
 
     trades_by_key = load_apt_trades()
     exclude_direct_outliers, outlier_threshold_pct = load_trade_filter_config()
+    sold_comp_max_months = load_auction_policy()
     auction_cases = load_auction_cases()
     auction_events = load_auction_events()
     snap_weeks, snaps_by_week = load_auction_snapshots()
@@ -126,7 +128,9 @@ def main() -> int:
         )
         (WEEKLY_DOCS_DIR / f"{w}.md").write_text(weekly_md + "\n", encoding="utf-8")
 
-    # 3. Auctions dashboard (docs/auctions/index.md) + per-week auction reports
+    # 3. Auctions dashboard (docs/auctions/index.md) + sold archive (docs/auctions/sold.md) + per-week auction reports
+    latest_date = week_date_map[weeks[-1]]
+    latest_auc_date = snap_date_map[snap_weeks[-1]] if snap_weeks else latest_date
     auctions_md = build_auctions_page(
         complexes,
         latest_weekly_map,
@@ -134,8 +138,18 @@ def main() -> int:
         auction_events,
         snap_weeks,
         snaps_by_week,
+        sold_comp_max_months=sold_comp_max_months,
     )
     (AUCTION_DOCS_DIR / "index.md").write_text(auctions_md + "\n", encoding="utf-8")
+
+    sold_md = build_sold_auctions_page(
+        complexes,
+        latest_weekly_map,
+        auction_cases,
+        latest_auc_date,
+        sold_comp_max_months=sold_comp_max_months,
+    )
+    (AUCTION_DOCS_DIR / "sold.md").write_text(sold_md + "\n", encoding="utf-8")
 
     week_set = set(weeks)
     events_by_week: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -157,6 +171,7 @@ def main() -> int:
             auction_cases,
             sw_weekly_map,
             sw in week_set,
+            sold_comp_max_months=sold_comp_max_months,
         )
         (AUCTION_DOCS_DIR / f"{sw}.md").write_text(wk_auc_md + "\n", encoding="utf-8")
 
@@ -180,11 +195,12 @@ def main() -> int:
             auctions_by_complex.get(c["id"], []),
             events_by_complex.get(c["id"], []),
             snaps_by_complex.get(c["id"], []),
+            latest_date=latest_auc_date,
+            sold_comp_max_months=sold_comp_max_months,
         )
         (COMPLEX_DOCS_DIR / f"{c['id']}.md").write_text(complex_md + "\n", encoding="utf-8")
 
     # 5. Full-width Naver Map landing page (docs/index.md) + JS assets
-    latest_date = week_date_map[weeks[-1]]
     full_map_md = build_full_map_page(complexes, latest_date)
     (DOCS_DIR / "index.md").write_text(full_map_md + "\n", encoding="utf-8")
     write_map_assets(complexes, latest_weekly_map, auctions_by_complex)

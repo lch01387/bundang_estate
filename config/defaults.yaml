@@ -50,6 +50,8 @@ reporting:
 
 auctions:
   initial_baseline_week: "2026-W52"
-  initial_lookback_months: 3       # 최초 기준 주차(2026-W52): 최근 3개월치 경매 진행·대기·낙찰 일괄 반영
-  weekly_lookback_days: 7          # 이후 매주 정기 조사: 직전 1주치 변화량(신규·유찰·낙찰·취하) 트래킹
-  onboarding_lookback_months: 1    # 새 단지 추가 시: 직전 1개월치 경매 이력 초기 수집 후 주간 트래킹 합류
+  initial_lookback_months: 3            # 최초 기준 주차(2026-W52): 최근 3개월치 진행·대기 경매 일괄 반영
+  weekly_lookback_days: 7               # 이후 매주 정기 조사: 직전 1주치 변화량(신규·유찰·낙찰·취하) 트래킹
+  onboarding_lookback_months: 1         # 새 단지 추가 시: 직전 1개월치 진행·대기 경매 초기 수집
+  onboarding_sold_lookback_months: 6    # 새 단지 추가 시: 최근 6개월치 낙찰(매각) 이력 초기 수집
+  sold_comp_asking_max_months: 2        # 낙찰일 기준 2개월 이내 물건만 현재/동기간 호가와 비교 (2개월 초과는 호가 비교 제외)

@@ -12,7 +12,7 @@
   - 단지별 정성 메모 및 주간 시세·경매 요약: `notes/<complex_id>.md`, `notes/weekly/YYYY-Www.md`, `notes/auctions/YYYY-Www.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
-  - `docs/index.md`(전체 지도), `docs/overview.md`(전체 요약), `docs/weekly/*.md`, `docs/auctions/*.md`, `docs/complexes/*.md`, `docs/assets/javascripts/complex_map_data.js`, `docs/assets/javascripts/naver_map_config.js`(gitignored), 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
+  - `docs/index.md`(전체 지도), `docs/overview.md`(전체 요약), `docs/weekly/*.md`, `docs/auctions/{index,sold,YYYY-Www}.md`, `docs/complexes/*.md`, `docs/assets/javascripts/complex_map_data.js`, `docs/assets/javascripts/naver_map_config.js`(gitignored), 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
 
 ## 2. 단지 추가 프로토콜 ("XX단지를 추가하겠다" / "XX단지 추가해줘")
 
@@ -39,7 +39,7 @@
    - 리포트 표시: **핵심 지표**만 리포트에 깔끔하게 표시하고, 자잘한 매물 상세는 `data/`에만 보관
    - 변동 강조: 전주 대비 **가격 변동이 있는 항목은 하이라이트**, 특히 **주간 요약본**에 변동 단지를 모아서 강조 정리
 4. **등록 및 빌드**
-   - 사용자 확정 후 `config/complexes.yaml`에 등록하고, 해당 주차 `data/weekly/YYYY-Www.csv`와 함께 **신규 단지의 직전 1개월치 법원 경매 이력(진행·진행대기·낙찰)**을 초기 조사해 `data/auctions/`에 반영한 뒤 `scripts/validate_data.py`와 `scripts/build_docs.py`를 실행합니다.
+   - 사용자 확정 후 `config/complexes.yaml`에 등록하고, 해당 주차 `data/weekly/YYYY-Www.csv`와 함께 **신규 단지의 직전 1개월치 진행·진행대기 경매 + 최근 6개월치 낙찰(매각) 이력**을 초기 조사해 `data/auctions/`에 반영한 뒤 `scripts/validate_data.py`와 `scripts/build_docs.py`를 실행합니다. (낙찰일 기준 **2개월 이내** 물건만 현재 호가와 비교하고, **2개월 초과** 낙찰 물건은 호가 비교 제외)
 
 ## 3. 주간 업데이트 프로토콜 (4중 병렬 전용 크롬 지원)
 
@@ -47,7 +47,8 @@
 - 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
 - 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
 - 법원 경매 진행·예정·매각결과 및 **감정평가·배당요구 진행대기(`배당요구종기공고`)** 물건은 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집해 **주간 경매(`docs/auctions/`)**로 매주 트래킹합니다.
-  - **조사 범위 정책 (`config/defaults.yaml`)**: `2026-W52`는 최초 기준선으로 **3개월치**를 포함하고, **그다음 주차부터는 직전 1주치 변화량(신규·유찰·낙찰·취하 및 전주 대비 증감)**을 기록합니다. **새 단지가 추가될 때는 직전 1개월치** 경매 이력을 초기 조사해 합류합니다.
+  - **조사 범위 정책 (`config/defaults.yaml`)**: `2026-W52`는 최초 기준선으로 **3개월치** 진행·대기를 포함하고, **그다음 주차부터는 직전 1주치 변화량(신규·유찰·당주 낙찰·취하 및 전주 대비 증감)**을 기록합니다. **새 단지가 추가될 때는 직전 1개월치 진행·대기 경매와 최근 6개월치 낙찰 내역**을 초기 조사해 합류합니다.
+  - **낙찰 물건 호가 비교 기준 (2개월)**: **낙찰일 기준 2개월 이내** 물건만 현재/동기간 동일·유사 조건 호가와 비교해 괴리를 표시하고, **2개월 초과** 과거 낙찰 물건은 호가 비교를 생략(`-`)합니다. 누적 낙찰 전체는 전용 페이지 **`낙찰 이력`(`docs/auctions/sold.md`)**과 각 **단지별 추이**에 함께 저장·표시합니다.
   - 경매 물건은 **동기간의 동일/유사 조건(같은 단지·전용면적·층군) 최저 호가** 대비 할인/프리미엄과 **유찰 횟수(`유찰 0회` 등)**를 반드시 함께 기록합니다.
   - 표에 표시할 핵심 수치뿐 아니라 경매구분, 접수일, 배당요구종기일, 청구금액, 진행단계(감정평가중/기일확정), 대지권, 다음 유찰 예상가, 점유·임차/당사자 현황, 특이권리 등을 `data/auctions/cases.csv`에 상세 저장합니다.
 - 매주 주간 수집을 마치면 `notes/weekly/YYYY-Www.md`(**주간 시세** — 매매·전세·호가·매물 추이만)와 `notes/auctions/YYYY-Www.md`(**주간 경매** — 진행·유찰·접근 구간·진행대기만)에 순수 시장 추이를 각 2~3개 짧은 불릿으로 분리 작성합니다. 단지 신규 편입·기준선 확립 같은 관리성 문구는 포함하지 않습니다 (미작성 시 `build_docs.py`가 데이터 기반으로 자동 생성).

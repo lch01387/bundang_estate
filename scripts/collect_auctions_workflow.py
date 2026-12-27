@@ -255,10 +255,11 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
 
     lookback_instruction = (
         "LOOKBACK POLICY:\n"
-        "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, sales, withdrawals) from the **past 7 days (1-week delta)**.\n"
-        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** across 진행/예정/매각결과/배당요구종기공고.\n"
+        "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, newly sold cases, withdrawals) from the **past 7 days (1-week delta)**.\n"
+        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** for 진행·예정·배당요구종기공고 AND a **past 6-month lookback** for 매각결과검색(낙찰 물건).\n"
+        "- Sold backfill mode (`mode == 'sold_backfill'`): query **past 6 months** of 매각결과검색(매각/낙찰) across all target complexes.\n"
         if collection_mode != "baseline"
-        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** across 진행/예정/매각결과/배당요구종기공고.\n"
+        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** for 진행/예정/배당요구종기공고 and **past 6 months** for 매각결과검색(낙찰).\n"
     )
 
     return f"""You are Auction Worker #{worker_idx} querying Korea Supreme Court Auction (`courtauction.go.kr`) for court `{court_name}` (as of `{target_date}`, week `{target_week}`).
@@ -289,9 +290,10 @@ MATCHING & COMPARABLE ASKING PRICE RULES:
 - Set `status`: `"신건"` (유찰 0회 진행), `"유찰"` (유찰 1회+), `"매각예정"`, `"진행대기"` (감정평가·배당요구 진행 중), `"매각"`, `"취하"`, or `"변경"`. Always record integer `fail_count` (`0` for 신건/진행대기).
 - Set `next_min_bid_price`: if active (`신건`/`유찰`), calculate 80% of current `min_bid_price` (rounded to 만원) as next-round projected minimum bid.
 - **CRITICAL — Same-period comparable asking price (`comp_asking_price`, `comp_date`, `comp_match_type`)**:
-  - Set `comp_date` to `"{target_date}"` (동기간 비교 기준일).
+  - **2-MONTH CUTOFF FOR SOLD CASES**: For `status == "매각"` (sold) cases, ONLY look up / populate `comp_asking_price` if `auction_date` is within **2 months (60 days)** of `{target_date}`! If a sold case is older than 2 months, leave `comp_asking_price`, `comp_source`, `comp_match_type` as `null` (do NOT waste time querying Npay for >2-month old sales).
+  - For active cases and sold cases within 2 months: set `comp_date` to `"{target_date}"` (동기간 비교 기준일).
   - If the auction item's `exclusive_m2` matches one of `tracked_areas` (within ±0.15㎡): set `matched_area_type`, `comp_match_type: "동일조건"`, `comp_source: "주간DB(동일평형)"`, and use `latest_special_price` (for `저층(1~3층)` if present) or `latest_normal_price` (for `일반(4층+)`).
-  - If the auction item is a **non-tracked area** in a matched complex (and has `exclusive_m2` + `min_bid_price`): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` (or closest similar area → set `comp_match_type: "유사조건"`), sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a clear `comp_asking_note`!
+  - If the auction item is a **non-tracked area** in a matched complex (and has `exclusive_m2` + (`min_bid_price` or recent `winning_price`)): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` (or closest similar area → set `comp_match_type: "유사조건"`), sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a clear `comp_asking_note`!
 
 TARGET COMPLEXES FOR `{court_name}`:
 {json.dumps(target_payload, ensure_ascii=False, indent=2)}

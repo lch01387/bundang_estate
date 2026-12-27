@@ -20,6 +20,7 @@ from lib.common import (
     is_active_case,
     is_pending_case,
     is_sold_case,
+    is_sold_within_comp_window,
     region_badge,
     region_color,
     resolve_comp_price,
@@ -148,6 +149,7 @@ def build_auctions_page(
     auction_events: list[dict[str, Any]],
     snap_weeks: list[str],
     snaps_by_week: dict[str, list[dict[str, Any]]],
+    sold_comp_max_months: int = 2,
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
     active_cases = [ac for ac in auction_cases if is_active_case(ac)]
@@ -679,27 +681,36 @@ def build_auctions_page(
             c = complex_map.get(pc["complex_id"])
             lines.append(render_case_detail_card(pc, c["name"] if c else pc["complex_id"], latest_weekly_map))
 
+    recent_sold_cases = [
+        sc
+        for sc in sold_cases
+        if is_sold_within_comp_window(sc.get("auction_date"), latest_date, sold_comp_max_months)
+    ]
+
     lines.extend([
-        "## 4. 최근 매각(낙찰) 결과 이력",
+        f"## 4. 최근 매각(낙찰) 결과 (최근 {sold_comp_max_months}개월 · 호가 비교)",
+        "",
+        f"최근 {sold_comp_max_months}개월 내 체결된 낙찰 물건만 현재/동기간 호가와 비교해 표시합니다. 2개월 초과 과거 낙찰을 포함한 전체 누적 이력은 **[낙찰 이력 ({len(sold_cases)}건) →](sold.md)**에서 권역·단지·기간별로 조회할 수 있습니다.",
         "",
     ])
-    if not sold_cases:
+    if not recent_sold_cases:
         lines.extend([
-            "최근 기록된 매각(낙찰) 이력이 아직 없습니다. 매주 `매각결과검색` 수집 시 낙찰가·낙찰가율·당시 호가 대비 괴리가 자동으로 누적됩니다.",
+            f"최근 {sold_comp_max_months}개월 내 기록된 매각(낙찰) 이력이 아직 없습니다. ([전체 낙찰 이력 보기 ({len(sold_cases)}건) →](sold.md))",
             "",
         ])
     else:
         lines.extend([
-            "| 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 동일조건 호가 | 호가 대비 괴리 | 매각기일 | 비고 |",
-            "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |",
+            "| 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 비교 호가 | 호가 대비 괴리 | 유찰 | 매각기일 | 비고 |",
+            "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
-        for sc in sold_cases:
+        for sc in recent_sold_cases:
             c = complex_map.get(sc["complex_id"])
             c_name = c["name"] if c else sc["complex_id"]
             c_region = c["region"] if c else "-"
             comp_p, _ = resolve_comp_price(sc, latest_weekly_map)
             excl_txt = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
             w_rate = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+            fc_s = f"{sc['fail_count']}회" if sc.get("fail_count") is not None else "-"
             lines.append(
                 f"| {region_badge(c_region)} "
                 f"| [{c_name}](../complexes/{sc['complex_id']}.md#auctions) "
@@ -709,11 +720,113 @@ def build_auctions_page(
                 f"| **{fmt_eok_compact(sc.get('winning_price'))}**{w_rate} "
                 f"| {fmt_eok_compact(comp_p)} "
                 f"| {discount_badge(sc.get('winning_price'), comp_p)} "
+                f"| {fc_s} "
                 f"| {sc.get('auction_date') or '-'} "
                 f"| {sc.get('note') or '-'} |"
             )
         lines.append("")
 
+    return "\n".join(lines)
+
+
+def build_sold_auctions_page(
+    complexes: list[dict[str, Any]],
+    latest_weekly_map: dict[tuple[str, str], dict[str, Any]],
+    auction_cases: list[dict[str, Any]],
+    latest_date: str,
+    sold_comp_max_months: int = 2,
+) -> str:
+    """Generate dedicated cumulative Sold (Winning) Auction Archive page (docs/auctions/sold.md)."""
+    complex_map = {c["id"]: c for c in complexes}
+    sold_cases = [ac for ac in auction_cases if is_sold_case(ac)]
+    sold_cases.sort(key=lambda ac: (ac.get("auction_date") or "", ac.get("case_no") or ""), reverse=True)
+
+    recent_sold = [
+        sc for sc in sold_cases if is_sold_within_comp_window(sc.get("auction_date"), latest_date, sold_comp_max_months)
+    ]
+    win_rates = [sc["winning_rate"] for sc in sold_cases if sc.get("winning_rate") is not None]
+    avg_win_rate = f"{sum(win_rates) / len(win_rates):.1f}%" if win_rates else "-"
+
+    recent_disc_pcts: list[float] = []
+    for sc in recent_sold:
+        cp, _ = resolve_comp_price(sc, latest_weekly_map)
+        _, pct = calc_discount(sc.get("winning_price"), cp)
+        if pct is not None:
+            recent_disc_pcts.append(pct)
+    avg_recent_disc = (
+        f"{sum(recent_disc_pcts) / len(recent_disc_pcts):+.1f}%"
+        if recent_disc_pcts
+        else "-"
+    )
+    sold_complex_cnt = len({sc["complex_id"] for sc in sold_cases})
+
+    lines: list[str] = [
+        "# 낙찰 이력 (매각 체결 아카이브)",
+        "",
+        f"기준일: **{fmt_date_ko(latest_date)}** · [전체 경매 추이 보기](index.md)",
+        "",
+        f"> **수집 및 호가 비교 기준**: 신규 단지 추가 시 **최근 6개월치** 낙찰 내역을 초기 수집하고, 매주 새로 체결된 낙찰 물건을 누적 기록합니다. "
+        f"낙찰일 기준 **{sold_comp_max_months}개월 이내** 물건만 현재/동기간 동일·유사 조건 호가와 비교하며, **{sold_comp_max_months}개월 초과** 과거 낙찰 물건은 시차 왜곡을 막기 위해 호가 비교를 생략(`-`)합니다.",
+        "",
+        '<div class="kpi-grid kpi-grid-4">',
+        f'  <div class="kpi-card"><div class="kpi-label">누적 낙찰 건수</div><div class="kpi-value">{len(sold_cases)}건</div><div class="kpi-sub">관련 {sold_complex_cnt} / {len(complexes)}개 단지</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">최근 {sold_comp_max_months}개월 낙찰</div><div class="kpi-value">{len(recent_sold)}건</div><div class="kpi-sub">현재 호가 비교 대상</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">평균 낙찰가율</div><div class="kpi-value">{avg_win_rate}</div><div class="kpi-sub">감정가 대비 기준</div></div>',
+        f'  <div class="kpi-card"><div class="kpi-label">최근 {sold_comp_max_months}개월 호가 대비</div><div class="kpi-value">{avg_recent_disc}</div><div class="kpi-sub">동일·유사조건 호가 대비 평균</div></div>',
+        "</div>",
+        "",
+        "## 전체 낙찰 이력 (컬럼 클릭 시 정렬)",
+        "",
+    ]
+
+    if not sold_cases:
+        lines.extend([
+            "아직 등록된 경매 낙찰(매각 체결) 이력이 없습니다.",
+            "",
+            "- 신규 단지 추가 시 최근 **6개월치** 낙찰 내역과 매주 정기 업데이트의 당주 낙찰 물건이 여기에 자동 누적됩니다.",
+            "- 각 단지의 [단지별 추이](../overview.md) 페이지 하단 `경매 추이 및 현황`에도 동일하게 연동 표시됩니다.",
+            "",
+        ])
+        return "\n".join(lines)
+
+    lines.extend([
+        f'<div id="sold-auction-filters" class="ovf-toolbar" data-ref-date="{latest_date}" data-comp-months="{sold_comp_max_months}" aria-label="낙찰 이력 빠른 필터"></div>',
+        "",
+        "| 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 비교 호가 | 호가 대비 괴리 | 유찰 | 매각기일 | 비고 |",
+        "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+    ])
+
+    for sc in sold_cases:
+        c = complex_map.get(sc["complex_id"])
+        c_name = c["name"] if c else sc["complex_id"]
+        c_region = c["region"] if c else "-"
+        excl_txt = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
+        w_rate = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+        fc_s = f"{sc['fail_count']}회" if sc.get("fail_count") is not None else "-"
+
+        in_window = is_sold_within_comp_window(sc.get("auction_date"), latest_date, sold_comp_max_months)
+        if in_window:
+            comp_p, _ = resolve_comp_price(sc, latest_weekly_map)
+            comp_cell = fmt_eok_compact(comp_p)
+            gap_cell = discount_badge(sc.get("winning_price"), comp_p)
+        else:
+            comp_cell = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+            gap_cell = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+
+        lines.append(
+            f"| {region_badge(c_region)} "
+            f"| [{c_name}](../complexes/{sc['complex_id']}.md#auctions) "
+            f"| `{sc['case_no']}` "
+            f"| {sc.get('dong_ho') or '-'} ({excl_txt}) "
+            f"| {fmt_eok_compact(sc.get('appraisal_price'))} "
+            f"| **{fmt_eok_compact(sc.get('winning_price'))}**{w_rate} "
+            f"| {comp_cell} "
+            f"| {gap_cell} "
+            f"| {fc_s} "
+            f"| {sc.get('auction_date') or '-'} "
+            f"| {sc.get('note') or '-'} |"
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -727,6 +840,7 @@ def build_weekly_auction_report(
     auction_cases: list[dict[str, Any]],
     week_weekly_map: dict[tuple[str, str], dict[str, Any]],
     has_weekly_price_page: bool,
+    sold_comp_max_months: int = 2,
 ) -> str:
     complex_map = {c["id"]: c for c in complexes}
     snap_by_c = {s["complex_id"]: s for s in week_snaps}
@@ -787,7 +901,7 @@ def build_weekly_auction_report(
         best_val = "-"
         best_sub = "진행 물건 없음"
 
-    quick_links = ["[전체 경매 추이](index.md)"]
+    quick_links = ["[전체 경매 추이](index.md)", "[낙찰 이력](sold.md)"]
     if has_weekly_price_page:
         quick_links.append(f"[같은 주 주간 시세](../weekly/{week}.md)")
 
@@ -846,6 +960,54 @@ def build_weekly_auction_report(
                 f"| {fmt_eok_compact(ev.get('comp_asking_price'))} "
                 f"| {discount_badge(ev_price, ev.get('comp_asking_price'))} "
                 f"| {ev.get('note') or '-'} |"
+            )
+        lines.append("")
+
+    # Sold cases newly recorded in this week
+    week_sold_case_nos = {
+        ev.get("case_no")
+        for ev in week_events
+        if (ev.get("status") or "").strip() in {"매각", "낙찰"}
+    }
+    w_sold_new = [
+        sc
+        for sc in auction_cases
+        if is_sold_case(sc)
+        and (sc.get("first_seen_week") == week or sc.get("case_no") in week_sold_case_nos)
+    ]
+    w_sold_new.sort(key=lambda sc: sc.get("auction_date") or "", reverse=True)
+    if w_sold_new:
+        lines.extend([
+            f"### 당주 기록 낙찰(체결) 물건 ({len(w_sold_new)}건)",
+            "",
+            f"낙찰일 기준 **{sold_comp_max_months}개월 이내** 물건만 현재/동기간 호가와 비교합니다. ([전체 낙찰 이력 →](sold.md))",
+            "",
+            "| 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 비교 호가 | 호가 대비 괴리 | 매각기일 |",
+            "| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for sc in w_sold_new:
+            c = complex_map.get(sc["complex_id"])
+            c_name = c["name"] if c else sc["complex_id"]
+            c_region = c["region"] if c else "-"
+            excl = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
+            wr = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+            if is_sold_within_comp_window(sc.get("auction_date"), w_date, sold_comp_max_months):
+                cp, _ = resolve_comp_price(sc, week_weekly_map)
+                comp_c = fmt_eok_compact(cp)
+                gap_c = discount_badge(sc.get("winning_price"), cp)
+            else:
+                comp_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+                gap_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+            lines.append(
+                f"| {region_badge(c_region)} "
+                f"| [{c_name}](../complexes/{sc['complex_id']}.md#auctions) "
+                f"| `{sc['case_no']}` "
+                f"| {sc.get('dong_ho') or '-'} ({excl}) "
+                f"| {fmt_eok_compact(sc.get('appraisal_price'))} "
+                f"| **{fmt_eok_compact(sc.get('winning_price'))}**{wr} "
+                f"| {comp_c} "
+                f"| {gap_c} "
+                f"| {sc.get('auction_date') or '-'} |"
             )
         lines.append("")
 

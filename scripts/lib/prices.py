@@ -28,6 +28,7 @@ from lib.common import (
     is_active_case,
     is_pending_case,
     is_sold_case,
+    is_sold_within_comp_window,
     listing_detail_badges,
     maybe_highlight,
     primary_area_map,
@@ -611,6 +612,8 @@ def build_complex_page(
     complex_auctions: list[dict[str, Any]],
     complex_events: list[dict[str, Any]],
     complex_snaps: list[tuple[str, dict[str, Any]]],
+    latest_date: str = "-",
+    sold_comp_max_months: int = 2,
 ) -> str:
     redev = c.get("redevelopment") or {}
     loc_var = c.get("location_variance") or {}
@@ -1227,26 +1230,63 @@ def build_complex_page(
             lines.append("")
 
         if c_sold:
-            lines.extend([
-                "### 최근 매각(낙찰) 이력",
-                "",
-                "| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 동일조건 호가 | 호가 대비 괴리 | 매각기일 |",
-                "| :---: | :--- | :---: | :---: | :---: | :---: | :---: |",
-            ])
-            for sc in sorted(c_sold, key=lambda x: x.get("auction_date") or "", reverse=True):
-                cp, _ = resolve_comp_price(sc, latest_weekly_map)
+            c_sold_sorted = sorted(c_sold, key=lambda x: x.get("auction_date") or "", reverse=True)
+            sold_limit = 8
+            shown_sold = c_sold_sorted[:sold_limit]
+            older_sold = c_sold_sorted[sold_limit:]
+
+            def _sold_row_md(sc: dict[str, Any]) -> str:
                 excl = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
                 wr = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
-                lines.append(
+                fc_s = f"{sc['fail_count']}회" if sc.get("fail_count") is not None else "-"
+                if is_sold_within_comp_window(sc.get("auction_date"), latest_date, sold_comp_max_months):
+                    cp, _ = resolve_comp_price(sc, latest_weekly_map)
+                    comp_c = fmt_eok_compact(cp)
+                    gap_c = discount_badge(sc.get("winning_price"), cp)
+                else:
+                    comp_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+                    gap_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+                return (
                     f"| `{sc['case_no']}` "
                     f"| {sc.get('dong_ho') or '-'} ({excl}) "
                     f"| {fmt_eok_compact(sc.get('appraisal_price'))} "
                     f"| **{fmt_eok_compact(sc.get('winning_price'))}**{wr} "
-                    f"| {fmt_eok_compact(cp)} "
-                    f"| {discount_badge(sc.get('winning_price'), cp)} "
+                    f"| {comp_c} "
+                    f"| {gap_c} "
+                    f"| {fc_s} "
                     f"| {sc.get('auction_date') or '-'} |"
                 )
+
+            lines.extend([
+                f"### 최근 매각(낙찰) 이력 (총 {len(c_sold_sorted)}건)",
+                "",
+                f"낙찰일 기준 **{sold_comp_max_months}개월 이내** 물건만 현재/동기간 호가와 비교합니다. ([전체 낙찰 이력 보기 →](../auctions/sold.md))",
+                "",
+                "| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 호가 | 호가 대비 괴리 | 유찰 | 매각기일 |",
+                "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+            ])
+            for sc in shown_sold:
+                lines.append(_sold_row_md(sc))
             lines.append("")
+            if older_sold:
+                older_items = []
+                for sc in older_sold:
+                    excl = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
+                    wr = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
+                    older_items.append(
+                        f"    <li><code>{sc['case_no']}</code> · {sc.get('dong_ho') or '-'} ({excl}) · "
+                        f"감정가 {fmt_eok_compact(sc.get('appraisal_price'))} → "
+                        f"<strong>낙찰 {fmt_eok_compact(sc.get('winning_price'))}</strong>{wr} · "
+                        f"매각일 <code>{sc.get('auction_date') or '-'}</code></li>"
+                    )
+                lines.append(
+                    f'<details class="auction-detail">\n'
+                    f'<summary><span class="auction-detail-tag">이전 낙찰</span><span>이전 매각 이력 {len(older_sold)}건 더 보기</span></summary>\n'
+                    f'<div class="auction-detail-body">\n'
+                    f'  <ul class="auction-detail-list">\n'
+                    + "\n".join(older_items)
+                    + "\n  </ul>\n</div>\n</details>\n"
+                )
 
     note_path = NOTES_DIR / f"{c['id']}.md"
     if note_path.exists():

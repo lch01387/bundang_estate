@@ -57,6 +57,7 @@ extra_javascript:
   - assets/javascripts/charts.js
   - assets/javascripts/regions.js
   - assets/javascripts/overview_filter.js
+  - assets/javascripts/auction_filter.js
   - assets/javascripts/naver_map_config.js
   - assets/javascripts/complex_map_data.js
   - assets/javascripts/naver_map.js
@@ -70,6 +71,7 @@ nav:
       - 2026년 12월 20일 (일): weekly/2026-W51.md
   - 주간 경매:
       - 전체 경매 추이: auctions/index.md
+      - 낙찰 이력: auctions/sold.md
       - 2026년 12월 27일 (일): auctions/2026-W52.md
   - 단지별 추이:
       - 구성남:

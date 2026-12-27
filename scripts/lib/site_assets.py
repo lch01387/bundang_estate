@@ -151,6 +151,7 @@ def update_mkdocs_nav(
 
     nav_lines.append("  - 주간 경매:")
     nav_lines.append("      - 전체 경매 추이: auctions/index.md")
+    nav_lines.append("      - 낙찰 이력: auctions/sold.md")
     for sw in reversed(snap_weeks):
         slabel = fmt_date_ko(snap_date_map.get(sw)) if snap_date_map.get(sw) else sw
         nav_lines.append(f"      - {slabel}: auctions/{sw}.md")
