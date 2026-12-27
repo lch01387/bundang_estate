@@ -50,7 +50,46 @@
 
 ## 경매 추이 및 현황 { #auctions }
 
-관할법원: **서울동부지방법원** · 현재 진행·예정 중이거나 최근 기록된 경매 물건이 없습니다. ([전체 경매 현황 보기](../auctions/index.md))
+관할법원: **서울동부지방법원** · 전 평형 기준 집계 · [전체 경매 현황 보기](../auctions/index.md)
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">0건 / 대기 1건</div><div class="kpi-sub">신건 0 · 유찰 0 · 감정중 1</div></div>
+  <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value">-</div><div class="kpi-sub">매각기일 확정 물건 없음</div></div>
+  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">- / 0건</div><div class="kpi-sub">감정가 대비 기준</div></div>
+</div>
+
+### 감정평가 · 배당요구 진행대기 물건 (매각기일 지정 전)
+
+| 사건번호 (계) | 경매구분 | 동·호수 (층군) | 접수일 | 배당요구종기 | 청구금액 | 진행 단계 | 비고 |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| `2026타경51555` (경매1계) | 부동산강제경매 | 514동 21층 2102호 (일반(4층+)) | 2026-11-06 | 2027-01-25 | 4.69억 | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 감정평가·배당요구 진행 중 (종기 2027-01-25) |
+
+<details class="auction-detail">
+<summary>사건 상세 · <code>2026타경51555</code> (헬리오시티 514동 21층 2102호) — 진행대기 (감정평가·배당요구 중)</summary>
+<div class="auction-detail-body" markdown="1">
+
+- **관할 / 구분 / 진행단계**: 서울동부지방법원 경매1계 · 부동산강제경매 · **진행대기 (감정평가·배당요구 중)** (`유찰 0회`)
+- **접수일 / 배당요구종기 / 매각기일**: 접수 `2026-11-06` · 배당요구종기 `2027-01-25` · 매각기일 `미지정`
+- **물건 정보 / 청구금액**: 514동 21층 2102호 (전용면적 미공개(감정중) · 일반(4층+)) · 청구금액 `4억 6,892`
+- **점유·임차 / 당사자 현황**: 임차인 등재(석OO, 소유자 석OO과 동일성씨) · 근저당권자 · 교부권자(국세 등)
+- **특이권리·매각조건**: 관련사건 서울동부 2024가합110348 판결정본 기반 강제경매
+- **사건 상세 메모**: 개시결정 2026-11-09, 배당요구종기 2027-01-25. 현재 감정평가 및 현황조사 단계로 감정가·전용면적·매각기일 미지정(추후 물건내역 등록 시 자동 갱신).
+
+</div>
+</details>
+
+### 주차별 경매 추이
+
+<div class="chart-box"><canvas id="auction-complex-songpa_helio_city"></canvas></div>
+<script type="application/json" class="bundang-chart-config" data-target="auction-complex-songpa_helio_city">
+{"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [0], "backgroundColor": "rgba(15, 118, 110, 0.45)", "borderColor": "rgba(15, 118, 110, 0.8)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "진행대기·감정중 건수 (건)", "data": [1], "backgroundColor": "rgba(124, 58, 237, 0.30)", "borderColor": "rgba(124, 58, 237, 0.7)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [null], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "헬리오시티 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 4, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
+</script>
+
+### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
+
+| 조사일 | 주차 | 사건번호 | 상태 | 최저매각가 (율) | 당시 동일조건 호가 | 호가 대비 괴리 | 메모 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 2026-12-27 | `2026-W52` | `2026타경51555` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 강제경매 접수(26.11.06), 배당요구종기 27.01.25 · 감정평가 진행 중 |
 
 ## 단지 메모
 

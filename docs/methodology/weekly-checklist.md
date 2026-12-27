@@ -20,7 +20,9 @@
 
 이후 Antigravity에서 *"이번 주(`YYYY-Www`) 4중 병렬 워크플로우로 수집해줘"*라고 요청하면 `scripts/collect_weekly_workflow.py`가 `config/complexes.yaml`의 단지를 4개 워커(`chrome-1`~`chrome-4`, `flash` 모델)에 자동 분배해 수집하고 `data/weekly/YYYY-Www.csv`까지 병합합니다.
 
-법원 경매 진행·예정·매각결과도 전용 크롬 풀이 켜져 있는 상태에서 `scripts/collect_auctions_workflow.py`로 관할법원(`성남지원`, `서울동부지방법원` 등)별 병렬 수집하고, 비추적 평형 경매 물건의 동일조건 최저 호가를 Npay에서 조회해 `data/auctions/`에 반영합니다.
+법원 경매 진행·예정·매각결과 및 감정평가 진행대기(`배당요구종기공고`) 물건도 전용 크롬 풀이 켜져 있는 상태에서 `scripts/collect_auctions_workflow.py`로 관할법원(`성남지원`, `서울동부지방법원` 등)별 병렬 수집하고, 동기간 동일/유사 조건 최저 호가 및 사건 상세를 `data/auctions/`에 반영합니다.
+
+수집이 끝나면 `notes/weekly/YYYY-Www.md`에 **이번 주 매매가·호가·매물 수·경매가 추이 요약(2~4문장)**을 작성합니다 (예: 매물 증가 대비 호가 유지 여부, 경매 유찰 물건의 접근 가능 범위 도달 여부 등).
 
 ```bash
 # [매주] 2) 수집 완료 후 전용 크롬 4개만 일괄 종료

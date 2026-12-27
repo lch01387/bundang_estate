@@ -9,7 +9,7 @@
   - 전역 조사 기본값: `config/defaults.yaml`
   - 주차별 시세 스냅샷(유일한 시계열 원본): `data/weekly/YYYY-Www.csv`
   - 법원 경매 원본 및 주간 스냅샷: `data/auctions/cases.csv`, `data/auctions/events.csv`, `data/auctions/snapshots/YYYY-Www.csv`
-  - 단지별 정성 메모: `notes/<complex_id>.md`
+  - 단지별 정성 메모 및 주간 시황 요약: `notes/<complex_id>.md`, `notes/weekly/YYYY-Www.md`
   - 조사 방법 문서: `docs/methodology/*.md`
 - **자동 생성 파일은 직접 수동 편집하지 않습니다.**
   - `docs/index.md`, `docs/weekly/*.md`, `docs/auctions/index.md`, `docs/complexes/*.md`, 그리고 `mkdocs.yml`의 `nav:` 섹션은 `python3 scripts/build_docs.py`가 생성합니다.
@@ -45,7 +45,10 @@
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
 - 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
 - 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
-- 법원 경매 진행·예정·매각결과는 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집하며, 경매 물건과 **동일 단지·동일 전용면적·동일 층군(저층 1~3층 vs 일반 4층+)**의 최저 호가를 비교해 `data/auctions/`에 누적합니다.
+- 법원 경매 진행·예정·매각결과 및 **감정평가·배당요구 진행대기(`배당요구종기공고`)** 물건은 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집합니다.
+  - 경매 물건은 **동기간의 동일/유사 조건(같은 단지·전용면적·층군) 최저 호가** 대비 할인/프리미엄과 **유찰 횟수(`유찰 0회` 등)**를 반드시 함께 기록합니다.
+  - 표에 표시할 핵심 수치뿐 아니라 경매구분, 접수일, 배당요구종기일, 청구금액, 진행단계(감정평가중/기일확정), 대지권, 다음 유찰 예상가, 점유·임차/당사자 현황, 특이권리 등을 `data/auctions/cases.csv`에 상세 저장합니다.
+- 매주 주간 수집을 마치면 `notes/weekly/YYYY-Www.md`에 **이번 주 매매가·호가·매물 수 괴리·경매가 추이를 2~4문장으로 요약**해 기록합니다 (미작성 시 `build_docs.py`가 데이터 기반으로 자동 생성).
 - 금액은 모두 **만원 단위 정수**로 저장합니다 (예: 15억 5,000만원 → `155000`).
 - 수집 후 반드시 아래 명령으로 검증 및 문서 재생성을 수행합니다:
   ```bash
@@ -53,6 +56,7 @@
   python3 scripts/build_docs.py
   ```
 
-## 4. 세부 매물 질의 응답 규칙
+## 4. 세부 매물 · 경매 물건 질의 응답 규칙
 
-- 사용자가 `"포레스티아 최저가 몇 동이야?"`, `"저층 빼고 얼마야?"`, `"대지지분 얼마야?"`, `"경매 나온 거 있어?"` 등을 물으면 `data/weekly/*.csv`, `data/auctions/*.csv`, `config/complexes.yaml`을 직접 읽어 답변합니다.
+- 사용자가 `"포레스티아 최저가 몇 동이야?"`, `"저층 빼고 얼마야?"`, `"대지지분 얼마야?"`, `"경매 나온 거 있어?"`, `"파크리오 경매 물건 임차인이나 진행상태 어때?"` 등을 물으면 먼저 `data/weekly/*.csv`, `data/auctions/{cases,events}.csv`, `config/complexes.yaml`을 직접 읽어 답변합니다.
+- 경매 물건에 대해 CSV에 기록된 요약보다 더 깊은 정보(매각물건명세서·현황조사서·감정평가서 세부내역, 최신 기일결과, 당사자·권리관계 원문 등)가 필요한 질의인 경우, **대한민국 법원 경매정보(`courtauction.go.kr`)에 직접 접속해 실시간으로 조회·확인해 답변하는 것을 허용**합니다.

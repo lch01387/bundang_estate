@@ -43,19 +43,31 @@ CASE_COLUMNS = [
     "dept",
     "case_no",
     "item_no",
+    "case_type",
+    "receipt_date",
+    "claim_amount",
+    "dividend_deadline",
+    "stage",
     "dong_ho",
     "exclusive_m2",
+    "land_right_m2",
     "floor_band",
     "matched_area_type",
     "appraisal_price",
     "min_bid_price",
     "min_bid_rate",
+    "next_min_bid_price",
     "fail_count",
     "status",
     "auction_date",
+    "comp_date",
+    "comp_match_type",
     "comp_asking_price",
     "comp_source",
     "comp_asking_note",
+    "occupancy_status",
+    "special_rights",
+    "case_detail_summary",
     "winning_price",
     "winning_rate",
     "note",
@@ -84,6 +96,7 @@ SNAPSHOT_COLUMNS = [
     "week",
     "complex_id",
     "active_count",
+    "pending_count",
     "new_count",
     "failed_count",
     "appraisal_low",
@@ -99,6 +112,7 @@ SNAPSHOT_COLUMNS = [
 ]
 
 ACTIVE_STATUSES = {"신건", "유찰", "매각예정", "변경", "재매각"}
+PENDING_STATUSES = {"진행대기"}
 
 CASE_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -108,19 +122,31 @@ CASE_SCHEMA: dict[str, Any] = {
         "dept": {"type": "string"},
         "case_no": {"type": "string"},
         "item_no": {"type": "string"},
+        "case_type": {"type": "string"},
+        "receipt_date": {"type": "string"},
+        "claim_amount": {"type": ["integer", "null"]},
+        "dividend_deadline": {"type": "string"},
+        "stage": {"type": "string"},
         "dong_ho": {"type": "string"},
         "exclusive_m2": {"type": "string"},
+        "land_right_m2": {"type": "string"},
         "floor_band": {"type": "string"},
         "matched_area_type": {"type": "string"},
         "appraisal_price": {"type": ["integer", "null"]},
         "min_bid_price": {"type": ["integer", "null"]},
         "min_bid_rate": {"type": ["number", "null"]},
+        "next_min_bid_price": {"type": ["integer", "null"]},
         "fail_count": {"type": ["integer", "null"]},
         "status": {"type": "string"},
         "auction_date": {"type": "string"},
+        "comp_date": {"type": "string"},
+        "comp_match_type": {"type": "string"},
         "comp_asking_price": {"type": ["integer", "null"]},
         "comp_source": {"type": "string"},
         "comp_asking_note": {"type": "string"},
+        "occupancy_status": {"type": "string"},
+        "special_rights": {"type": "string"},
+        "case_detail_summary": {"type": "string"},
         "winning_price": {"type": ["integer", "null"]},
         "winning_rate": {"type": ["number", "null"]},
         "note": {"type": "string"},
@@ -131,12 +157,9 @@ CASE_SCHEMA: dict[str, Any] = {
         "case_no",
         "item_no",
         "dong_ho",
-        "exclusive_m2",
         "floor_band",
-        "appraisal_price",
-        "min_bid_price",
+        "fail_count",
         "status",
-        "auction_date",
     ],
 }
 
@@ -292,16 +315,21 @@ SEARCH STEPS ON `courtauction.go.kr`:
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslSchdGdsCortOfc`), `건물 > 주거용건물 > 아파트`, click `mf_wfm_mainFrame_btn_dspslSchdGdsSrch`, set page size to `40`.
 3. **매각결과검색** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ158M00.xml`):
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslRsltSrchCortOfc`), result `매각`, search and check for any sold apartments matching our target complexes.
+4. **배당요구종기공고** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ141M00.xml&pgjId=142M01`) — captures **감정평가·배당요구 진행대기** cases BEFORE a sale date is set!
+   - Select `소재지(지번주소)` radio (`mf_wfm_mainFrame_rad_srchCond_input_2`) and query each target complex's `umd_nm` (exclude non-residential 상가/근린생활시설).
+   - For any matched pending case (or active case), query **경매사건검색** (`PGJ159M00.xml`) to collect rich details: `case_type` (부동산임의경매/강제경매), `receipt_date`, `claim_amount` (만원), `dividend_deadline`, `stage`, `occupancy_status` (임차인·근저당·가압류 요약), `special_rights`, `case_detail_summary`.
 
 MATCHING & COMPARABLE ASKING PRICE RULES:
-- Match a listing to a target complex ONLY when BOTH its address contains `umd_nm` (법정동) AND ALL `auction_keywords` match (avoid false positives from other cities/complexes!).
+- Match a listing to a target complex ONLY when BOTH its address contains `umd_nm` (법정동) AND ALL `auction_keywords` match (avoid false positives like 상가/근린생활시설 or neighboring complex lot numbers!).
 - Collect ALL floor-area types within matched complexes (do NOT filter out non-tracked areas!).
 - **All prices MUST be integers in 만원 (manwon)** (divide 원 by 10,000, e.g. `1,400,000,000원` → `140000`).
 - Set `floor_band`: `"저층(1~3층)"` if floor is 1~3층, else `"일반(4층+)"`.
-- Set `status`: `"신건"` (유찰 0회 진행), `"유찰"` (유찰 1회+), `"매각예정"`, `"매각"`, `"취하"`, or `"변경"`.
-- **CRITICAL — Comparable lowest asking price (`comp_asking_price`)**:
-  - If the auction item's `exclusive_m2` matches one of `tracked_areas` (within ±0.15㎡): set `matched_area_type`, set `comp_source: "주간DB(동일평형)"`, and use `latest_special_price` (for `저층(1~3층)` if present) or `latest_normal_price` (for `일반(4층+)`).
-  - If the auction item is a **non-tracked area** in a matched complex (e.g. Parkrio 35.24㎡): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` area type, sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a brief `comp_asking_note`!
+- Set `status`: `"신건"` (유찰 0회 진행), `"유찰"` (유찰 1회+), `"매각예정"`, `"진행대기"` (감정평가·배당요구 진행 중), `"매각"`, `"취하"`, or `"변경"`. Always record integer `fail_count` (`0` for 신건/진행대기).
+- Set `next_min_bid_price`: if active (`신건`/`유찰`), calculate 80% of current `min_bid_price` (rounded to 만원) as next-round projected minimum bid.
+- **CRITICAL — Same-period comparable asking price (`comp_asking_price`, `comp_date`, `comp_match_type`)**:
+  - Set `comp_date` to `"{target_date}"` (동기간 비교 기준일).
+  - If the auction item's `exclusive_m2` matches one of `tracked_areas` (within ±0.15㎡): set `matched_area_type`, `comp_match_type: "동일조건"`, `comp_source: "주간DB(동일평형)"`, and use `latest_special_price` (for `저층(1~3층)` if present) or `latest_normal_price` (for `일반(4층+)`).
+  - If the auction item is a **non-tracked area** in a matched complex (and has `exclusive_m2` + `min_bid_price`): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` (or closest similar area → set `comp_match_type: "유사조건"`), sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a clear `comp_asking_note`!
 
 TARGET COMPLEXES FOR `{court_name}`:
 {json.dumps(target_payload, ensure_ascii=False, indent=2)}
@@ -381,10 +409,14 @@ for res in results:
             )
         existing_cases[k] = row
 
-# Write cases.csv sorted by active first, then auction_date
+# Write cases.csv sorted by active first, then pending, then closed
 sorted_cases = sorted(
     existing_cases.values(),
-    key=lambda r: (0 if r.get("status") in ACTIVE_STATUSES else 1, r.get("auction_date") or "9999-99-99", r.get("case_no") or ""),
+    key=lambda r: (
+        0 if r.get("status") in ACTIVE_STATUSES else (1 if r.get("status") in PENDING_STATUSES else 2),
+        r.get("auction_date") or r.get("dividend_deadline") or "9999-99-99",
+        r.get("case_no") or "",
+    ),
 )
 with CASES_PATH.open("w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=CASE_COLUMNS)
@@ -408,6 +440,7 @@ for comp in all_complexes:
     cid = comp["id"]
     c_cases = [r for r in sorted_cases if r.get("complex_id") == cid]
     active = [r for r in c_cases if r.get("status") in ACTIVE_STATUSES]
+    pending = [r for r in c_cases if r.get("status") in PENDING_STATUSES]
     sold = [r for r in c_cases if r.get("status") == "매각"]
 
     new_cnt = sum(1 for r in active if r.get("status") == "신건")
@@ -441,6 +474,7 @@ for comp in all_complexes:
             "week": target_week,
             "complex_id": cid,
             "active_count": str(len(active)),
+            "pending_count": str(len(pending)),
             "new_count": str(new_cnt),
             "failed_count": str(fail_cnt),
             "appraisal_low": str(min(appraisals)) if appraisals else "",

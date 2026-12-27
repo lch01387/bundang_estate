@@ -21,19 +21,31 @@ AUCTION_CASE_COLUMNS = [
     "dept",
     "case_no",
     "item_no",
+    "case_type",
+    "receipt_date",
+    "claim_amount",
+    "dividend_deadline",
+    "stage",
     "dong_ho",
     "exclusive_m2",
+    "land_right_m2",
     "floor_band",
     "matched_area_type",
     "appraisal_price",
     "min_bid_price",
     "min_bid_rate",
+    "next_min_bid_price",
     "fail_count",
     "status",
     "auction_date",
+    "comp_date",
+    "comp_match_type",
     "comp_asking_price",
     "comp_source",
     "comp_asking_note",
+    "occupancy_status",
+    "special_rights",
+    "case_detail_summary",
     "winning_price",
     "winning_rate",
     "note",
@@ -244,7 +256,7 @@ def main() -> int:
                     if ckey in seen_cases:
                         errors.append(f"auctions/cases.csv:{idx}: duplicate case {ckey}")
                     seen_cases.add(ckey)
-                    for col in ("appraisal_price", "min_bid_price", "comp_asking_price", "winning_price", "fail_count"):
+                    for col in ("claim_amount", "appraisal_price", "min_bid_price", "next_min_bid_price", "comp_asking_price", "winning_price", "fail_count"):
                         raw = row.get(col, "")
                         try:
                             val = parse_opt_int(raw)

@@ -2,42 +2,107 @@
 
 최신 조사 기준일: **`2026-12-27`** (2026-W52) · 출처: [대한민국 법원 경매정보](https://www.courtauction.go.kr/pgj/index.on) (서울동부지방법원 · 성남지원)
 
-> **동일조건 최저 호가 대비 괴리**: 경매 물건은 추적 중인 대표 평형 외 모든 평형에서 발생할 수 있으므로, **같은 단지 · 같은 전용면적 · 같은 층군(저층 1~3층 vs 일반 4층+)**의 Npay 최저 호가와 경매 최저매각가를 비교합니다. 호가 대비 **-10% 이상 할인**은 진한 초록 배지, **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.
+> **동기간 동일/유사 조건 호가 대비 괴리 & 유찰 횟수**: 경매 최저매각가와 **동기간의 같은 단지 · 동일(또는 유사) 전용면적 · 동일 층군(저층 1~3층 vs 일반 4층+)** Npay 최저 호가를 비교합니다. 아직 유찰되지 않아 호가보다 비싸거나 할인폭이 작은 물건도 **유찰 횟수(`유찰 0회` 등)**를 함께 표시해 바로 판단할 수 있습니다. 호가 대비 **-10% 이상 할인**은 초록 배지(접근 검토 구간), **0~-10% 할인**은 파란 배지, 호가 이상은 붉은 배지로 강조합니다.
 
 <div class="kpi-grid kpi-grid-4">
-  <div class="kpi-card"><div class="kpi-label">진행·예정 경매</div><div class="kpi-value">1건</div><div class="kpi-sub">신건 1 · 유찰 0</div></div>
-  <div class="kpi-card"><div class="kpi-label">경매 진행 단지</div><div class="kpi-value">1 / 7개</div><div class="kpi-sub">전 평형 기준 집계</div></div>
-  <div class="kpi-card"><div class="kpi-label">동일조건 호가 대비 최대 할인</div><div class="kpi-value"><span class="discount-mild">▼ -5,000만 (-3.4%)</span></div><div class="kpi-sub">파크리오 · 전용 35.24㎡ (일반(4층+))</div></div>
-  <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">100.0%</div><div class="kpi-sub">호가 대비 평균 -3.4%</div></div>
+  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">1건 / 대기 3건</div><div class="kpi-sub">신건 1 · 유찰 0 · 감정중 3</div></div>
+  <div class="kpi-card"><div class="kpi-label">경매 발생 단지</div><div class="kpi-value">2 / 7개</div><div class="kpi-sub">진행 1 · 대기 포함 2개</div></div>
+  <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value"><span class="discount-mild">▼ -5,000만 (-3.4%)</span></div><div class="kpi-sub">파크리오 · 35.24㎡ · 유찰 0회</div></div>
+  <div class="kpi-card"><div class="kpi-label">평균 최저가율 (감정가 대비)</div><div class="kpi-value">100.0%</div><div class="kpi-sub">동기간 호가 대비 평균 -3.4%</div></div>
 </div>
 
 ## 1. 단지별 경매 종합 현황 (컬럼 클릭 시 정렬)
 
-| 권역 | 단지명 | 관할법원 | 진행·예정 | 신건 / 유찰 | 최저매각가 범위 | 동일조건 호가 대비 최대 할인 | 평균 최저가율 | 빠른 매각기일 | 최근 낙찰 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | 서울동부지방법원 | **1건** | 1 / 0 | 14.00억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 100.0% | 2027-01-04 | - |
-| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](../complexes/sanseong_forestia.md#auctions) | 성남지원 | 0건 | - | - | - | - | - | - |
-| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](../complexes/sanseong_harriston.md#auctions) | 성남지원 | 0건 | - | - | - | - | - | - |
-| <span class="tag-region tag-region--bundang">분당</span> | [상록라이프](../complexes/bundang_sangnok_life.md#auctions) | 성남지원 | 0건 | - | - | - | - | - | - |
-| <span class="tag-region tag-region--bundang">분당</span> | [한솔6단지주공](../complexes/bundang_hansol_6.md#auctions) | 성남지원 | 0건 | - | - | - | - | - | - |
-| <span class="tag-region tag-region--bundang">분당</span> | [상록우성](../complexes/bundang_sangnok_woosung.md#auctions) | 성남지원 | 0건 | - | - | - | - | - | - |
-| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | 서울동부지방법원 | 0건 | - | - | - | - | - | - |
+| 권역 | 단지명 | 관할법원 | 진행 | 대기(감정중) | 신건 / 유찰 | 최저매각가 범위 | 동기간 호가 대비 괴리 (유찰) | 평균 최저가율 | 빠른 매각기일 | 최근 낙찰 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | 서울동부지방법원 | **1건** | <span class="auction-status auction-status--pending">2건</span> | 1 / 0 | 14.00억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> (유찰0) | 100.0% | 2027-01-04 | - |
+| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | 서울동부지방법원 | 0건 | <span class="auction-status auction-status--pending">1건</span> | - | - | - | - | - | - |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](../complexes/sanseong_forestia.md#auctions) | 성남지원 | 0건 | 0건 | - | - | - | - | - | - |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](../complexes/sanseong_harriston.md#auctions) | 성남지원 | 0건 | 0건 | - | - | - | - | - | - |
+| <span class="tag-region tag-region--bundang">분당</span> | [상록라이프](../complexes/bundang_sangnok_life.md#auctions) | 성남지원 | 0건 | 0건 | - | - | - | - | - | - |
+| <span class="tag-region tag-region--bundang">분당</span> | [한솔6단지주공](../complexes/bundang_hansol_6.md#auctions) | 성남지원 | 0건 | 0건 | - | - | - | - | - | - |
+| <span class="tag-region tag-region--bundang">분당</span> | [상록우성](../complexes/bundang_sangnok_woosung.md#auctions) | 성남지원 | 0건 | 0건 | - | - | - | - | - | - |
 
-## 2. 진행·예정 경매 물건 상세 (동일조건 최저 호가 비교)
+## 2. 진행·예정 경매 물건 상세 (동기간 동일/유사조건 호가 비교)
 
-| 권역 | 단지명 | 사건번호 (계) | 동·호수 (전용㎡ · 층군) | 감정가 | 최저매각가 (율) | 동일조건 최저 호가 | 호가 대비 괴리 | 진행상태 | 매각기일 | 비고 |
-| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | `2026타경50317` (경매7계) | 101동 7층 708호 (35.24㎡ · 일반(4층+)) | 14.00억 | **14.00억** (100%) | 14.50억 | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | <span class="auction-status auction-status--new">신건</span> | 2027-01-04 | 등기상 708호이나 현황(출입문표시) 705호 불일치 |
+| 권역 | 단지명 | 사건번호 (계) | 동·호수 (전용㎡ · 층군) | 감정가 | 최저매각가 (율) | 동기간 비교 호가 (조건) | 호가 대비 괴리 | 진행상태 (유찰) | 매각기일 | 다음 유찰 예상가(80%) |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | `2026타경50317` (경매7계) | 101동 7층 708호 (35.24㎡ · 일반(4층+)) | 14.00억 | **14.00억** (100%) | 14.50억 (동일조건) | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | <span class="auction-status auction-status--new">신건 (유찰 0회)</span> | 2027-01-04 | 11.20억 <span class="discount-strong">▼ -22.8%</span> |
 
-!!! note "동일조건 비교 호가 산출 근거"
-    - **`2026타경50317` (파크리오)** [Npay직접조회]: 파크리오 52㎡(전용 35.24) 102동 중/23층 일반 최저 호가 14.5억 (101동 중층 15.5억, 26.12.27 기준)
+<details class="auction-detail">
+<summary>사건 상세 · <code>2026타경50317</code> (파크리오 101동 7층 708호) — 매각공고 (기일확정 · 유찰 0회)</summary>
+<div class="auction-detail-body" markdown="1">
 
-### 가격 비교 차트 (감정가 · 동일조건 최저 호가 · 최저매각가)
+- **관할 / 구분 / 진행단계**: 서울동부지방법원 경매7계 · 부동산임의경매 · **매각공고 (기일확정 · 유찰 0회)** (`유찰 0회`)
+- **접수일 / 배당요구종기 / 매각기일**: 접수 `2026-03-05` · 배당요구종기 `2026-05-26` · 매각기일 `2027-01-04`
+- **물건 정보 / 청구금액**: 101동 7층 708호 (전용 35.24㎡ · 대지권 16.25㎡ · 일반(4층+)) · 청구금액 `3억 7,178`
+- **경매가 / 다음 유찰 예상가(80%)**: 감정가 `14억` · 최저매각가 **`14억`** (100%) · 다음 유찰 시 `11억 2,000` (11.20억) <span class="discount-strong">▼ -3억 3,000 (-22.8%)</span>
+- **동기간 동일조건 호가 비교 (2026-12-27)**: `14억 5,000` [Npay직접조회] 대비 <span class="discount-mild">▼ -5,000만 (-3.4%)</span> — 파크리오 52㎡(전용 35.24) 102동 중/23층 일반 최저 호가 14.5억 (101동 중층 15.5억, 26.12.27 동기간 기준)
+- **점유·임차 / 당사자 현황**: 임차인 등재(이OO·농OO 등) · 가압류권자 2 · 교부권자(국세 등) — 매각물건명세서(기일 1주전 공개) 대항력 확인 필수
+- **특이권리·매각조건**: 등기상 708호이나 현황(출입문표시) 705호 불일치(감정평가 시 가격차이 없음 판단)
+- **사건 상세 메모**: 입찰법정 제101호 10:00 (매각결정기일 2027-01-11, 보증금 1억4,000만). 1회 유찰 시 최저가 11.20억(80%)으로 동기간 호가 대비 -3억 3,000만(-22.8%) 진입 예상.
+
+</div>
+</details>
+
+### 가격 비교 차트 (감정가 · 동기간 비교 호가 · 최저매각가)
 
 <div class="chart-box"><canvas id="auctions-price-compare"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="auctions-price-compare">
-{"type": "bar", "data": {"labels": ["파크리오 35.24㎡ (2026타경50317)"], "datasets": [{"label": "감정가 (억원)", "data": [14.0], "backgroundColor": "rgba(100, 116, 139, 0.72)", "maxBarThickness": 52}, {"label": "동일조건 최저 호가 (억원)", "data": [14.5], "backgroundColor": "rgba(37, 99, 235, 0.80)", "maxBarThickness": 52}, {"label": "경매 최저매각가 (억원)", "data": [14.0], "backgroundColor": "rgba(5, 150, 105, 0.85)", "maxBarThickness": 52}]}, "options": {"plugins": {"title": {"display": true, "text": "진행 경매 가격 비교 — 감정가 vs 동일조건 최저 호가 vs 최저매각가 (억원)"}}, "scales": {"y": {"beginAtZero": false, "suggestedMin": 11.9, "title": {"display": true, "text": "억원"}}}}}
+{"type": "bar", "data": {"labels": ["파크리오 35.24㎡ (유찰0)"], "datasets": [{"label": "감정가 (억원)", "data": [14.0], "backgroundColor": "rgba(100, 116, 139, 0.72)", "maxBarThickness": 52}, {"label": "동기간 비교 최저 호가 (억원)", "data": [14.5], "backgroundColor": "rgba(37, 99, 235, 0.80)", "maxBarThickness": 52}, {"label": "경매 최저매각가 (억원)", "data": [14.0], "backgroundColor": "rgba(5, 150, 105, 0.85)", "maxBarThickness": 52}]}, "options": {"plugins": {"title": {"display": true, "text": "진행 경매 가격 비교 — 감정가 vs 동기간 비교 호가 vs 최저매각가 (억원)"}}, "scales": {"y": {"beginAtZero": false, "suggestedMin": 11.9, "title": {"display": true, "text": "억원"}}}}}
 </script>
+
+### 감정평가 · 배당요구 진행대기 물건 (매각기일 지정 전)
+
+> 경매 개시결정 이후 **감정평가 및 배당요구종기 단계에 있어 아직 감정가·매각기일이 확정되지 않은 예비 경매 물건**입니다. 감정가 및 매각기일이 확정되면 위 진행 목록으로 자동 승격됩니다.
+
+| 권역 | 단지명 | 사건번호 (계) | 경매구분 | 동·호수 (층군) | 접수일 | 배당요구종기 | 청구금액 | 진행 단계 | 비고 |
+| :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | `2026타경51555` (경매1계) | 부동산강제경매 | 514동 21층 2102호 (일반(4층+)) | 2026-11-06 | 2027-01-25 | 4.69억 | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 감정평가·배당요구 진행 중 (종기 2027-01-25) |
+| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | `2026타경51602` (경매2계) | 부동산강제경매 | 303동 7층 702호 (일반(4층+)) | 2026-11-09 | 2027-02-03 | 7.60억 | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 감정평가·배당요구 진행 중 (종기 2027-02-03) |
+| <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](../complexes/jamsil_parkrio.md#auctions) | `2026타경51810` (경매7계) | - | 309동 14층 1402호 (일반(4층+)) | 2026-12-24 | - | - | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | 2026-12-24 개시결정 직후 (감정평가 대기) |
+
+<details class="auction-detail">
+<summary>사건 상세 · <code>2026타경51555</code> (헬리오시티 514동 21층 2102호) — 진행대기 (감정평가·배당요구 중)</summary>
+<div class="auction-detail-body" markdown="1">
+
+- **관할 / 구분 / 진행단계**: 서울동부지방법원 경매1계 · 부동산강제경매 · **진행대기 (감정평가·배당요구 중)** (`유찰 0회`)
+- **접수일 / 배당요구종기 / 매각기일**: 접수 `2026-11-06` · 배당요구종기 `2027-01-25` · 매각기일 `미지정`
+- **물건 정보 / 청구금액**: 514동 21층 2102호 (전용면적 미공개(감정중) · 일반(4층+)) · 청구금액 `4억 6,892`
+- **점유·임차 / 당사자 현황**: 임차인 등재(석OO, 소유자 석OO과 동일성씨) · 근저당권자 · 교부권자(국세 등)
+- **특이권리·매각조건**: 관련사건 서울동부 2024가합110348 판결정본 기반 강제경매
+- **사건 상세 메모**: 개시결정 2026-11-09, 배당요구종기 2027-01-25. 현재 감정평가 및 현황조사 단계로 감정가·전용면적·매각기일 미지정(추후 물건내역 등록 시 자동 갱신).
+
+</div>
+</details>
+
+<details class="auction-detail">
+<summary>사건 상세 · <code>2026타경51602</code> (파크리오 303동 7층 702호) — 진행대기 (감정평가·배당요구 중)</summary>
+<div class="auction-detail-body" markdown="1">
+
+- **관할 / 구분 / 진행단계**: 서울동부지방법원 경매2계 · 부동산강제경매 · **진행대기 (감정평가·배당요구 중)** (`유찰 0회`)
+- **접수일 / 배당요구종기 / 매각기일**: 접수 `2026-11-09` · 배당요구종기 `2027-02-03` · 매각기일 `미지정`
+- **물건 정보 / 청구금액**: 303동 7층 702호 (전용면적 미공개(감정중) · 일반(4층+)) · 청구금액 `7억 6,000`
+- **점유·임차 / 당사자 현황**: 근저당권자 4 · 가압류권자 2 (현 시점 임차인 미등재)
+- **특이권리·매각조건**: 공정증서 기반 강제경매
+- **사건 상세 메모**: 개시결정 2026-11-12, 배당요구종기 2027-02-03. 현재 감정평가 및 현황조사 단계로 감정가·전용면적·매각기일 미지정(추후 물건내역 등록 시 자동 갱신).
+
+</div>
+</details>
+
+<details class="auction-detail">
+<summary>사건 상세 · <code>2026타경51810</code> (파크리오 309동 14층 1402호) — 진행대기 (경매개시결정 직후 · 감정평가 대기)</summary>
+<div class="auction-detail-body" markdown="1">
+
+- **관할 / 구분 / 진행단계**: 서울동부지방법원 경매7계 · - · **진행대기 (경매개시결정 직후 · 감정평가 대기)** (`유찰 0회`)
+- **접수일 / 배당요구종기 / 매각기일**: 접수 `2026-12-24` · 배당요구종기 `-` · 매각기일 `미지정`
+- **물건 정보 / 청구금액**: 309동 14층 1402호 (전용면적 미공개(감정중) · 일반(4층+)) · 청구금액 `-`
+- **점유·임차 / 당사자 현황**: 개시결정 14일 미경과로 당사자·임차인 정보 비공개
+- **특이권리·매각조건**: 배당요구종기공고 단계
+- **사건 상세 메모**: 2026-12-24 배당요구종기공고 등록. 개시결정 14일 경과(2027-01-07 이후) 후 사건상세·청구금액·배당요구종기일·감정가 순차 공개 예정.
+
+</div>
+</details>
 
 ## 3. 주차별 경매 추이
 
@@ -46,9 +111,9 @@
 {"type": "bar", "data": {"labels": ["2026-W52"], "datasets": [{"type": "bar", "label": "구성남 진행 건수", "data": [0], "backgroundColor": "#0d9488", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "분당 진행 건수", "data": [0], "backgroundColor": "#2563eb", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "송파 진행 건수", "data": [0], "backgroundColor": "#7c3aed", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "잠실 진행 건수", "data": [1], "backgroundColor": "#ea580c", "stack": "active_counts", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [100.0], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [96.6], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "주차별 권역 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 5, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "진행 경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
 </script>
 
-| 주차 | 조사일 | 전체 진행·예정 | 신건 / 유찰 | 진행 단지 수 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 | 당주 낙찰 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `2026-W52` | 2026-12-27 | **1건** | 1 / 0 | 1개 | 100.0% | -3.4% | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 0건 |
+| 주차 | 조사일 | 진행 경매 | 대기(감정중) | 신건 / 유찰 | 관련 단지 수 | 평균 최저가율 | 평균 호가 괴리 | 최대 호가 할인 | 당주 낙찰 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2026-W52` | 2026-12-27 | **1건** | 3건 | 1 / 0 | 2개 | 100.0% | -3.4% | <span class="discount-mild">▼ -5,000만 (-3.4%)</span> | 0건 |
 
 ## 4. 최근 매각(낙찰) 결과 이력
 

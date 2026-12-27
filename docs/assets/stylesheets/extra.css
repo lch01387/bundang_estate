@@ -422,6 +422,12 @@ article table th[aria-sort="descending"]::after {
   color: #334155;
 }
 
+.auction-status--pending {
+  background: rgba(124, 58, 237, 0.14);
+  color: #6d28d9;
+  border: 1px dashed rgba(124, 58, 237, 0.45);
+}
+
 [data-md-color-scheme="slate"] .auction-status--new {
   background: rgba(56, 189, 248, 0.22);
   color: #7dd3fc;
@@ -435,4 +441,46 @@ article table th[aria-sort="descending"]::after {
 [data-md-color-scheme="slate"] .auction-status--sold {
   background: rgba(148, 163, 184, 0.22);
   color: #cbd5e1;
+}
+
+[data-md-color-scheme="slate"] .auction-status--pending {
+  background: rgba(167, 139, 250, 0.2);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+/* Collapsible detailed auction case card */
+details.auction-detail {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  margin: 0.55rem 0;
+  background: var(--md-code-bg-color);
+}
+
+details.auction-detail > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  list-style: none;
+}
+
+details.auction-detail > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.auction-detail > summary::before {
+  content: "▸ ";
+  color: var(--md-primary-fg-color);
+}
+
+details.auction-detail[open] > summary::before {
+  content: "▾ ";
+}
+
+details.auction-detail > .auction-detail-body {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.88rem;
 }
