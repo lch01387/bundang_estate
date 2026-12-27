@@ -55,6 +55,8 @@ auctions:
   onboarding_lookback_months: 1         # 새 단지 추가 시: 직전 1개월치 진행·대기 경매 초기 수집
   onboarding_sold_lookback_months: 6    # 새 단지 추가 시: 최근 6개월치 낙찰(매각) 이력 초기 수집
   sold_comp_asking_max_months: 2        # 낙찰일 기준 2개월 이내 물건만 현재/동기간 호가와 비교 (2개월 초과는 호가 비교 제외)
-  primary_source: "https://www.courtauction.go.kr"     # 진행·예정·진행대기(배당요구종기공고)·최근 7일 매각결과 공식 출처
-  sold_history_source: "https://apartsearcher.ai"      # 과거 6개월치 낙찰 소급 조회 및 7일 초과 조사 공백 보완용 공개 아카이브
-  sold_gap_backfill_after_days: 7                      # 직전 조사일 대비 경과일 > 7일이면, 최근 7일은 courtauction.go.kr + 나머지 초과 공백일(last_date ~ today-7d)은 apartsearcher.ai로 자동 보완
+  primary_source: "https://www.courtauction.go.kr"     # 진행·예정·진행대기(배당요구종기공고)·최근 7일 매각결과 공식 출처 및 종국결과(배당종결/기각/취하) 교차 검증
+  sold_history_sources:                                # 과거 6개월치 낙찰 소급 조회 및 7일 초과 공백 보완용 공개 아카이브 (수도권·경기 누락 방지 위해 병행 교차 조회)
+    - "https://apartsearcher.ai"                       # 서울·최근 경기 커버리지 우수
+    - "https://richgo.ai"                              # 경기(분당·성남·수지) 과거 낙찰 커버리지 보완 교차 확인
+  sold_gap_backfill_after_days: 7                      # 직전 조사일 대비 경과일 > 7일이면, 최근 7일은 courtauction.go.kr + 나머지 초과 공백일(last_date ~ today-7d)은 위 아카이브 교차 조회로 자동 보완

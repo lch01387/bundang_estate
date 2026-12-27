@@ -272,7 +272,7 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
     gap_note = (
         f"- **GAP > 7 DAYS DETECTED** ({gap_days} days since last snapshot `{last_snap_date_str}`): "
         f"query `courtauction.go.kr` for the most recent 7 days (`{gap_cutoff_date}` ~ `{target_date}`) AND "
-        f"query `https://apartsearcher.ai` to backfill any sold (`매각`/`낙찰`) cases in the uncovered gap window (`{last_snap_date_str}` ~ `{gap_cutoff_date}`)!\n"
+        f"cross-check BOTH `https://apartsearcher.ai` and `https://richgo.ai` to backfill any sold (`매각`/`낙찰`) cases in the uncovered gap window (`{last_snap_date_str}` ~ `{gap_cutoff_date}`), verifying final disposition (`배당종결`/`매각`, excluding `기각`/`취하`) on `courtauction.go.kr` `PGJ159M00.xml`!\n"
         if last_snap_date_str and gap_days > 7
         else ""
     )
@@ -281,10 +281,10 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
         "LOOKBACK POLICY:\n"
         "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, newly sold cases, withdrawals) since the last snapshot.\n"
         f"{gap_note}"
-        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** for 진행·예정·배당요구종기공고 AND a **past 6-month lookback** for 매각결과검색(낙찰 물건 via `https://apartsearcher.ai`).\n"
-        "- Sold backfill mode (`mode == 'sold_backfill'`): query **past 6 months** of 매각/낙찰 across all target complexes via `https://apartsearcher.ai`.\n"
+        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** for 진행·예정·배당요구종기공고 AND a **past 6-month lookback** for 매각결과(낙찰) by cross-checking BOTH `https://apartsearcher.ai` and `https://richgo.ai` (plus `courtauction.go.kr` `PGJ159M00.xml` to exclude `기각`/`취하`).\n"
+        "- Sold backfill mode (`mode == 'sold_backfill'`): cross-check BOTH `https://apartsearcher.ai` and `https://richgo.ai` for **past 6 months** of 매각/낙찰 across all target complexes.\n"
         if collection_mode != "baseline"
-        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** for 진행/예정/배당요구종기공고 and **past 6 months** for 매각결과(낙찰 via `https://apartsearcher.ai`).\n"
+        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** for 진행/예정/배당요구종기공고 and **past 6 months** for 매각결과(낙찰 via `apartsearcher.ai` + `richgo.ai` cross-check).\n"
     )
 
     return f"""You are Auction Worker #{worker_idx} querying Korea Supreme Court Auction (`courtauction.go.kr`) for court `{court_name}` (as of `{target_date}`, week `{target_week}`).
@@ -303,7 +303,7 @@ SEARCH STEPS ON `courtauction.go.kr`:
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_dspslSchdGdsCortOfc`), `건물 > 주거용건물 > 아파트`, click `mf_wfm_mainFrame_btn_dspslSchdGdsSrch`, set page size to `40`.
 3. **매각결과검색** (`https://www.courtauction.go.kr/pgj/index.on` → 메뉴 `경매물건 > 매각결과검색`, `PGJ158M00.xml`):
    - **7-DAY RETENTION NOTE**: `courtauction.go.kr` only retains sold results for **7 days** after the sale date (no date-range search). For regular weekly runs (past 7 days), query `courtauction.go.kr` directly.
-   - **6-MONTH SOLD HISTORY BACKFILL / ONBOARDING**: For newly onboarded complexes (`is_new_complex: true`) or `mode == "sold_backfill"`, query the public auction archive **`https://apartsearcher.ai`** (no login required) for residential apartment sold (`매각`/`낙찰`) records over the past 6 months, and optionally cross-check case basics on `courtauction.go.kr` `경매사건검색` (`PGJ159M00.xml`).
+   - **6-MONTH SOLD HISTORY BACKFILL / ONBOARDING**: For newly onboarded complexes (`is_new_complex: true`), `mode == "sold_backfill"`, or `gap_days > 7`, cross-check BOTH **`https://apartsearcher.ai`** (strong Seoul & recent Gyeonggi coverage) and **`https://richgo.ai`** (strong historical Gyeonggi coverage) for residential apartment sold (`매각`/`낙찰`) records, and verify final disposition (`배당종결`/`매각`, excluding `기각`/`취하`) on `courtauction.go.kr` `경매사건검색` (`PGJ159M00.xml`).
 4. **배당요구종기공고** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ141M00.xml&pgjId=142M01`) — captures **감정평가·배당요구 진행대기** cases BEFORE a sale date is set!
    - Select `소재지(지번주소)` radio (`mf_wfm_mainFrame_rad_srchCond_input_2`) and query each target complex's `umd_nm` (exclude non-residential 상가/근린생활시설).
    - For any matched pending case (or active case), query **경매사건검색** (`PGJ159M00.xml`) to collect rich details: `case_type` (부동산임의경매/강제경매), `receipt_date`, `claim_amount` (만원), `dividend_deadline`, `stage`, `occupancy_status` (임차인·근저당·가압류 요약), `special_rights`, `case_detail_summary`.
