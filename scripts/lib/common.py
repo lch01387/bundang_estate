@@ -417,24 +417,28 @@ def filter_primary_rows(
 
 
 def load_trade_filter_config() -> tuple[bool, float]:
-    """Read direct-deal outlier exclusion settings from config/defaults.yaml."""
+    """Read trade outlier exclusion settings from config/defaults.yaml."""
     if not DEFAULTS_PATH.exists():
         return True, 20.0
     data = yaml.safe_load(DEFAULTS_PATH.read_text(encoding="utf-8")) or {}
     tf = data.get("trade_filtering") or {}
-    exclude = bool(tf.get("exclude_direct_deal_outliers_in_pages", True))
+    exclude = bool(
+        tf.get(
+            "exclude_trade_outliers_in_pages",
+            tf.get("exclude_direct_deal_outliers_in_pages", True),
+        )
+    )
     threshold = float(tf.get("outlier_deviation_pct", 20.0))
     return exclude, threshold
 
 
-def is_direct_deal_outlier(
+def is_trade_outlier(
     amount: int | None,
-    is_direct: bool,
     reference_price: int | None,
     threshold_pct: float = 20.0,
 ) -> bool:
-    """Return True if a direct deal deviates from reference_price by >= threshold_pct."""
-    if not is_direct or amount is None or reference_price is None or reference_price <= 0:
+    """Return True if a trade price deviates from reference_price by >= threshold_pct (any deal type)."""
+    if amount is None or reference_price is None or reference_price <= 0:
         return False
     dev_pct = abs(amount / reference_price - 1.0) * 100.0
     return dev_pct >= threshold_pct
@@ -446,22 +450,17 @@ def filter_display_trades(
     exclude_outliers: bool = True,
     threshold_pct: float = 20.0,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Split trades into (display_trades, excluded_direct_outliers) for GitHub Pages."""
+    """Split trades into (display_trades, excluded_outliers) for GitHub Pages (all deal types)."""
     if not exclude_outliers or not trades:
         return list(trades), []
 
-    broker_prices = [
-        t["deal_amount"]
-        for t in trades
-        if t.get("deal_amount") is not None and (t.get("dealing_gbn") or "").strip() != "직거래"
-    ]
-    ref_price = int(statistics.median(broker_prices)) if broker_prices else fallback_ref_price
+    all_prices = [t["deal_amount"] for t in trades if t.get("deal_amount") is not None]
+    ref_price = int(statistics.median(all_prices)) if len(all_prices) >= 3 else fallback_ref_price
 
     display: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     for t in trades:
-        is_direct = (t.get("dealing_gbn") or "").strip() == "직거래"
-        if is_direct_deal_outlier(t.get("deal_amount"), is_direct, ref_price, threshold_pct):
+        if is_trade_outlier(t.get("deal_amount"), ref_price, threshold_pct):
             excluded.append(t)
         else:
             display.append(t)
@@ -475,7 +474,7 @@ def sanitize_weekly_rows_for_pages(
     exclude_outliers: bool = True,
     threshold_pct: float = 20.0,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Return display copies of weekly rows with direct-deal outlier last_trade_* excluded for Pages."""
+    """Return display copies of weekly rows with outlier last_trade_* excluded for Pages (all deal types)."""
     if not exclude_outliers:
         return by_week
 
@@ -493,14 +492,19 @@ def sanitize_weekly_rows_for_pages(
                 }
                 is_matched_excluded = (nr.get("last_trade_date"), lt_price) in excl_set
 
-                note_txt = nr.get("note") or ""
-                type_txt = nr.get("last_trade_type") or ""
-                is_direct_noted = ("직거래" in type_txt) or ("직거래" in note_txt)
-                ref_p = nr.get("kb_price") or effective_sale_min(nr)
-                is_noted_outlier = is_direct_deal_outlier(lt_price, is_direct_noted, ref_p, threshold_pct)
+                disp_prices = [
+                    t["deal_amount"]
+                    for t in display_trades_by_key.get(key, [])
+                    if t.get("deal_amount") is not None
+                ]
+                ref_p = (
+                    int(statistics.median(disp_prices))
+                    if len(disp_prices) >= 3
+                    else (nr.get("kb_price") or effective_sale_min(nr))
+                )
+                is_price_outlier = is_trade_outlier(lt_price, ref_p, threshold_pct)
 
-                if is_matched_excluded or is_noted_outlier:
-                    # Try falling back to latest non-outlier trade on or before this week's date
+                if is_matched_excluded or is_price_outlier:
                     w_date = (nr.get("date") or "").strip()
                     candidates = [
                         t

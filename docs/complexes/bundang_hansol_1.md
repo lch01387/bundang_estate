@@ -35,9 +35,9 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | [2026년 12월 27일 (일)](../weekly/2026-W52.md) | 13.90억 | <span class="delta-flat">-</span> | 13.00억 | 14.25억 | 13.90억 (26-12-05) | 17건 | 매매 17건(3층 저층 세안고 13억 / 일반 13.9억~15.6억), 전세 0건 |
 
-#### 최근 6개월 국토부 실거래 내역 (총 9건)
+#### 최근 6개월 국토부 실거래 내역 (총 8건)
 
-<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 1건 · <code>26-11</code> 3건 · <code>26-10</code> 2건 · <code>26-08</code> 1건 · <code>26-07</code> 2건</span><span><strong>거래가 범위</strong>: 최저 <strong>11.00억</strong> ~ 최고 <strong>14.83억</strong></span></div>
+<div class="trades-summary-bar"><span><strong>6개월 거래량</strong>: <code>26-12</code> 1건 · <code>26-11</code> 3건 · <code>26-10</code> 2건 · <code>26-07</code> 2건</span><span><strong>거래가 범위</strong>: 최저 <strong>13.30억</strong> ~ 최고 <strong>14.83억</strong></span></div>
 
 | 계약일 | 실거래가 | 현재 호가 대비 | 전용㎡ | 층 | 거래유형 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -47,10 +47,10 @@
 | 2026-11-16 | **14.83억** (14억 8,300) | <span class="discount-strong" title="호가 13.90억 vs 최근 실거래 14.83억 (-9,300만)">▼ -6.3%</span> | 49.35㎡ | 3층 | 중개거래 |
 | 2026-10-30 | **14.65억** (14억 6,500) | <span class="discount-strong" title="호가 13.90억 vs 최근 실거래 14.65억 (-7,500만)">▼ -5.1%</span> | 49.35㎡ | 2층 | 중개거래 |
 | 2026-10-02 | **13.50억** (13억 5,000) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 13.50억 (+4,000만)">▲ +3.0%</span> | 49.35㎡ | 2층 | 중개거래 |
-| 2026-08-10 | **11.00억** (11억) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 11.00억 (+2억 9,000)">▲ +26.4%</span> | 49.35㎡ | 1층 | 중개거래 |
 | 2026-07-22 | **13.30억** (13억 3,000) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 13.30억 (+6,000만)">▲ +4.5%</span> | 49.35㎡ | 14층 | 중개거래 |
+| 2026-07-17 | **13.60억** (13억 6,000) | <span class="discount-premium" title="호가 13.90억 vs 최근 실거래 13.60억 (+3,000만)">▲ +2.2%</span> | 49.35㎡ | 7층 | 중개거래 |
 
-*(총 9건 중 최근 8건 표시 · 전체 원본: `data/transactions/apt_trades.csv`)*
+*(이상치 1건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관))*
 
 ### 전세 추이
 

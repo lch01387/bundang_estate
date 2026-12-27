@@ -542,11 +542,11 @@ def build_weekly_report(
 
 def _render_trades_history_section(
     trades: list[dict[str, Any]],
-    excluded_direct_count: int,
+    excluded_outlier_count: int,
     current_asking: int | None,
 ) -> list[str]:
-    """Render recent 6-month MOLIT actual trades summary & table (direct-deal outliers excluded)."""
-    if not trades and excluded_direct_count == 0:
+    """Render recent 6-month MOLIT actual trades summary & table (all trade outliers excluded)."""
+    if not trades and excluded_outlier_count == 0:
         return []
 
     amounts = [t["deal_amount"] for t in trades if t.get("deal_amount") is not None]
@@ -566,8 +566,8 @@ def _render_trades_history_section(
     footnotes: list[str] = []
     if len(trades) > show_limit:
         footnotes.append(f"총 {len(trades)}건 중 최근 {show_limit}건 표시")
-    if excluded_direct_count > 0:
-        footnotes.append(f"직거래 이상치 {excluded_direct_count}건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관)")
+    if excluded_outlier_count > 0:
+        footnotes.append(f"이상치 {excluded_outlier_count}건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관)")
     elif len(trades) > show_limit:
         footnotes.append("전체 원본: `data/transactions/apt_trades.csv`")
 

@@ -271,24 +271,22 @@ def main() -> int:
 
     print(f"Saved {len(matched_rows)} matched transaction(s) -> {TRADES_OUT_PATH.relative_to(ROOT)}")
 
-    # Compute latest trade per (complex_id, area_type), skipping direct-deal outliers (>=20% vs broker median)
-    # Note: all raw trades including direct-deal outliers remain stored in data/transactions/apt_trades.csv.
-    broker_prices_by_key: dict[tuple[str, str], list[int]] = {}
+    # Compute latest trade per (complex_id, area_type), skipping price outliers (>=20% vs median, any deal type)
+    # Note: all raw trades including outliers remain stored in data/transactions/apt_trades.csv.
+    prices_by_key: dict[tuple[str, str], list[int]] = {}
     for r in matched_rows:
-        if (r.get("dealing_gbn") or "").strip() != "직거래":
-            broker_prices_by_key.setdefault((r["complex_id"], r["area_type"]), []).append(r["deal_amount"])
+        prices_by_key.setdefault((r["complex_id"], r["area_type"]), []).append(r["deal_amount"])
 
     latest_by_key: dict[tuple[str, str], dict[str, Any]] = {}
     for r in matched_rows:
         key = (r["complex_id"], r["area_type"])
         if key in latest_by_key:
             continue
-        if (r.get("dealing_gbn") or "").strip() == "직거래":
-            b_prices = broker_prices_by_key.get(key) or []
-            if b_prices:
-                med = statistics.median(b_prices)
-                if med > 0 and abs(r["deal_amount"] / med - 1.0) * 100.0 >= 20.0:
-                    continue
+        p_list = prices_by_key.get(key) or []
+        if len(p_list) >= 3:
+            med = statistics.median(p_list)
+            if med > 0 and abs(r["deal_amount"] / med - 1.0) * 100.0 >= 20.0:
+                continue
         latest_by_key[key] = r
 
     print("\nLatest matched trades per tracked area:")

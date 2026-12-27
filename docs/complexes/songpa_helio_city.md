@@ -50,7 +50,7 @@
 | 2026-09-06 | **26.90억** (26억 9,000) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.90억 (-3억 9,000)">▼ -14.5%</span> | 59.96㎡ | 17층 | 중개거래 |
 | 2026-07-17 | **26.47억** (26억 4,700) | <span class="discount-strong" title="호가 23.00억 vs 최근 실거래 26.47억 (-3억 4,700)">▼ -13.1%</span> | 59.96㎡ | 18층 | 중개거래 |
 
-*(직거래 이상치 1건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관))*
+*(이상치 1건 페이지 표시 제외(원본 `data/transactions/apt_trades.csv` 보관))*
 
 ### 전세 추이
 
