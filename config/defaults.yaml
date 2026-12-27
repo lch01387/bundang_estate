@@ -56,4 +56,5 @@ auctions:
   onboarding_sold_lookback_months: 6    # 새 단지 추가 시: 최근 6개월치 낙찰(매각) 이력 초기 수집
   sold_comp_asking_max_months: 2        # 낙찰일 기준 2개월 이내 물건만 현재/동기간 호가와 비교 (2개월 초과는 호가 비교 제외)
   primary_source: "https://www.courtauction.go.kr"     # 진행·예정·진행대기(배당요구종기공고)·최근 7일 매각결과 공식 출처
-  sold_history_source: "https://apartsearcher.ai"      # 과거 6개월치 낙찰(매각) 이력 소급 조회용 공개 아카이브 (courtauction.go.kr은 매각결과 7일만 보존)
+  sold_history_source: "https://apartsearcher.ai"      # 과거 6개월치 낙찰 소급 조회 및 7일 초과 조사 공백 보완용 공개 아카이브
+  sold_gap_backfill_after_days: 7                      # 직전 조사일 대비 경과일 > 7일이면, 최근 7일은 courtauction.go.kr + 나머지 초과 공백일(last_date ~ today-7d)은 apartsearcher.ai로 자동 보완

@@ -227,7 +227,38 @@
 
 ## 경매 추이 및 현황 { #auctions }
 
-관할법원: **성남지원** · 현재 진행·진행대기 중이거나 최근 기록된 경매 물건이 없습니다. ([전체 경매 추이 보기](../auctions/index.md))
+관할법원: **성남지원** · 전 평형 기준 집계 · [전체 경매 추이 보기](../auctions/index.md)
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">0건 / 대기 0건</div><div class="kpi-sub">신건 0 · 유찰 0 · 감정중 0</div></div>
+  <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value">-</div><div class="kpi-sub">매각기일 확정 물건 없음</div></div>
+  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">- / 1건</div><div class="kpi-sub">감정가 대비 기준</div></div>
+</div>
+
+### 주차별 경매 추이
+
+<div class="chart-box"><canvas id="auction-complex-sanseong_forestia"></canvas></div>
+<script type="application/json" class="bundang-chart-config" data-target="auction-complex-sanseong_forestia">
+{"type": "bar", "data": {"labels": ["2026.12.27 (일)"], "datasets": [{"type": "bar", "label": "진행 경매 건수 (건)", "data": [0], "backgroundColor": "rgba(15, 118, 110, 0.45)", "borderColor": "rgba(15, 118, 110, 0.8)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "bar", "label": "진행대기·감정중 건수 (건)", "data": [0], "backgroundColor": "rgba(124, 58, 237, 0.30)", "borderColor": "rgba(124, 58, 237, 0.7)", "borderWidth": 1, "stack": "c_auc", "maxBarThickness": 42, "yAxisID": "y", "order": 2}, {"type": "line", "label": "감정가 대비 평균 최저가율 (%)", "data": [null], "borderColor": "#d97706", "backgroundColor": "#d97706", "borderWidth": 2, "borderDash": [6, 4], "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}, {"type": "line", "label": "호가 대비 경매가 비율 (%, 100% 미만=할인)", "data": [null], "borderColor": "#059669", "backgroundColor": "#059669", "borderWidth": 2.5, "tension": 0.2, "pointRadius": 5, "spanGaps": true, "yAxisID": "y1", "order": 1}]}, "options": {"plugins": {"title": {"display": true, "text": "산성역포레스티아 주차별 경매 건수 및 가격 수준 추이"}}, "scales": {"x": {"stacked": true}, "y": {"stacked": true, "beginAtZero": true, "suggestedMax": 4, "position": "left", "ticks": {"stepSize": 1}, "title": {"display": true, "text": "경매 건수 (건)"}}, "y1": {"beginAtZero": false, "suggestedMin": 60, "suggestedMax": 110, "position": "right", "grid": {"drawOnChartArea": false}, "title": {"display": true, "text": "비율 (%)"}}}}}
+</script>
+
+| 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [2026년 12월 27일 (일)](../auctions/2026-W52.md) | 초기 3개월 기준 | **0건** | 0건 | +0 / 유찰 0 / 낙찰 1 | - | - | - |
+
+### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
+
+| 조사일 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| [2026년 7월 6일 (월)](../auctions/2026-W52.md) | `2024타경62283` | <span class="auction-status auction-status--sold">매각 (유찰 0회)</span> | - | - | <span class="delta-flat">-</span> | 6개월 소급 낙찰 — 114동 2층(74.96㎡) 13.81억 낙찰(139%, 응찰 17명, 26.08.27 배당종결) · 2개월 초과 |
+
+### 최근 매각(낙찰) 이력 (총 1건)
+
+낙찰일 기준 **2개월 이내** 물건만 현재/동기간 호가와 비교합니다. ([전체 낙찰 이력 보기 →](../auctions/sold.md))
+
+| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 호가 | 호가 대비 괴리 | 유찰 | 매각기일 |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2024타경62283` | 114동 2층 204호 (74.96㎡) | 9.96억 | **13.81억** (139%) | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | 0회 | 2026-07-06 |
 
 ## 단지 메모
 

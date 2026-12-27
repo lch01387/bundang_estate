@@ -194,9 +194,25 @@ iso_year, iso_week, _ = today.isocalendar()
 target_date = str(args.get("date") or today.isoformat())
 target_week = str(args.get("week") or f"{iso_year}-W{iso_week:02d}")
 worker_model = str(args.get("model") or "flash")
-# Lookback mode: "weekly" (default: 7-day delta), "onboarding" (1-month initial lookback for new complexes), "baseline" (3-month)
+# Lookback mode: "weekly" (default: 7-day delta), "onboarding" (1-month active + 6-month sold for new complexes), "baseline" (3-month)
 collection_mode = str(args.get("mode") or "weekly")
 onboarding_ids = set(args.get("onboarding_complex_ids") or [])
+
+# Detect days elapsed since last auction snapshot so gaps > 7 days are auto-backfilled via apartsearcher.ai
+last_snap_date_str: str | None = None
+gap_days = 7
+if SNAPSHOTS_DIR.exists():
+    prev_snaps = sorted(p for p in SNAPSHOTS_DIR.glob("*.csv") if p.stem < target_week)
+    if prev_snaps:
+        with prev_snaps[-1].open("r", encoding="utf-8", newline="") as f:
+            snap_dates = [r.get("date", "").strip() for r in csv.DictReader(f) if r.get("date", "").strip()]
+        if snap_dates:
+            last_snap_date_str = max(snap_dates)
+            try:
+                gap_days = (dt.date.fromisoformat(target_date) - dt.date.fromisoformat(last_snap_date_str)).days
+            except ValueError:
+                gap_days = 7
+gap_cutoff_date = (dt.date.fromisoformat(target_date) - dt.timedelta(days=7)).isoformat()
 
 phase("Group tracked complexes by court")
 all_complexes = load_complexes(COMPLEXES_PATH)
@@ -253,13 +269,22 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
             }
         )
 
+    gap_note = (
+        f"- **GAP > 7 DAYS DETECTED** ({gap_days} days since last snapshot `{last_snap_date_str}`): "
+        f"query `courtauction.go.kr` for the most recent 7 days (`{gap_cutoff_date}` ~ `{target_date}`) AND "
+        f"query `https://apartsearcher.ai` to backfill any sold (`매각`/`낙찰`) cases in the uncovered gap window (`{last_snap_date_str}` ~ `{gap_cutoff_date}`)!\n"
+        if last_snap_date_str and gap_days > 7
+        else ""
+    )
+
     lookback_instruction = (
         "LOOKBACK POLICY:\n"
-        "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, newly sold cases, withdrawals) from the **past 7 days (1-week delta)**.\n"
-        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** for 진행·예정·배당요구종기공고 AND a **past 6-month lookback** for 매각결과검색(낙찰 물건).\n"
-        "- Sold backfill mode (`mode == 'sold_backfill'`): query **past 6 months** of 매각결과검색(매각/낙찰) across all target complexes.\n"
+        "- Existing tracked complexes: capture all currently active/pending cases AND any changes (new filings, failed bids, newly sold cases, withdrawals) since the last snapshot.\n"
+        f"{gap_note}"
+        "- Newly onboarded complexes (marked `is_new_complex: true`): perform a **past 1-month initial lookback** for 진행·예정·배당요구종기공고 AND a **past 6-month lookback** for 매각결과검색(낙찰 물건 via `https://apartsearcher.ai`).\n"
+        "- Sold backfill mode (`mode == 'sold_backfill'`): query **past 6 months** of 매각/낙찰 across all target complexes via `https://apartsearcher.ai`.\n"
         if collection_mode != "baseline"
-        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** for 진행/예정/배당요구종기공고 and **past 6 months** for 매각결과검색(낙찰).\n"
+        else "LOOKBACK POLICY:\n- Initial baseline: capture **past 3 months** for 진행/예정/배당요구종기공고 and **past 6 months** for 매각결과(낙찰 via `https://apartsearcher.ai`).\n"
     )
 
     return f"""You are Auction Worker #{worker_idx} querying Korea Supreme Court Auction (`courtauction.go.kr`) for court `{court_name}` (as of `{target_date}`, week `{target_week}`).

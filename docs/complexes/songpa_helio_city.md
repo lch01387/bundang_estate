@@ -72,7 +72,7 @@
 <div class="kpi-grid">
   <div class="kpi-card"><div class="kpi-label">진행 경매 / 진행대기</div><div class="kpi-value">0건 / 대기 1건</div><div class="kpi-sub">신건 0 · 유찰 0 · 감정중 1</div></div>
   <div class="kpi-card"><div class="kpi-label">동기간 호가 대비 최대 할인</div><div class="kpi-value">-</div><div class="kpi-sub">매각기일 확정 물건 없음</div></div>
-  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">- / 0건</div><div class="kpi-sub">감정가 대비 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">평균 최저가율 / 최근 낙찰</div><div class="kpi-value">- / 3건</div><div class="kpi-sub">감정가 대비 기준</div></div>
 </div>
 
 ### 감정평가 · 배당요구 진행대기 물건 (매각기일 지정 전)
@@ -105,13 +105,26 @@
 
 | 조사일 | 조사 범위 | 진행 (전주 대비) | 대기 (전주 대비) | 기간 내 신규/유찰/낙찰 | 최저매각가 범위 | 최대 호가 할인 | 평균 최저가율 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [2026년 12월 27일 (일)](../auctions/2026-W52.md) | 초기 3개월 기준 | **0건** | 1건 | +1 / 유찰 0 / 낙찰 0 | - | - | - |
+| [2026년 12월 27일 (일)](../auctions/2026-W52.md) | 초기 3개월 기준 | **0건** | 1건 | +1 / 유찰 0 / 낙찰 3 | - | - | - |
 
 ### 사건 진행 이력 (유찰 · 변경 · 낙찰 타임라인)
 
 | 조사일 | 사건번호 | 상태 | 최저매각가 (율) | 당시 비교 호가 | 호가 대비 괴리 | 메모 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| [2026년 8월 10일 (월)](../auctions/2026-W52.md) | `2025타경51930` | <span class="auction-status auction-status--sold">매각 (유찰 1회)</span> | 20.40억 (80%) | - | <span class="delta-flat">-</span> | 6개월 소급 낙찰 — 409동 16층(59.96㎡) 25.64억 낙찰(101%, 응찰 16명) · 2개월 초과 호가 비교 제외 |
+| [2026년 9월 7일 (월)](../auctions/2026-W52.md) | `2025타경424` | <span class="auction-status auction-status--sold">매각 (유찰 0회)</span> | 25.60억 (100%) | - | <span class="delta-flat">-</span> | 6개월 소급 낙찰 — 205동 23층(84.99㎡) 26.57억 신건 낙찰(104%) · 2개월 초과 호가 비교 제외 |
+| [2026년 11월 16일 (월)](../auctions/2026-W52.md) | `2025타경52183` | <span class="auction-status auction-status--sold">매각 (유찰 1회)</span> | 22.32억 (80%) | 25.80억 | <span class="discount-premium">▲ +9,999만 (+3.9%)</span> | 6개월 소급 낙찰 — 318동 5층(84.95㎡) 26.80억 낙찰(96%) · 현재 동일조건 호가 25.80억 대비 +3.9% |
 | [2026년 12월 27일 (일)](../auctions/2026-W52.md) | `2026타경51555` | <span class="auction-status auction-status--pending">진행대기 (감정중)</span> | - | - | <span class="delta-flat">-</span> | 신규 포착 — 강제경매 접수(26.11.06), 배당요구종기 27.01.25 · 감정평가 진행 중 |
+
+### 최근 매각(낙찰) 이력 (총 3건)
+
+낙찰일 기준 **2개월 이내** 물건만 현재/동기간 호가와 비교합니다. ([전체 낙찰 이력 보기 →](../auctions/sold.md))
+
+| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 호가 | 호가 대비 괴리 | 유찰 | 매각기일 |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `2025타경52183` | 318동 5층 504호 (84.95㎡) | 27.90억 | **26.80억** (96%) | 25.80억 | <span class="discount-premium">▲ +9,999만 (+3.9%)</span> | 1회 | 2026-11-16 |
+| `2025타경424` | 205동 23층 2304호 (84.99㎡) | 25.60억 | **26.57억** (104%) | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | 0회 | 2026-09-07 |
+| `2025타경51930` | 409동 16층 1601호 (59.96㎡) | 25.50억 | **25.64억** (101%) | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | <span class="delta-flat" title="낙찰일 2개월 초과 · 호가 비교 제외">-</span> | 1회 | 2026-08-10 |
 
 ## 단지 메모
 
