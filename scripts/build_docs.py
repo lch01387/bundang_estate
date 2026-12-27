@@ -761,9 +761,11 @@ def synthesize_weekly_summary(
     prev_all_map = {(r["complex_id"], r["area_type"]): r for r in (prev_rows or [])}
 
     if not prev_week:
-        sentences.append(
-            f"- **기준선 설정**: `{week}`는 최초 기준 주차로 총 **{len({r['complex_id'] for r in rows})}개 단지({len(rows)}개 평형)**의 매매·전세 최저 호가, KB시세, 실거래가를 기록했습니다."
-        )
+        prices = [v for r in rows if (v := effective_sale_min(r)) is not None]
+        if prices:
+            sentences.append(
+                f"- **호가 현황**: 추적 단지 매매 일반 최저 호가는 **{fmt_eok_compact(min(prices))} ~ {fmt_eok_compact(max(prices))}** 구간에 형성돼 있습니다."
+            )
     else:
         up_list: list[str] = []
         down_list: list[str] = []
