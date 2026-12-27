@@ -90,6 +90,7 @@ PALETTE = [
 REGION_META: dict[str, tuple[str, str]] = {
     "구성남": ("guseongnam", "#0d9488"),
     "분당": ("bundang", "#2563eb"),
+    "수지": ("suji", "#db2777"),
     "송파": ("songpa", "#7c3aed"),
     "잠실": ("jamsil", "#ea580c"),
 }
@@ -526,7 +527,11 @@ def build_overview(
     prev_week = weeks[-2] if len(weeks) >= 2 else None
     all_latest_rows = by_week[latest_week]
     latest_weekly_map = {(r["complex_id"], r["area_type"]): r for r in all_latest_rows}
-    latest_rows = filter_primary_rows(all_latest_rows, primaries)
+    complex_order = {c["id"]: i for i, c in enumerate(complexes)}
+    latest_rows = sorted(
+        filter_primary_rows(all_latest_rows, primaries),
+        key=lambda r: complex_order.get(r["complex_id"], 999),
+    )
     prev_rows = filter_primary_rows(by_week[prev_week], primaries) if prev_week else []
     prev_map = {(r["complex_id"], r["area_type"]): r for r in prev_rows}
     latest_date = latest_rows[0]["date"] if latest_rows else "-"

@@ -110,6 +110,52 @@ complexes:
         exclude_special_types: true
     selection_reason: 산성역포레스티아 바로 옆 3,487세대 신축 예정 단지 (59A·59B 추적, 대표 59A)
 
+  - id: sanseong_xi_prugio_1
+    name: 산성역자이푸르지오1단지
+    region: 구성남
+    sub_region: 산성역
+    naver_complex_id: "137596"
+    naver_url: https://fin.land.naver.com/complexes/137596
+    address: 경기도 성남시 수정구 수정로 260 (신흥동 6961)
+    lawd_cd: "41131"
+    molit_umd_nm: 신흥동
+    molit_apt_name: 산성역자이푸르지오1단지
+    court: 성남지원
+    auction_keywords:
+      - 산성역자이푸르지오
+    complex_type: 아파트
+    households: 1852
+    buildings: 13
+    completion_date: "2024-03"
+    parking_per_household: 1.26
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 해당없음 (2024년 재개발 준공 · 1~4단지 총 4,774세대 중 1단지 1,852세대 메인)
+      note: 신흥2구역 재개발 (GS건설·대우건설 컨소시엄, 용적률 262% / 건폐율 16%)
+    location_variance:
+      has_variance: true
+      note: Npay상 1~3단지 분리 등록(1단지 1,852세대가 최대 메인 블록 · 4단지는 공공임대/행복주택). 동별 산성역·희망대공원 접근성 편차 존재
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59A
+        is_primary: true
+        naver_area_label: 79A㎡
+        naver_pyeong_no: 2
+        supply_m2: 79.09
+        exclusive_m2: 59.98
+        type_households: 375
+        exclude_special_types: true
+      - area_type: 74A
+        is_primary: false
+        naver_area_label: 97A㎡
+        naver_pyeong_no: 5
+        supply_m2: 97.67
+        exclusive_m2: 74.96
+        type_households: 365
+        exclude_special_types: true
+    selection_reason: 구성남 산성역 4,774세대 신축 3대장 중 메인 1단지 (주력 59A·74A 추적, 대표 59A)
+
   - id: bundang_sangnok_life
     name: 상록라이프
     region: 분당
@@ -242,6 +288,207 @@ complexes:
         type_households: 58
         exclude_special_types: true
     selection_reason: 분당 정자역 도보 6분 단독 재건축 선두 대단지 (소형 전용 55.14/57.27㎡ 추적, 대표 55A)
+
+  - id: bundang_jeongdeun_woosung6
+    name: 정든우성6단지
+    region: 분당
+    sub_region: 정자역
+    naver_complex_id: "2719"
+    naver_url: https://fin.land.naver.com/complexes/2719
+    address: 경기도 성남시 분당구 불정로 195 (정자동 192)
+    lawd_cd: "41135"
+    molit_umd_nm: 정자동
+    molit_apt_name: 정든마을(6단지)(우성)
+    court: 성남지원
+    auction_keywords:
+      - 정든
+      - 우성
+    complex_type: 아파트
+    households: 706
+    buildings: 8
+    completion_date: "1994-06"
+    parking_per_household: 0.7
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 12.1
+      stage: 통합재건축 추진 준비 (정든마을 동아1·2·우성4·6 통합, 후속 특별정비구역 준비)
+      note: 용적률 174% / 건폐율 14% · 64.69㎡(전용 48.84㎡) 추정 대지지분 약 12.1평
+    location_variance:
+      has_variance: false
+      note: 불정산·이마트 인접, 정자역 생활권 · 8개동 중소형 위주 단지(64.69㎡ 354세대 최다)
+      dong_filter: null
+    tracked_areas:
+      - area_type: 48㎡(19평)
+        is_primary: true
+        naver_area_label: 64.69㎡
+        naver_pyeong_no: 1
+        supply_m2: 64.69
+        exclusive_m2: 48.84
+        type_households: 354
+        exclude_special_types: true
+    selection_reason: 분당 정자역 생활권 중 13억대 진입 문턱이 가장 낮은 재건축 추진 구축 (주력 48㎡ 추적)
+
+  - id: bundang_hansol_1
+    name: 한솔1단지청구
+    region: 분당
+    sub_region: 정자역
+    naver_complex_id: "2797"
+    naver_url: https://fin.land.naver.com/complexes/2797
+    address: 경기도 성남시 분당구 불정로 219 (정자동 110)
+    lawd_cd: "41135"
+    molit_umd_nm: 정자동
+    molit_apt_name: 한솔마을(1단지)(청구)
+    court: 성남지원
+    auction_keywords:
+      - 한솔
+      - "110"
+    complex_type: 아파트
+    households: 858
+    buildings: 14
+    completion_date: "1994-04"
+    parking_per_household: 1.07
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 14.3
+      stage: 제2차 특별정비구역 지정 대상 선정 (2026.09 한솔1·2·3 통합 38구역, 구역지정·시행자 지정 추진)
+      note: 용적률 155% / 건폐율 11% (분당 최저 수준 용적률) · 통합 평균 대지지분 약 20평, 소형 64.18㎡ 추정 약 14.3평
+    location_variance:
+      has_variance: false
+      note: 정자역 생활권·불정로 인접 · 14개동(전용 49.35㎡ 232세대 / 다음 평형은 전용 84.96㎡ 392세대)
+      dong_filter: null
+    tracked_areas:
+      - area_type: 49㎡(19평)
+        is_primary: true
+        naver_area_label: 64.18㎡
+        naver_pyeong_no: 1
+        supply_m2: 64.18
+        exclusive_m2: 49.35
+        type_households: 232
+        exclude_special_types: true
+    selection_reason: 분당 정자동 저용적률(155%) 2차 특별정비구역 선정 재건축 선두 단지 (소형 49㎡ 추적)
+
+  - id: bundang_pureun_ssangyong
+    name: 푸른마을(쌍용·벽산·신성)
+    region: 분당
+    sub_region: 수내역
+    naver_complex_id: "2063"
+    naver_url: https://fin.land.naver.com/complexes/2063
+    address: 경기도 성남시 분당구 수내로 174 (수내동 71)
+    lawd_cd: "41135"
+    molit_umd_nm: 수내동
+    molit_apt_name: 푸른마을(쌍용)
+    court: 성남지원
+    auction_keywords:
+      - 푸른
+    complex_type: 아파트
+    households: 2598
+    buildings: 50
+    completion_date: "1992-06"
+    parking_per_household: 1.21
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 13.8
+      stage: 제2차 특별정비구역 지정 대상 선정 (2026.09 푸른마을 34구역 통합재건축, 신탁방식 추진)
+      note: 벽산(804)·신성(630)·쌍용(1,164) 통합 2,598세대(Npay 단일 등록) · 용적률 179% / 건폐율 16% · 통합 평균 대지지분 약 20.2평, 71.56㎡ 추정 약 13.8평
+    location_variance:
+      has_variance: true
+      note: 50개동 대단지로 수내초·중앙공원 인접 동과 외곽 동 편차 존재 (수내역 도보 18~20분·버스 연계)
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59㎡(21평)
+        is_primary: true
+        naver_area_label: 71.56㎡
+        naver_pyeong_no: 1
+        supply_m2: 71.56
+        exclusive_m2: 59.78
+        type_households: 360
+        exclude_special_types: true
+    selection_reason: 분당 수내동 2차 특별정비구역 대단지(수내초·중앙공원 학군지 · 전용 59㎡ 추적)
+
+  - id: suji_park_prugio
+    name: 수지파크푸르지오
+    region: 수지
+    sub_region: 수지구청역
+    naver_complex_id: "114527"
+    naver_url: https://fin.land.naver.com/complexes/114527
+    address: 경기도 용인시 수지구 풍덕천로171번길 9 (풍덕천동 1223)
+    lawd_cd: "41465"
+    molit_umd_nm: 풍덕천동
+    molit_apt_name: 수지파크푸르지오
+    court: 수원지방법원
+    auction_keywords:
+      - 수지파크푸르지오
+    complex_type: 아파트
+    households: 430
+    buildings: 5
+    completion_date: "2019-03"
+    parking_per_household: 1.27
+    redevelopment:
+      applicable: false
+      land_share_pyeong: null
+      stage: 해당없음 (2019년 준공 준신축)
+      note: 대우건설 시공 · 용적률 215% / 건폐율 16%
+    location_variance:
+      has_variance: false
+      note: 신분당선 수지구청역 도보권 · 5개동 430세대 준신축(59A 200세대 최다 주력)
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59A
+        is_primary: true
+        naver_area_label: 80A㎡
+        naver_pyeong_no: 1
+        supply_m2: 80.51
+        exclusive_m2: 59.79
+        type_households: 200
+        exclude_special_types: true
+    selection_reason: 수지구청역 역세권(정자역 3정거장) 13억 사정권 준신축 59A 대표 타깃
+
+  - id: suji_sinjeong_9
+    name: 신정마을9단지주공
+    region: 수지
+    sub_region: 수지구청역
+    naver_complex_id: "3746"
+    naver_url: https://fin.land.naver.com/complexes/3746
+    address: 경기도 용인시 수지구 풍덕천로 76 (풍덕천동 1104)
+    lawd_cd: "41465"
+    molit_umd_nm: 풍덕천동
+    molit_apt_name: 용인수지신정마을9단지
+    court: 수원지방법원
+    auction_keywords:
+      - 신정
+      - 9단지
+    complex_type: 아파트
+    households: 812
+    buildings: 9
+    completion_date: "2000-05"
+    parking_per_household: 1.0
+    redevelopment:
+      applicable: true
+      land_share_pyeong: 11.4
+      stage: 리모델링 건축·도시계획 심의 완료 (현대건설 힐스테이트 그레이트 나인, 812→914~933세대 증축 추진)
+      note: 용적률 205% / 건폐율 16% · 2021년 조합설립 후 건축·도시계획 심의 완료, 사업계획승인 준비
+    location_variance:
+      has_variance: false
+      note: 수지구청역 초역세권·신월초 초품아 · 49㎡(복도식 2룸 428세대)와 59A(계단식 3룸 326세대) 구성
+      dong_filter: null
+    tracked_areas:
+      - area_type: 59A(26평)
+        is_primary: true
+        naver_area_label: 87A㎡
+        naver_pyeong_no: 3
+        supply_m2: 87.55
+        exclusive_m2: 59.39
+        type_households: 326
+        exclude_special_types: true
+      - area_type: 49㎡(21평)
+        is_primary: false
+        naver_area_label: 72㎡
+        naver_pyeong_no: 1
+        supply_m2: 72.62
+        exclusive_m2: 49.26
+        type_households: 428
+        exclude_special_types: true
+    selection_reason: 수지구청역 초역세권·초품아 리모델링 추진 단지 (13억대 계단식 59A 대표 + 11억대 49㎡ 병행 추적)
 
   - id: songpa_helio_city
     name: 헬리오시티

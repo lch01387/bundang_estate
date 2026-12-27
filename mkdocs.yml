@@ -70,10 +70,17 @@ nav:
       - 구성남:
           - 산성역포레스티아: complexes/sanseong_forestia.md
           - 산성역헤리스톤: complexes/sanseong_harriston.md
+          - 산성역자이푸르지오1단지: complexes/sanseong_xi_prugio_1.md
       - 분당:
           - 상록라이프: complexes/bundang_sangnok_life.md
           - 한솔6단지주공: complexes/bundang_hansol_6.md
           - 상록우성: complexes/bundang_sangnok_woosung.md
+          - 정든우성6단지: complexes/bundang_jeongdeun_woosung6.md
+          - 한솔1단지청구: complexes/bundang_hansol_1.md
+          - 푸른마을(쌍용·벽산·신성): complexes/bundang_pureun_ssangyong.md
+      - 수지:
+          - 수지파크푸르지오: complexes/suji_park_prugio.md
+          - 신정마을9단지주공: complexes/suji_sinjeong_9.md
       - 송파:
           - 헬리오시티: complexes/songpa_helio_city.md
       - 잠실:

@@ -2,6 +2,7 @@
   var REGION_KEY_MAP = {
     "구성남": "guseongnam",
     "분당": "bundang",
+    "수지": "suji",
     "송파": "songpa",
     "잠실": "jamsil",
   };

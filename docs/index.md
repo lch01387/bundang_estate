@@ -1,14 +1,14 @@
 # 전체 시세 요약
 
-최신 조사일: **2026년 12월 26일 (토)** · [이번 주 주간 시세 보기](weekly/2026-W52.md) · [주간 경매 보기 (진행 1 · 대기 3)](auctions/index.md)
+최신 조사일: **2026년 12월 26일 (토)** · [이번 주 주간 시세 보기](weekly/2026-W52.md) · [주간 경매 보기 (진행 1 · 대기 6)](auctions/index.md)
 
 > 전체 요약 및 주간 요약에는 **각 단지의 대표 평형 1개**만 표시됩니다. 단지명을 클릭하면 추적 중인 모든 평형의 상세 추이를 확인할 수 있습니다.
 
 <div class="kpi-grid kpi-grid-4">
   <div class="kpi-card"><div class="kpi-label">최신 조사일</div><div class="kpi-value">2026.12.26 (토)</div><div class="kpi-sub">2026년 12월 26일 (토)</div></div>
-  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">7개 / 13개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">추적 단지 / 총 평형</div><div class="kpi-value">13개 / 21개</div><div class="kpi-sub">요약표는 대표 평형 기준</div></div>
   <div class="kpi-card"><div class="kpi-label">직전 조사 대비 가격 변동</div><div class="kpi-value">2건</div><div class="kpi-sub">대표 평형 · 2026.12.20 (일) 대비</div></div>
-  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">17.87억</div><div class="kpi-sub">일반 매물 기준</div></div>
+  <div class="kpi-card"><div class="kpi-label">대표 평형 평균 최저 호가</div><div class="kpi-value">15.83억</div><div class="kpi-sub">일반 매물 기준</div></div>
 </div>
 
 ## 이번 주 가격 변동 하이라이트 (대표 평형)
@@ -25,9 +25,15 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](complexes/sanseong_forestia.md) | **74B** (+3) | 14.50억 | <span class="delta-flat">보합</span> | - | 6.30억 | <span class="changed-cell">15.00억</span> | 15.40억 (26-11) | 95 / 38 | - |
 | <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역헤리스톤](complexes/sanseong_harriston.md) | **59A** (+1) | <span class="changed-cell">14.50억</span> | <span class="delta-down">▼ -4,000만</span> | 13.29억 | - | - | <span class="changed-cell">9.53억 (26-12)</span> | 15 / 0 | - |
+| <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역자이푸르지오1단지](complexes/sanseong_xi_prugio_1.md) | **59A** (+1) | 13.50억 | <span class="delta-flat">-</span> | 12.50억 | 6.20억 | 13.55억 | 13.80억 (26-11) | 14 / 3 | [대기 1건](complexes/sanseong_xi_prugio_1.md#auctions) <span class="auction-status auction-status--pending">감정중</span> |
 | <span class="tag-region tag-region--bundang">분당</span> | [상록라이프](complexes/bundang_sangnok_life.md) | **20평(49)** | 15.20억 | <span class="delta-flat">보합</span> | 15.00억 | 5.80억 | 15.00억 | 15.50억 (26-06) | 5 / 4 | - |
 | <span class="tag-region tag-region--bundang">분당</span> | [한솔6단지주공](complexes/bundang_hansol_6.md) | **26평(58.71)** (+1) | 16.10억 | <span class="delta-flat">-</span> | 16.00억 | 5.00억 | 15.55억 | 16.20억 (26-12) | 6 / 1 | - |
 | <span class="tag-region tag-region--bundang">분당</span> | [상록우성](complexes/bundang_sangnok_woosung.md) | **55A(74㎡)** (+1) | 18.40억 | <span class="delta-flat">-</span> | - | 5.80억 | 18.00억 | 19.00억 (26-10) | 6 / 3 | - |
+| <span class="tag-region tag-region--bundang">분당</span> | [정든우성6단지](complexes/bundang_jeongdeun_woosung6.md) | **48㎡(19평)** | 13.30억 | <span class="delta-flat">-</span> | - | 5.00억 | 12.50억 | 13.25억 (26-11) | 11 / 1 | - |
+| <span class="tag-region tag-region--bundang">분당</span> | [한솔1단지청구](complexes/bundang_hansol_1.md) | **49㎡(19평)** | 13.90억 | <span class="delta-flat">-</span> | 13.00억 | - | 14.25억 | 13.90억 (26-12) | 17 / 0 | [대기 2건](complexes/bundang_hansol_1.md#auctions) <span class="auction-status auction-status--pending">감정중</span> |
+| <span class="tag-region tag-region--bundang">분당</span> | [푸른마을(쌍용·벽산·신성)](complexes/bundang_pureun_ssangyong.md) | **59㎡(21평)** | 14.00억 | <span class="delta-flat">-</span> | - | 5.50억 | - | 15.30억 (26-11) | 34 / 11 | - |
+| <span class="tag-region tag-region--suji">수지</span> | [수지파크푸르지오](complexes/suji_park_prugio.md) | **59A** | 12.90억 | <span class="delta-flat">-</span> | 12.30억 | - | 13.40억 | 13.80억 (26-11) | 11 / 2 | - |
+| <span class="tag-region tag-region--suji">수지</span> | [신정마을9단지주공](complexes/suji_sinjeong_9.md) | **59A(26평)** (+1) | 13.10억 | <span class="delta-flat">-</span> | - | 5.30억 | 12.60억 | 13.30억 (26-12) | 6 / 3 | - |
 | <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](complexes/songpa_helio_city.md) | **59A(84㎡)** | 23.00억 | <span class="delta-flat">-</span> | - | 10.40억 | 24.75억 | 24.50억 (26-12) | 173 / 83 | [대기 1건](complexes/songpa_helio_city.md#auctions) <span class="auction-status auction-status--pending">감정중</span> |
 | <span class="tag-region tag-region--jamsil">잠실</span> | [파크리오](complexes/jamsil_parkrio.md) | **59A(86㎡)** | 23.40억 | <span class="delta-flat">-</span> | - | 11.00억 | 24.65억 | 26.00억 (26-10) | 132 / 7 | [진행 1 · 대기 2](complexes/jamsil_parkrio.md#auctions) <span class="discount-mild">▼ -3.4%</span> (유찰0) |
 
@@ -35,13 +41,13 @@
 
 <div class="chart-box"><canvas id="overview-price-compare"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-price-compare">
-{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)", "상록라이프 (20평(49))", "한솔6단지주공 (26평(58.71))", "상록우성 (55A(74㎡))", "헬리오시티 (59A(84㎡))", "파크리오 (59A(86㎡))"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.5, 14.5, 15.2, 16.1, 18.4, 23.0, 23.4], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [null, 13.292, 15.0, 16.0, null, null, null], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [15.0, null, 15.0, 15.55, 18.0, 24.75, 24.65], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 9.527, 15.5, 16.2, 19.0, 24.5, 26.0], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026년 12월 26일 (토), 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "bar", "data": {"labels": ["산성역포레스티아 (74B)", "산성역헤리스톤 (59A)", "산성역자이푸르지오1단지 (59A)", "상록라이프 (20평(49))", "한솔6단지주공 (26평(58.71))", "상록우성 (55A(74㎡))", "정든우성6단지 (48㎡(19평))", "한솔1단지청구 (49㎡(19평))", "푸른마을(쌍용·벽산·신성) (59㎡(21평))", "수지파크푸르지오 (59A)", "신정마을9단지주공 (59A(26평))", "헬리오시티 (59A(84㎡))", "파크리오 (59A(86㎡))"], "datasets": [{"label": "매매 일반 최저가 (억원)", "data": [14.5, 14.5, 13.5, 15.2, 16.1, 18.4, 13.3, 13.9, 14.0, 12.9, 13.1, 23.0, 23.4], "backgroundColor": "rgba(15, 118, 110, 0.82)"}, {"label": "저층·특수 최저가 (억원)", "data": [null, 13.292, 12.5, 15.0, 16.0, null, null, 13.0, null, 12.3, null, null, null], "backgroundColor": "rgba(217, 119, 6, 0.78)"}, {"label": "KB시세 (억원)", "data": [15.0, null, 13.55, 15.0, 15.55, 18.0, 12.5, 14.25, null, 13.4, 12.6, 24.75, 24.65], "backgroundColor": "rgba(37, 99, 235, 0.75)"}, {"label": "최근 실거래가 (억원)", "data": [15.4, 9.527, 13.8, 15.5, 16.2, 19.0, 13.25, 13.9, 15.3, 13.8, 13.3, 24.5, 26.0], "backgroundColor": "rgba(100, 116, 139, 0.65)"}]}, "options": {"plugins": {"title": {"display": true, "text": "단지별 현재 가격 비교 (2026년 12월 26일 (토), 단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 
 ## 권역별 추이 비교
 
 <div class="chart-box"><canvas id="overview-region-trend"></canvas></div>
 <script type="application/json" class="bundang-chart-config" data-target="overview-region-trend">
-{"type": "line", "data": {"labels": ["2026.12.20 (일)", "2026.12.26 (토)"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.5], "borderColor": "#0d9488", "backgroundColor": "#0d9488", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 16.57], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "송파 평균 매매 최저가", "data": [null, 23.0], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "잠실 평균 매매 최저가", "data": [null, 23.4], "borderColor": "#ea580c", "backgroundColor": "#ea580c", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
+{"type": "line", "data": {"labels": ["2026.12.20 (일)", "2026.12.26 (토)"], "datasets": [{"label": "구성남 평균 매매 최저가", "data": [14.7, 14.17], "borderColor": "#0d9488", "backgroundColor": "#0d9488", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "분당 평균 매매 최저가", "data": [15.2, 15.15], "borderColor": "#2563eb", "backgroundColor": "#2563eb", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "수지 평균 매매 최저가", "data": [null, 13.0], "borderColor": "#db2777", "backgroundColor": "#db2777", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "송파 평균 매매 최저가", "data": [null, 23.0], "borderColor": "#7c3aed", "backgroundColor": "#7c3aed", "tension": 0.2, "pointRadius": 5, "spanGaps": true}, {"label": "잠실 평균 매매 최저가", "data": [null, 23.4], "borderColor": "#ea580c", "backgroundColor": "#ea580c", "tension": 0.2, "pointRadius": 5, "spanGaps": true}]}, "options": {"plugins": {"title": {"display": true, "text": "권역별 평균 매매 최저 호가 추이 (단위: 억원)"}}, "scales": {"y": {"beginAtZero": false, "title": {"display": true, "text": "억원"}}}}}
 </script>
 

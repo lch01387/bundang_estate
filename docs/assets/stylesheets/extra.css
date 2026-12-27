@@ -143,6 +143,10 @@ article table th[aria-sort="descending"]::after {
   --reg-jamsil-bg: rgba(234, 88, 12, 0.13);
   --reg-jamsil-bd: #ea580c;
 
+  --reg-suji-fg: #be185d;
+  --reg-suji-bg: rgba(219, 39, 119, 0.13);
+  --reg-suji-bd: #db2777;
+
   --reg-default-fg: #334155;
   --reg-default-bg: rgba(100, 116, 139, 0.14);
   --reg-default-bd: #64748b;
@@ -164,6 +168,10 @@ article table th[aria-sort="descending"]::after {
   --reg-jamsil-fg: #fdba74;
   --reg-jamsil-bg: rgba(251, 146, 60, 0.2);
   --reg-jamsil-bd: #fb923c;
+
+  --reg-suji-fg: #f9a8d4;
+  --reg-suji-bg: rgba(244, 114, 182, 0.2);
+  --reg-suji-bd: #f472b6;
 
   --reg-default-fg: #cbd5e1;
   --reg-default-bg: rgba(148, 163, 184, 0.2);
@@ -222,6 +230,13 @@ article table th[aria-sort="descending"]::after {
 }
 .tag-region--jamsil::before { background: var(--reg-jamsil-bd); }
 
+.tag-region--suji {
+  background: var(--reg-suji-bg);
+  color: var(--reg-suji-fg);
+  border-color: var(--reg-suji-bd);
+}
+.tag-region--suji::before { background: var(--reg-suji-bd); }
+
 /* Prominent region header bar on complex detail pages */
 .complex-meta-bar {
   display: flex;
@@ -239,6 +254,7 @@ article table th[aria-sort="descending"]::after {
 .complex-meta-bar--bundang { border-left-color: var(--reg-bundang-bd); }
 .complex-meta-bar--songpa { border-left-color: var(--reg-songpa-bd); }
 .complex-meta-bar--jamsil { border-left-color: var(--reg-jamsil-bd); }
+.complex-meta-bar--suji { border-left-color: var(--reg-suji-bd); }
 
 /* Distinct left-sidebar region group headers */
 .md-nav--primary .md-nav__item--section {
@@ -313,6 +329,15 @@ article table th[aria-sort="descending"]::after {
   background: var(--reg-jamsil-bd);
 }
 
+.md-nav--primary .md-nav__item--section[data-region-key="suji"] > .md-nav__link {
+  background: var(--reg-suji-bg);
+  color: var(--reg-suji-fg) !important;
+  border-left-color: var(--reg-suji-bd);
+}
+.md-nav--primary .md-nav__item--section[data-region-key="suji"] > .md-nav__link::before {
+  background: var(--reg-suji-bd);
+}
+
 /* Visually indent complexes under each region header in the sidebar */
 .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list {
   margin-left: 0.45rem;
@@ -331,6 +356,9 @@ article table th[aria-sort="descending"]::after {
 }
 .md-nav--primary .md-nav__item--section[data-region-key="jamsil"] > .md-nav > .md-nav__list {
   border-left-color: rgba(234, 88, 12, 0.35);
+}
+.md-nav--primary .md-nav__item--section[data-region-key="suji"] > .md-nav > .md-nav__list {
+  border-left-color: rgba(219, 39, 119, 0.35);
 }
 
 .tag-primary {
