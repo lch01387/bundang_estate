@@ -500,3 +500,18 @@ details.auction-detail > .auction-detail-body {
   font-size: 0.8rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* Weekly executive summary readability */
+.md-typeset .admonition.abstract {
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.md-typeset .admonition.abstract ul {
+  margin: 0.45rem 0 0.25rem 0;
+  padding-left: 1.15rem;
+}
+
+.md-typeset .admonition.abstract li {
+  margin: 0.42rem 0;
+}

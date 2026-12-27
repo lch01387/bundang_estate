@@ -762,7 +762,7 @@ def synthesize_weekly_summary(
 
     if not prev_week:
         sentences.append(
-            f"`{week}`는 최초 기준 주차로 총 {len({r['complex_id'] for r in rows})}개 단지({len(rows)}개 평형)의 매매·전세 최저 호가, KB시세, 실거래가 기준선을 기록했습니다."
+            f"- **기준선 설정**: `{week}`는 최초 기준 주차로 총 **{len({r['complex_id'] for r in rows})}개 단지({len(rows)}개 평형)**의 매매·전세 최저 호가, KB시세, 실거래가를 기록했습니다."
         )
     else:
         up_list: list[str] = []
@@ -792,27 +792,26 @@ def synthesize_weekly_summary(
             if c_kb is not None and p_kb is not None and c_kb != p_kb:
                 kb_changes.append(f"{label}({fmt_delta_amount(c_kb - p_kb)})")
 
-        # Sentence 1: Asking price & listing supply divergence
+        # Bullet 1: Asking price & listing supply divergence
         s1_clauses: list[str] = []
         if down_list:
-            s1_clauses.append(f"매매 일반 최저 호가는 {', '.join(down_list[:3])}에서 하향 조정됐습니다.")
+            s1_clauses.append(f"{', '.join(down_list[:3])} 호가가 하향 조정됐습니다.")
         if up_list:
-            s1_clauses.append(f"{', '.join(up_list[:3])}은 호가가 상향됐습니다.")
+            s1_clauses.append(f"{', '.join(up_list[:3])} 호가가 상향됐습니다.")
         if supply_up_flat:
-            s1_clauses.append(f"{', '.join(supply_up_flat[:3])}은 매물이 늘었으나 호가는 내려오지 않고 보합을 유지했습니다.")
+            s1_clauses.append(f"{', '.join(supply_up_flat[:3])}은 매물이 늘었으나 호가는 보합을 유지했습니다.")
         if not s1_clauses:
-            s1_clauses.append(f"직전 주차(`{prev_week}`) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세를 유지했습니다.")
-        sentences.append(" ".join(s1_clauses))
+            s1_clauses.append(f"직전 주차(`{prev_week}`) 대비 추적 평형의 매매 일반 최저 호가는 전반적으로 보합세입니다.")
+        sentences.append(f"- **호가·매물**: {' '.join(s1_clauses)}")
 
-        # Sentence 2: Actual trade (매매가) & KB index
+        # Bullet 2: Actual trade (매매가) & KB index
         s2_parts: list[str] = []
         if trade_changes:
-            s2_parts.append(f"최근 실거래가는 {', '.join(trade_changes[:3])}에서 갱신됐고")
+            s2_parts.append(f"실거래가 {', '.join(trade_changes[:3])} 갱신")
         if kb_changes:
-            s2_parts.append(f"KB시세는 {', '.join(kb_changes[:3])}에서 변동했습니다")
+            s2_parts.append(f"KB시세 {', '.join(kb_changes[:3])} 변동")
         if s2_parts:
-            s2 = " ".join(s2_parts)
-            sentences.append(s2 + ("." if s2.endswith("다") else "습니다."))
+            sentences.append(f"- **실거래·KB**: {' · '.join(s2_parts)}.")
 
     if week_auction_cases:
         act = [a for a in week_auction_cases if is_active_case(a)]
@@ -823,14 +822,14 @@ def synthesize_weekly_summary(
             _, pct = calc_discount(a.get("min_bid_price"), cp)
             if pct is not None and pct <= -10.0:
                 cname = complex_map.get(a["complex_id"], {}).get("name", a["complex_id"])
-                bargains.append(f"{cname} `{a['case_no']}`(유찰 {a.get('fail_count') or 0}회, 호가 대비 {pct:.1f}%)")
+                bargains.append(f"{cname} `{a['case_no']}`(유찰 {a.get('fail_count') or 0}회, **{pct:.1f}%**)")
         if bargains:
             sentences.append(
-                f"경매는 진행 {len(act)}건·진행대기 {len(pend)}건이며, {', '.join(bargains[:3])}이 동기간 호가 대비 -10% 이상 할인된 접근 검토 구간에 도달했습니다."
+                f"- **경매**: 진행 **{len(act)}건**·대기 **{len(pend)}건** 중 {', '.join(bargains[:3])}이 동기간 호가 대비 -10% 이상 접근 검토 구간에 도달했습니다."
             )
         elif act or pend:
             sentences.append(
-                f"경매는 진행 {len(act)}건(유찰 0회 신건 중심)·감정평가 진행대기 {len(pend)}건으로, 아직 동기간 호가 대비 -10% 이상 공격적 할인 구간에 진입한 물건은 없습니다."
+                f"- **경매**: 진행 **{len(act)}건**(신건 중심)·감정평가 진행대기 **{len(pend)}건**으로, 아직 동기간 호가 대비 -10% 이상 할인 구간 물건은 없습니다."
             )
     return sentences
 
