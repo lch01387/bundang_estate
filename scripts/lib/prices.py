@@ -1239,13 +1239,13 @@ def build_complex_page(
                 excl = f"{sc['exclusive_m2']:.2f}㎡" if sc.get("exclusive_m2") is not None else "-"
                 wr = f" ({sc['winning_rate']}%)" if sc.get("winning_rate") is not None else ""
                 fc_s = f"{sc['fail_count']}회" if sc.get("fail_count") is not None else "-"
-                if is_sold_within_comp_window(sc.get("auction_date"), latest_date, sold_comp_max_months):
-                    cp, _ = resolve_comp_price(sc, latest_weekly_map)
+                cp = sc.get("comp_asking_price")
+                if cp is not None:
                     comp_c = fmt_eok_compact(cp)
                     gap_c = discount_badge(sc.get("winning_price"), cp)
                 else:
-                    comp_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
-                    gap_c = f'<span class="delta-flat" title="낙찰일 {sold_comp_max_months}개월 초과 · 호가 비교 제외">-</span>'
+                    comp_c = '<span class="delta-flat">-</span>'
+                    gap_c = '<span class="delta-flat">-</span>'
                 return (
                     f"| `{sc['case_no']}` "
                     f"| {sc.get('dong_ho') or '-'} ({excl}) "
@@ -1260,9 +1260,7 @@ def build_complex_page(
             lines.extend([
                 f"### 최근 매각(낙찰) 이력 (총 {len(c_sold_sorted)}건)",
                 "",
-                f"낙찰일 기준 **{sold_comp_max_months}개월 이내** 물건만 현재/동기간 호가와 비교합니다. ([전체 낙찰 이력 보기 →](../auctions/sold.md))",
-                "",
-                "| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 현재/동기간 호가 | 호가 대비 괴리 | 유찰 | 매각기일 |",
+                "| 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 비교 호가 | 호가 대비 괴리 | 유찰 | 매각기일 |",
                 "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
             ])
             for sc in shown_sold:
