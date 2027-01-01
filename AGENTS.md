@@ -41,11 +41,12 @@
 4. **등록 및 빌드**
    - 사용자 확정 후 `config/complexes.yaml`에 등록하고, 해당 주차 `data/weekly/YYYY-Www.csv`와 함께 **신규 단지의 직전 1개월치 진행·진행대기 경매(`courtauction.go.kr`) + 최근 6개월치 낙찰(매각) 이력(`apartsearcher.ai` + `richgo.ai` 교차 조회 및 대법원 `경매사건검색` 종국결과 검증)**을 초기 조사해 `data/auctions/`에 반영한 뒤 `scripts/validate_data.py`와 `scripts/build_docs.py`를 실행합니다. (낙찰일 기준 **2개월 이내** 물건만 현재 호가와 비교하고, **2개월 초과** 낙찰 물건은 호가 비교 제외)
 
-## 3. 주간 업데이트 프로토콜 (4중 병렬 전용 크롬 지원)
+## 3. 주간 업데이트 프로토콜 (3트랙 동시 병렬 + 전용 크롬 풀)
 
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
-- 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 4중 병렬 수집합니다.
-- 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `python3 scripts/fetch_molit_trades.py --months 6 --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
+- **3개 트랙 동시 병렬 실행 원칙**: 매주 조사 시 **① 네이버부동산 호가·시세(전용 크롬 4중 병렬 — 속도 및 네이버 차단·레이트리밋 방지)**, **② 국토부 실거래가 Open API(`fetch_molit_trades.py`)**, **③ 법원 경매정보(`courtauction.go.kr` 관할법원 병렬)** 3개 트랙을 순차 대기하지 않고 **동시에 병렬 실행**합니다. (네이버부동산용 `chrome-1`~`chrome-4`와 경매용 브라우저 포트가 겹치지 않도록 경매용 별도 크롬 인스턴스를 분리하거나 크롬 풀을 확장해 운용하며, 3개 트랙이 모두 끝난 뒤 `data/weekly/YYYY-Www.csv`의 `last_trade_*` 및 `data/auctions/cases.csv`의 동기간 비교 호가 `comp_asking_price`를 일괄 결합합니다.)
+- 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 네이버부동산을 4중 병렬 수집합니다.
+- 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `.venv/bin/python scripts/fetch_molit_trades.py --months 6 --ref-date YYYY-MM-DD --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
 - 법원 경매 진행·예정·매각결과 및 **감정평가·배당요구 진행대기(`배당요구종기공고`)** 물건은 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집해 **주간 경매(`docs/auctions/`)**로 매주 트래킹합니다.
   - **조사 범위 정책 (`config/defaults.yaml`)**: `2026-W52`는 최초 기준선으로 **3개월치** 진행·대기를 포함하고, **그다음 주차부터는 직전 1주치 변화량(신규·유찰·당주 낙찰·취하 및 전주 대비 증감)**을 기록합니다. **새 단지가 추가될 때는 직전 1개월치 진행·대기 경매와 최근 6개월치 낙찰 내역**을 초기 조사해 합류합니다.
   - **과거 낙찰(6개월) 및 7일 초과 공백 보완 소스**: `courtauction.go.kr`의 `매각결과검색`(`PGJ158M00.xml`)은 **매각기일 다음날부터 7일간만** 결과를 제공합니다. 따라서 **최근 7일치 낙찰은 `courtauction.go.kr`**에서 직접 수집하되, ① **신규 단지 추가 시 최근 6개월 소급 낙찰** 또는 ② **직전 조사일로부터 7일을 초과해 업데이트할 때의 공백 기간**(예: 10일 만에 조사 시 최근 7일은 대법원, 나머지 앞선 3일 공백)은 공개 경매 아카이브 **`https://apartsearcher.ai`와 `https://richgo.ai`를 함께 교차 조회**(경기권 누락 방지)하고, 포착된 사건은 `courtauction.go.kr` `경매사건검색`(`PGJ159M00.xml`)으로 최종 종국결과(`배당종결`/`매각` 확인, `기각`·`취하` 제외)를 교차 검증합니다.

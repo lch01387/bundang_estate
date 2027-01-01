@@ -20,11 +20,10 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
-
-import yaml
 
 ROOT = Path.cwd()
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
@@ -32,9 +31,24 @@ WEEKLY_DIR = ROOT / "data" / "weekly"
 
 
 def load_complexes(path: Path) -> list[dict[str, Any]]:
-    """Load complexes from config/complexes.yaml via PyYAML."""
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return data.get("complexes", [])
+    """Load complexes from config/complexes.yaml via PyYAML (fallback to .venv)."""
+    try:
+        import yaml
+
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        return data.get("complexes", [])
+    except ModuleNotFoundError:
+        venv_py = ROOT / ".venv" / "bin" / "python"
+        out = subprocess.check_output(
+            [
+                str(venv_py),
+                "-c",
+                "import json, pathlib, sys, yaml; print(json.dumps(yaml.safe_load(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')) or {}, ensure_ascii=False))",
+                str(path),
+            ],
+            text=True,
+        )
+        return json.loads(out).get("complexes", [])
 
 CSV_COLUMNS = [
     "date",

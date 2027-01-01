@@ -25,11 +25,10 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import subprocess
 import time
 from pathlib import Path
 from typing import Any
-
-import yaml
 
 ROOT = Path.cwd()
 COMPLEXES_PATH = ROOT / "config" / "complexes.yaml"
@@ -184,9 +183,24 @@ WORKER_SCHEMA: dict[str, Any] = {
 
 
 def load_complexes(path: Path) -> list[dict[str, Any]]:
-    """Load complexes from config/complexes.yaml via PyYAML."""
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return data.get("complexes", [])
+    """Load complexes from config/complexes.yaml via PyYAML (fallback to .venv)."""
+    try:
+        import yaml
+
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        return data.get("complexes", [])
+    except ModuleNotFoundError:
+        venv_py = ROOT / ".venv" / "bin" / "python"
+        out = subprocess.check_output(
+            [
+                str(venv_py),
+                "-c",
+                "import json, pathlib, sys, yaml; print(json.dumps(yaml.safe_load(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')) or {}, ensure_ascii=False))",
+                str(path),
+            ],
+            text=True,
+        )
+        return json.loads(out).get("complexes", [])
 
 
 today = dt.date.today()
@@ -237,6 +251,12 @@ if weekly_files:
                 "week": row.get("week", ""),
             }
 
+# Load existing active/pending cases so workers explicitly re-verify them via PGJ159M00.xml
+preloaded_existing_cases: list[dict[str, str]] = []
+if CASES_PATH.exists():
+    with CASES_PATH.open("r", encoding="utf-8", newline="") as f:
+        preloaded_existing_cases = list(csv.DictReader(f))
+
 court_list = list(by_court.items())[:4]
 for idx, (court_name, clist) in enumerate(court_list, start=1):
     log(f"Worker chrome-{idx} ({court_name}): {', '.join(c['name'] for c in clist)}")
@@ -244,6 +264,20 @@ for idx, (court_name, clist) in enumerate(court_list, start=1):
 
 def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str, Any]]) -> str:
     mcp_name = f"chrome-{worker_idx}"
+    existing_for_court = [
+        {
+            "case_no": r.get("case_no"),
+            "item_no": r.get("item_no"),
+            "complex_id": r.get("complex_id"),
+            "dong_ho": r.get("dong_ho"),
+            "status": r.get("status"),
+            "auction_date": r.get("auction_date"),
+            "dividend_deadline": r.get("dividend_deadline"),
+            "stage": r.get("stage"),
+        }
+        for r in preloaded_existing_cases
+        if r.get("court") == court_name and r.get("status") not in ("매각", "취하", "기각", "취소")
+    ]
     target_payload = []
     for c in targets:
         areas_info = []
@@ -297,6 +331,7 @@ STRICT BROWSER PROTOCOL:
 - Do NOT bypass any CAPTCHA or access control; if blocked, record in `errors` and stop.
 
 SEARCH STEPS ON `courtauction.go.kr`:
+- **W2X NAVIGATION TIP**: If opening a direct `w2xPath` URL triggers `"W2X 파일을 읽어들이는데 실패했습니다"`, navigate to `https://www.courtauction.go.kr/pgj/index.on` first and click the top navigation menu (`경매물건 > 물건상세검색 / 매각예정물건 / 매각결과검색`, `경매공고 > 배당요구종기공고`, `경매사건 > 경매사건검색`).
 1. **물건상세검색** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ151F00.xml`):
    - Select court `{court_name}` (`mf_wfm_mainFrame_sbx_rletCortOfc`), 대분류 `건물`, 중분류 `주거용건물`, 소분류 `아파트`, click `mf_wfm_mainFrame_btn_gdsDtlSrch`, set page size to `40` (and paginate if >40).
 2. **매각예정물건** (`https://www.courtauction.go.kr/pgj/index.on?w2xPath=/pgj/ui/pgj100/PGJ157M00.xml`):
@@ -320,6 +355,9 @@ MATCHING & COMPARABLE ASKING PRICE RULES:
   - For active cases and sold cases within 2 months: set `comp_date` to `"{target_date}"` (동기간 비교 기준일).
   - If the auction item's `exclusive_m2` matches one of `tracked_areas` (within ±0.15㎡): set `matched_area_type`, `comp_match_type: "동일조건"`, `comp_source: "주간DB(동일평형)"`, and use `latest_special_price` (for `저층(1~3층)` if present) or `latest_normal_price` (for `일반(4층+)`).
   - If the auction item is a **non-tracked area** in a matched complex (and has `exclusive_m2` + (`min_bid_price` or recent `winning_price`)): navigate on `{mcp_name}` to that complex's `naver_url`, find that exact `exclusive_m2` (or closest similar area → set `comp_match_type: "유사조건"`), sort 매매 by `가격순`, and record the lowest asking price matching the same `floor_band` (`저층` vs `4층+`) as `comp_asking_price`, `comp_source: "Npay직접조회"`, with a clear `comp_asking_note`!
+
+EXISTING ACTIVE/PENDING CASES TO RE-VERIFY ON `PGJ159M00.xml` (return updated status/details for each):
+{json.dumps(existing_for_court, ensure_ascii=False, indent=2)}
 
 TARGET COMPLEXES FOR `{court_name}`:
 {json.dumps(target_payload, ensure_ascii=False, indent=2)}
@@ -364,9 +402,9 @@ for res in results:
         collected_count += 1
         k = (str(c["court"]), str(c["case_no"]), str(c["item_no"]))
         prev = existing_cases.get(k)
-        row = {col: "" for col in CASE_COLUMNS}
+        row = {col: (prev.get(col, "") if prev else "") for col in CASE_COLUMNS}
         for col in CASE_COLUMNS:
-            if col in c and c[col] is not None:
+            if col in c and c[col] is not None and str(c[col]).strip() != "":
                 row[col] = str(c[col])
         row["first_seen_week"] = prev["first_seen_week"] if prev and prev.get("first_seen_week") else target_week
         row["last_updated_date"] = target_date

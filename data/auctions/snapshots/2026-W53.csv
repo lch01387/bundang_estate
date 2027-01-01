@@ -1,0 +1,14 @@
+date,week,complex_id,window_scope,active_count,pending_count,delta_active,delta_pending,new_count,failed_count,week_new_cases,week_failed_events,week_sold_events,week_withdrawn_events,appraisal_low,appraisal_high,min_bid_low,min_bid_high,avg_min_bid_rate,best_discount_amount,best_discount_pct,avg_discount_pct,sold_count,avg_winning_rate
+2027-01-02,2026-W53,sanseong_forestia,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,1,139.0
+2027-01-02,2026-W53,sanseong_harriston,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,sanseong_xi_prugio_1,주간 1주 변화,0,1,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_sangnok_life,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_hansol_6,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_sangnok_woosung,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_jeongdeun_woosung6,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_hansol_1,주간 1주 변화,0,2,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,bundang_pureun_ssangyong,주간 1주 변화,0,1,0,1,0,0,1,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,suji_park_prugio,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,suji_sinjeong_9,주간 1주 변화,0,0,0,0,0,0,0,0,0,0,,,,,,,,,0,
+2027-01-02,2026-W53,songpa_helio_city,주간 1주 변화,0,1,0,0,0,0,0,0,0,0,,,,,,,,,3,100.3
+2027-01-02,2026-W53,jamsil_parkrio,주간 1주 변화,1,2,0,0,0,0,0,0,0,1,140000,140000,140000,140000,100.0,-5000,-3.4,-3.4,0,

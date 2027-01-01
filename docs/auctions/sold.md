@@ -1,6 +1,6 @@
 # 낙찰 이력 (매각 체결 아카이브)
 
-기준일: **2026년 12월 27일 (일)** · [전체 경매 추이 보기](index.md)
+기준일: **2027년 1월 2일 (토)** · [전체 경매 추이 보기](index.md)
 
 > **수집 기준**: 신규 단지 편입 시 최근 6개월치 낙찰 이력을 초기 수집하고, 이후 매주 새로 체결된 낙찰 물건을 누적 기록합니다. 초기 소급 시점에 2개월을 초과한 과거 낙찰 건은 당시 호가 확인이 어려워 비교 호가를 생략(`-`)하며, 조사 당시 기록된 비교 호가는 이후에도 그대로 유지됩니다.
 
@@ -13,11 +13,11 @@
 
 ## 전체 낙찰 이력 (컬럼 클릭 시 정렬)
 
-<div id="sold-auction-filters" class="ovf-toolbar" data-ref-date="2026-12-27" data-comp-months="2" aria-label="낙찰 이력 빠른 필터"></div>
+<div id="sold-auction-filters" class="ovf-toolbar" data-ref-date="2027-01-02" data-comp-months="2" aria-label="낙찰 이력 빠른 필터"></div>
 
 | 권역 | 단지명 | 사건번호 | 동·호수 (전용㎡) | 감정가 | 낙찰가 (낙찰가율) | 당시 비교 호가 | 호가 대비 괴리 | 유찰 | 매각기일 | 비고 |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | `2025타경52183` | 318동 5층 504호 (84.95㎡) | 27.90억 | **26.80억** (96%) | 25.80억 | <span class="discount-premium">▲ +9,999만 (+3.9%)</span> | 1회 | 2026-11-16 | 유찰 1회 후 낙찰(26.80억 · 96%) · 현재 호가 대비 +3.9% |
+| <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | `2025타경52183` | 318동 5층 504호 (84.95㎡) | 27.90억 | **26.80억** (96%) | 25.80억 | <span class="discount-premium">▲ +9,999만 (+3.9%)</span> | 1회 | 2026-11-16 | 유찰 1회 후 낙찰(26.80억 · 96%) · 12.28 대금납부 완료 · 현재 호가 대비 +3.9% |
 | <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | `2025타경424` | 205동 23층 2304호 (84.99㎡) | 25.60억 | **26.57억** (104%) | <span class="delta-flat">-</span> | <span class="delta-flat">-</span> | 0회 | 2026-09-07 | 신건 낙찰(26.57억 · 104%) · 2개월 초과 호가 비교 제외 |
 | <span class="tag-region tag-region--songpa">송파</span> | [헬리오시티](../complexes/songpa_helio_city.md#auctions) | `2025타경51930` | 409동 16층 1601호 (59.96㎡) | 25.50억 | **25.64억** (101%) | <span class="delta-flat">-</span> | <span class="delta-flat">-</span> | 1회 | 2026-08-10 | 유찰 1회 후 낙찰(25.64억 · 101%, 응찰 16명) · 2개월 초과 |
 | <span class="tag-region tag-region--guseongnam">구성남</span> | [산성역포레스티아](../complexes/sanseong_forestia.md#auctions) | `2024타경62283` | 114동 2층 204호 (74.96㎡) | 9.96억 | **13.81억** (139%) | <span class="delta-flat">-</span> | <span class="delta-flat">-</span> | 0회 | 2026-07-06 | 저층 74A 낙찰(13.81억 · 139%, 응찰 17명) · 2개월 초과 |

@@ -67,11 +67,13 @@ nav:
   - 전체 지도: index.md
   - 전체 요약: overview.md
   - 주간 시세:
+      - 2027년 1월 2일 (토): weekly/2026-W53.md
       - 2026년 12월 27일 (일): weekly/2026-W52.md
       - 2026년 12월 20일 (일): weekly/2026-W51.md
   - 주간 경매:
       - 전체 경매 추이: auctions/index.md
       - 낙찰 이력: auctions/sold.md
+      - 2027년 1월 2일 (토): auctions/2026-W53.md
       - 2026년 12월 27일 (일): auctions/2026-W52.md
   - 단지별 추이:
       - 구성남:
