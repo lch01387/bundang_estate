@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Start 4 isolated Google Chrome instances for 4-way parallel real-estate collection.
-# Ports: 9321, 9322, 9323, 9324 (avoids default 9222 used by personal Chrome remote debugging).
+# Start 7 isolated Google Chrome instances for 3-track parallel real-estate collection:
+#   - Ports 9321..9324 (chrome-1..chrome-4): Npay 부동산 4-way parallel
+#   - Ports 9325..9327 (chrome-5..chrome-7): Court auction 3-court parallel
 # Uses separate user-data-dir profiles so personal Chrome is untouched and no Allow popup appears.
 
 set -euo pipefail
 
 POOL_DIR="${HOME}/.chrome-estate-pool"
-WORKERS="${1:-4}"
+WORKERS="${1:-7}"
 BASE_PORT=9321
 
 mkdir -p "$POOL_DIR"

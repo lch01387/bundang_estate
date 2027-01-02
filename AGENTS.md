@@ -44,8 +44,8 @@
 ## 3. 주간 업데이트 프로토콜 (3트랙 동시 병렬 + 전용 크롬 풀)
 
 - 매주 `docs/methodology/weekly-checklist.md` 순서대로 진행합니다.
-- **3개 트랙 동시 병렬 실행 원칙**: 매주 조사 시 **① 네이버부동산 호가·시세(전용 크롬 4중 병렬 — 속도 및 네이버 차단·레이트리밋 방지)**, **② 국토부 실거래가 Open API(`fetch_molit_trades.py`)**, **③ 법원 경매정보(`courtauction.go.kr` 관할법원 병렬)** 3개 트랙을 순차 대기하지 않고 **동시에 병렬 실행**합니다. (네이버부동산용 `chrome-1`~`chrome-4`와 경매용 브라우저 포트가 겹치지 않도록 경매용 별도 크롬 인스턴스를 분리하거나 크롬 풀을 확장해 운용하며, 3개 트랙이 모두 끝난 뒤 `data/weekly/YYYY-Www.csv`의 `last_trade_*` 및 `data/auctions/cases.csv`의 동기간 비교 호가 `comp_asking_price`를 일괄 결합합니다.)
-- 20개 단지 고속 수집 시에는 **전용 크롬 4개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9324`) + `chrome-1`~`chrome-4` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py`, `model="flash"`)**로 네이버부동산을 4중 병렬 수집합니다.
+- **3개 트랙 동시 병렬 실행 원칙**: 매주 조사 시 **① 네이버부동산 호가·시세(전용 크롬 4중 병렬 `chrome-1~4`, 포트 `9321~9324` — 속도 및 네이버 차단·레이트리밋 방지)**, **② 국토부 실거래가 Open API(`fetch_molit_trades.py`)**, **③ 법원 경매정보(`courtauction.go.kr`, 전용 크롬 3중 병렬 `chrome-5~7`, 포트 `9325~9327`)** 3개 트랙을 순차 대기하지 않고 **동시에 병렬 실행**합니다. (`./scripts/start_chrome_pool.sh`로 7대 풀을 한 번에 기동하고, 3개 트랙이 모두 끝난 뒤 `data/weekly/YYYY-Www.csv`의 `last_trade_*` 및 `data/auctions/cases.csv`의 동기간 비교 호가 `comp_asking_price`를 일괄 결합합니다.)
+- 20개 단지 고속 수집 시에는 **전용 크롬 7개 풀(`scripts/start_chrome_pool.sh`, 포트 `9321~9327`) + `chrome-1`~`chrome-7` MCP + `run_workflow` (`scripts/collect_weekly_workflow.py` + `scripts/collect_auctions_workflow.py`, `model="flash"`)**를 동시 실행합니다.
 - 일반 `아파트` 단지의 실거래가는 브라우저 클릭 대신 로컬 `.env`(gitignored)의 `MOLIT_API_KEY`를 사용해 `.venv/bin/python scripts/fetch_molit_trades.py --months 6 --ref-date YYYY-MM-DD --update-week YYYY-Www`로 2초 만에 일괄 반영합니다.
 - 법원 경매 진행·예정·매각결과 및 **감정평가·배당요구 진행대기(`배당요구종기공고`)** 물건은 `courtauction.go.kr`에서 `scripts/collect_auctions_workflow.py`로 관할법원별 병렬 수집해 **주간 경매(`docs/auctions/`)**로 매주 트래킹합니다.
   - **조사 범위 정책 (`config/defaults.yaml`)**: `2026-W52`는 최초 기준선으로 **3개월치** 진행·대기를 포함하고, **그다음 주차부터는 직전 1주치 변화량(신규·유찰·당주 낙찰·취하 및 전주 대비 증감)**을 기록합니다. **새 단지가 추가될 때는 직전 1개월치 진행·대기 경매와 최근 6개월치 낙찰 내역**을 초기 조사해 합류합니다.

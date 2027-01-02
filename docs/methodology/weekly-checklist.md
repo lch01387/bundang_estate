@@ -11,16 +11,16 @@
 - **트랙 분리 원칙**: 주간 조사 시 아래 3개 트랙은 순차 대기하지 않고 **서로 병렬로 동시 실행**합니다.
   1. **네이버부동산 호가·시세 (`scripts/collect_weekly_workflow.py`)**: 전용 크롬 4중 병렬(`chrome-1`~`chrome-4`, 포트 `9321~9324`)로 수집 (속도 확보 + 네이버 차단/레이트리밋 방지)
   2. **국토부 실거래가 Open API (`scripts/fetch_molit_trades.py`)**: 브라우저 없이 `.env`의 `MOLIT_API_KEY`로 병렬 조회해 `data/transactions/apt_trades.csv` 갱신 (~2초)
-  3. **법원 경매정보 (`scripts/collect_auctions_workflow.py`)**: 네이버부동산용 4대 크롬과 포트가 겹치지 않도록 별도 크롬 인스턴스(또는 확장 풀)로 `courtauction.go.kr` 관할법원별 병렬 조회
+  3. **법원 경매정보 (`scripts/collect_auctions_workflow.py`)**: 경매 전용 크롬 3중 병렬(`chrome-5`~`chrome-7`, 포트 `9325~9327`, 기본 `worker_offset=4`)로 `courtauction.go.kr` 관할법원별 동시 조회
 - 3개 트랙 수집이 끝나면 `fetch_molit_trades.py --update-week YYYY-Www`로 주간 CSV의 `last_trade_*`를 결합하고, 당주 경매 물건의 동기간 비교 호가(`comp_asking_price`)를 최신 주간 CSV 기준으로 맞춥니다.
 
-최초 1회만 MCP 서버(`chrome-1`~`chrome-4`, 필요 시 경매용 추가 포트)를 등록한 뒤, 매주 아래 순서로 실행합니다.
+최초 1회만 MCP 서버(`chrome-1`~`chrome-7`)를 등록한 뒤, 매주 아래 순서로 실행합니다.
 
 ```bash
-# [최초 1회] 4개 전용 크롬 MCP 등록 후 새 agy 세션 시작
+# [최초 1회] 7개 전용 크롬 MCP 등록 후 새 agy 세션 시작
 ./scripts/setup_mcp_chrome_pool.sh
 
-# [매주] 1) 전용 크롬 4개 자동 기동 (포트 9321~9324, Allow 팝업 없음, 개인 크롬 분리)
+# [매주] 1) 전용 크롬 7개 자동 기동 (9321~9324 네이버 · 9325~9327 경매, Allow 팝업 없음)
 ./scripts/start_chrome_pool.sh
 ```
 

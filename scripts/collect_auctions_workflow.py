@@ -10,13 +10,14 @@ and updates:
   - `data/auctions/snapshots/YYYY-Www.csv`
 
 Prerequisites:
-  1. ./scripts/start_chrome_pool.sh 2   (or up to number of unique courts, max 4)
-  2. Invoke via Antigravity `run_workflow`:
+  1. ./scripts/start_chrome_pool.sh     (7 workers: chrome-1..4 Npay, chrome-5..7 Auctions)
+  2. Invoke via Antigravity `run_workflow` (runs in parallel with collect_weekly_workflow.py!):
        run_workflow(
-         ScriptPath="/Users/user/Desktop/부동산/scripts/collect_auctions_workflow.py",
-         Cwd="/Users/user/Desktop/부동산",
-         Args={"week": "2026-W52", "date": "2026-12-27", "model": "flash"}
+         ScriptPath="/Users/user/dev/bundang_estate/scripts/collect_auctions_workflow.py",
+         Cwd="/Users/user/dev/bundang_estate",
+         Args={"week": "2026-W53", "date": "2027-01-02", "worker_offset": 4, "model": "flash"}
        )
+     (Pass `"worker_offset": 0` only if running standalone with a 4-Chrome pool.)
   3. ./scripts/stop_chrome_pool.sh
 """
 
@@ -208,6 +209,8 @@ iso_year, iso_week, _ = today.isocalendar()
 target_date = str(args.get("date") or today.isoformat())
 target_week = str(args.get("week") or f"{iso_year}-W{iso_week:02d}")
 worker_model = str(args.get("model") or "flash")
+# Default offset=4 uses chrome-5..chrome-7 (ports 9325..9327) so auctions run in parallel with Npay (chrome-1..4).
+worker_offset = int(args.get("worker_offset", 4))
 # Lookback mode: "weekly" (default: 7-day delta), "onboarding" (1-month active + 6-month sold for new complexes), "baseline" (3-month)
 collection_mode = str(args.get("mode") or "weekly")
 onboarding_ids = set(args.get("onboarding_complex_ids") or [])
@@ -257,13 +260,15 @@ if CASES_PATH.exists():
     with CASES_PATH.open("r", encoding="utf-8", newline="") as f:
         preloaded_existing_cases = list(csv.DictReader(f))
 
-court_list = list(by_court.items())[:4]
+court_list = list(by_court.items())[:3]
 for idx, (court_name, clist) in enumerate(court_list, start=1):
-    log(f"Worker chrome-{idx} ({court_name}): {', '.join(c['name'] for c in clist)}")
+    w_num = worker_offset + idx
+    log(f"Worker chrome-{w_num} (port {9320 + w_num}, {court_name}): {', '.join(c['name'] for c in clist)}")
 
 
 def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str, Any]]) -> str:
-    mcp_name = f"chrome-{worker_idx}"
+    w_num = worker_offset + worker_idx
+    mcp_name = f"chrome-{w_num}"
     existing_for_court = [
         {
             "case_no": r.get("case_no"),
@@ -325,7 +330,7 @@ def build_court_prompt(worker_idx: int, court_name: str, targets: list[dict[str,
 
 {lookback_instruction}
 STRICT BROWSER PROTOCOL:
-- ONLY use MCP tools belonging to `{mcp_name}` (port {9320 + worker_idx}).
+- ONLY use MCP tools belonging to `{mcp_name}` (port {9320 + w_num}).
 - First call `list_pages` (`{{}}`) to get the active `pageId`, then reuse it.
 - Do NOT take screenshots; use `navigate_page` + `evaluate_script` (`waitForStableDom: false`).
 - Do NOT bypass any CAPTCHA or access control; if blocked, record in `errors` and stop.

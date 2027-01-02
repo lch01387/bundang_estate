@@ -1,15 +1,15 @@
 """4-way parallel weekly collection workflow for Antigravity `run_workflow`.
 
 Prerequisites:
-  1. Run `./scripts/setup_mcp_chrome_pool.sh` once (registers MCP servers chrome-1..chrome-4)
+  1. Run `./scripts/setup_mcp_chrome_pool.sh` once (registers MCP servers chrome-1..chrome-7)
      and start a session where those MCP tools are loaded.
-  2. Start the dedicated 4-Chrome pool before running:
+  2. Start the dedicated Chrome pool before running:
        ./scripts/start_chrome_pool.sh
   3. Invoke via Antigravity `run_workflow`:
        run_workflow(
-         ScriptPath="/Users/user/Desktop/부동산/scripts/collect_weekly_workflow.py",
-         Cwd="/Users/user/Desktop/부동산",
-         Args={"week": "2026-W52", "date": "2026-12-27", "workers": 4, "model": "flash"}
+         ScriptPath="/Users/user/dev/bundang_estate/scripts/collect_weekly_workflow.py",
+         Cwd="/Users/user/dev/bundang_estate",
+         Args={"week": "2026-W53", "date": "2027-01-02", "workers": 4, "model": "flash"}
        )
   4. Stop Chrome pool when done:
        ./scripts/stop_chrome_pool.sh

@@ -27,11 +27,11 @@ bundang_estate/
 │   ├── weekly/YYYY-Www.md           # 주간 시세 추이 요약 (매매·전세·호가·매물)
 │   └── auctions/YYYY-Www.md         # 주간 경매 추이 요약 (진행·유찰·접근 구간·진행대기)
 ├── scripts/
-│   ├── start_chrome_pool.sh         # 4중 병렬 수집용 전용 크롬 4개 기동 (포트 9321~9324)
-│   ├── stop_chrome_pool.sh          # 전용 크롬 4개 일괄 종료
-│   ├── setup_mcp_chrome_pool.sh     # Antigravity MCP 서버(chrome-1~4) 최초 1회 등록
-│   ├── collect_weekly_workflow.py   # 4중 병렬 주간 호가·시세 수집 워크플로우 (run_workflow + flash)
-│   ├── collect_auctions_workflow.py # 관할법원별 병렬 경매 진행·대기·낙찰 수집 워크플로우
+│   ├── start_chrome_pool.sh         # 3트랙 병렬 수집용 전용 크롬 7개 기동 (9321~9324 네이버 · 9325~9327 경매)
+│   ├── stop_chrome_pool.sh          # 전용 크롬 풀 일괄 종료
+│   ├── setup_mcp_chrome_pool.sh     # Antigravity MCP 서버(chrome-1~7) 최초 1회 등록
+│   ├── collect_weekly_workflow.py   # 4중 병렬 주간 호가·시세 수집 워크플로우 (chrome-1~4 + flash)
+│   ├── collect_auctions_workflow.py # 3개 관할법원 병렬 경매 진행·대기·낙찰 수집 워크플로우 (chrome-5~7 + flash)
 │   ├── fetch_molit_trades.py        # 국토교통부 실거래가 Open API 일괄 수집 (.env의 MOLIT_API_KEY 사용)
 │   ├── validate_data.py             # 주간·경매(cases/events/snapshots)·좌표 정합성 및 이상치 검증
 │   ├── build_docs.py                # 리포트·차트·지도 데이터·네비게이션 자동 생성 엔트리포인트
